@@ -1,9 +1,9 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2026-11-30 15:28:55 EST
-' Build Commit Hash: ad8b93714b2d80241fa075c9ac94bdec48e48635
-' Build Commit Comment: dlm update 7
+' Generated on: 2026-11-30 16:33:26 EST
+' Build Commit Hash: 957fa529e179494f58dc34cafe17056fe5442637
+' Build Commit Comment: dlm update 8
 ' ========================================================
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
@@ -342,37 +342,17 @@
 !procedure Document_SetCurrentRegion($region)
     %set_variable_value( "$DOC_CURRENT_REGION", $region )
 !endprocedure
-!function $RegionTopAnchor($region)
-    !if ($region == "HEADER")
-        !return "DOC_HEADER_ANCHOR_TOP"
-    !elseif ($region == "BODY")
-        !return "DOC_BODY_ANCHOR_TOP"
-    !elseif ($region == "FOOTER")
-        !return "DOC_FOOTER_ANCHOR_TOP"
-    !endif
-    Trigger_Internal_Error( "Unknown document region for RegionTopAnchor [" + $region + "]" )
-!endfunction
-!function $RegionBottomAnchor($region)
-    !if ($region == "HEADER")
-        !return "DOC_HEADER_ANCHOR_BOTTOM"
-    !elseif ($region == "BODY")
-        !return "DOC_BODY_ANCHOR_BOTTOM"
-    !elseif ($region == "FOOTER")
-        !return "DOC_FOOTER_ANCHOR_BOTTOM"
-    !endif
-    Trigger_Internal_Error( "Unknown document region for RegionBottomAnchor [" + $region + "]" )
-!endfunction
 !procedure RegionFirst($element)
-    !$vn = "$DOC_" + $DOC_CURRENT_REGION + "_EMPTY"
-    %set_variable_value($vn, %false())
+    !$vn = "$DOC_" + $DOC_CURRENT_REGION + "_FIRST"
+    %set_variable_value($vn, $element)
     !$vn = "$DOC_" + $DOC_CURRENT_REGION + "_HAS_FIRST" 
     %set_variable_value($vn, %true())
     !$vn = "$DOC_" + $DOC_CURRENT_REGION + "_EMPTY"
     %set_variable_value($vn, %false())
 !endprocedure
 !procedure RegionLast($element)
-    !$vn = "$DOC_" + $DOC_CURRENT_REGION + "_EMPTY"
-    %set_variable_value($vn, %false())
+    !$vn = "$DOC_" + $DOC_CURRENT_REGION + "_LAST"
+    %set_variable_value($vn, $element)
     !$vn = "$DOC_" + $DOC_CURRENT_REGION + "_HAS_LAST" 
     %set_variable_value($vn, %true())
     !$vn = "$DOC_" + $DOC_CURRENT_REGION + "_EMPTY"
@@ -392,16 +372,16 @@
 !procedure Document_Header($widthStereo="diagramWidth", $debug_tf=$DOC_DEBUG)
 top to bottom direction
 Document_SetCurrentRegion("HEADER")
-!$debug_header = " "
-!$debug_anchor = " "
-!if ($debug_tf) 
-    !$debug_header = "Document_Header"
-    !$debug_anchor = "Document_Header_Anchor_TOP"
-    rectangle "$debug_header" as DOC_HEADER <<documentRegion>> <<documentRegionHeader>> <<documentRegionDebug>> {
-!else 
-    rectangle "$debug_header" as DOC_HEADER <<documentRegion>> <<documentRegionHeader>> {
-!endif
-Document_CreateAnchor($debug_anchor, DOC_HEADER_ANCHOR, layoutAnchorHeader, $widthStereo, $debug_tf)
+    !$debug_header = " "
+    !$debug_anchor = " "
+    !if ($debug_tf) 
+        !$debug_header = "Document_Header"
+        !$debug_anchor = "Document_Header_Anchor_TOP"
+        rectangle "$debug_header" as DOC_HEADER <<documentRegion>> <<documentRegionHeader>> <<documentRegionDebug>> {
+    !else 
+        rectangle "$debug_header" as DOC_HEADER <<documentRegion>> <<documentRegionHeader>> {
+    !endif
+    Document_CreateAnchor($debug_anchor, DOC_HEADER_TOP, layoutAnchorHeader, $widthStereo, $debug_tf)
 !endprocedure
 !procedure Document_HeaderEnd($widthStereo="diagramAutoWidth", $debug_tf=$DOC_DEBUG)
     !$debug_anchor = " "
@@ -414,8 +394,8 @@ Document_CreateAnchor($debug_anchor, DOC_HEADER_ANCHOR, layoutAnchorHeader, $wid
     !if ($DOC_HEADER_EMPTY)
         Document_CreateRel( DOC_HEADER_TOP,DOC_HEADER_BOTTOM)
     !else
-        Document_CreateRel(DOC_HEADER_TOP,$DOC_HEADER_FIRST)
-        Document_CreateRel( $DOC_HEADER_LAST, DOC_HEADER_BOTTOM)
+        Document_CreateRel(DOC_HEADER_TOP, $DOC_HEADER_FIRST)
+        Document_CreateRel($DOC_HEADER_LAST, DOC_HEADER_BOTTOM)
     !endif
 !endprocedure
 !procedure Document_Body($widthStereo="diagramWidth", $debug_tf=$DOC_DEBUG)
@@ -481,18 +461,6 @@ Document_CreateAnchor($debug_anchor, DOC_HEADER_ANCHOR, layoutAnchorHeader, $wid
 !global $SKINPARAM_ENABLED ?= %false()
 !global $UNSET ?= "__UML_UNSET__"
 !global $POUND ?= "#"
-!global $DOC_WIDTH ?= 1350
-!global $DOC_DEBUG ?= %false()
-!global $DOC_CURRENT_REGION = ""
-!global $DOC_HEADER_EMPTY = %true()
-!global $DOC_HEADER_HAS_FIRST = %false()
-!global $DOC_HEADER_HAS_LAST  = %false()
-!global $DOC_BODY_EMPTY = %true()
-!global $DOC_BODY_HAS_FIRST = %false()
-!global $DOC_BODY_HAS_LAST  = %false()
-!global $DOC_FOOTER_EMPTY = %true()
-!global $DOC_FOOTER_HAS_FIRST = %false()
-!global $DOC_FOOTER_HAS_LAST  = %false()
 !global $CORRUPTION_DIAGNOSTICS ?= %false()
 !global $CORRUPTION_VARIABLE_DEL = "|"
 !global $CORRUPTION_VARIABLES ?= "" + $CORRUPTION_VARIABLE_DEL + ""
@@ -518,6 +486,24 @@ Document_CreateAnchor($debug_anchor, DOC_HEADER_ANCHOR, layoutAnchorHeader, $wid
 !global $DARKNESS_THRESHOLD = 32
 !global $LIGHTEN_DEFAULT_PERCENT = 5
 !global $LIGHTNESS_THRESHOLD = 223
+!global $DOC_WIDTH ?= 1350
+!global $DOC_DEBUG ?= %false()
+!global $DOC_CURRENT_REGION = ""
+!global $DOC_HEADER_EMPTY = %true()
+!global $DOC_HEADER_HAS_FIRST = %false()
+!global $DOC_HEADER_HAS_LAST  = %false()
+!global $DOC_BODY_EMPTY = %true()
+!global $DOC_BODY_HAS_FIRST = %false()
+!global $DOC_BODY_HAS_LAST  = %false()
+!global $DOC_FOOTER_EMPTY = %true()
+!global $DOC_FOOTER_HAS_FIRST = %false()
+!global $DOC_FOOTER_HAS_LAST  = %false()
+!global $DOC_HEADER_FIRST = ""
+!global $DOC_HEADER_LAST  = ""
+!global $DOC_BODY_FIRST = ""
+!global $DOC_BODY_LAST  = ""
+!global $DOC_FOOTER_FIRST = ""
+!global $DOC_FOOTER_LAST  = ""
 !global $ARCHIMATE_LIB_ENABLED ?= %false()
 !global $ARCHIMATE_DEFAULT_LAYER ?= ""
 !global $ARCHIMATE_RECTANGLE_ONLY ?= %false()

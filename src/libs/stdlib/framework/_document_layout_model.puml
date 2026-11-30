@@ -23,32 +23,32 @@
     %set_variable_value( "$DOC_CURRENT_REGION", $region )
 !endprocedure
 
-!function $RegionTopAnchor($region)
-    !if ($region == "HEADER")
-        !return "DOC_HEADER_ANCHOR_TOP"
-    !elseif ($region == "BODY")
-        !return "DOC_BODY_ANCHOR_TOP"
-    !elseif ($region == "FOOTER")
-        !return "DOC_FOOTER_ANCHOR_TOP"
-    !endif
-    Trigger_Internal_Error( "Unknown document region for RegionTopAnchor [" + $region + "]" )
-!endfunction
+'!function $RegionTopAnchor($region)
+'    !if ($region == "HEADER")
+'        !return "DOC_HEADER_ANCHOR_TOP"
+'    !elseif ($region == "BODY")
+'        !return "DOC_BODY_ANCHOR_TOP"
+'    !elseif ($region == "FOOTER")
+'        !return "DOC_FOOTER_ANCHOR_TOP"
+'    !endif
+'    Trigger_Internal_Error( "Unknown document region for RegionTopAnchor [" + $region + "]" )
+'!endfunction
 
-!function $RegionBottomAnchor($region)
-    !if ($region == "HEADER")
-        !return "DOC_HEADER_ANCHOR_BOTTOM"
-    !elseif ($region == "BODY")
-        !return "DOC_BODY_ANCHOR_BOTTOM"
-    !elseif ($region == "FOOTER")
-        !return "DOC_FOOTER_ANCHOR_BOTTOM"
-    !endif
-    Trigger_Internal_Error( "Unknown document region for RegionBottomAnchor [" + $region + "]" )
-!endfunction
+'!function $RegionBottomAnchor($region)
+'    !if ($region == "HEADER")
+'        !return "DOC_HEADER_ANCHOR_BOTTOM"
+'    !elseif ($region == "BODY")
+'        !return "DOC_BODY_ANCHOR_BOTTOM"
+'    !elseif ($region == "FOOTER")
+'        !return "DOC_FOOTER_ANCHOR_BOTTOM"
+'    !endif
+'    Trigger_Internal_Error( "Unknown document region for RegionBottomAnchor [" + $region + "]" )
+'!endfunction
 
 
 !procedure RegionFirst($element)
-    !$vn = "$DOC_" + $DOC_CURRENT_REGION + "_EMPTY"
-    %set_variable_value($vn, %false())
+    !$vn = "$DOC_" + $DOC_CURRENT_REGION + "_FIRST"
+    %set_variable_value($vn, $element)
 
     !$vn = "$DOC_" + $DOC_CURRENT_REGION + "_HAS_FIRST" 
     %set_variable_value($vn, %true())
@@ -62,8 +62,9 @@
 
 !procedure RegionLast($element)
 
-    !$vn = "$DOC_" + $DOC_CURRENT_REGION + "_EMPTY"
-    %set_variable_value($vn, %false())
+    !$vn = "$DOC_" + $DOC_CURRENT_REGION + "_LAST"
+    %set_variable_value($vn, $element)
+
     
     !$vn = "$DOC_" + $DOC_CURRENT_REGION + "_HAS_LAST" 
     %set_variable_value($vn, %true())
@@ -103,16 +104,18 @@
 top to bottom direction
 
 Document_SetCurrentRegion("HEADER")
-!$debug_header = " "
-!$debug_anchor = " "
-!if ($debug_tf) 
-    !$debug_header = "Document_Header"
-    !$debug_anchor = "Document_Header_Anchor_TOP"
-    rectangle "$debug_header" as DOC_HEADER <<documentRegion>> <<documentRegionHeader>> <<documentRegionDebug>> {
-!else 
-    rectangle "$debug_header" as DOC_HEADER <<documentRegion>> <<documentRegionHeader>> {
-!endif
-Document_CreateAnchor($debug_anchor, DOC_HEADER_ANCHOR, layoutAnchorHeader, $widthStereo, $debug_tf)
+    !$debug_header = " "
+    !$debug_anchor = " "
+    !if ($debug_tf) 
+        !$debug_header = "Document_Header"
+        !$debug_anchor = "Document_Header_Anchor_TOP"
+        rectangle "$debug_header" as DOC_HEADER <<documentRegion>> <<documentRegionHeader>> <<documentRegionDebug>> {
+    !else 
+        rectangle "$debug_header" as DOC_HEADER <<documentRegion>> <<documentRegionHeader>> {
+    !endif
+
+    Document_CreateAnchor($debug_anchor, DOC_HEADER_TOP, layoutAnchorHeader, $widthStereo, $debug_tf)
+
 !endprocedure
 
 !procedure Document_HeaderEnd($widthStereo="diagramAutoWidth", $debug_tf=$DOC_DEBUG)
@@ -123,16 +126,14 @@ Document_CreateAnchor($debug_anchor, DOC_HEADER_ANCHOR, layoutAnchorHeader, $wid
     !endif
     Document_CreateAnchor($debug_anchor, DOC_HEADER_BOTTOM, layoutAnchorHeader, $widthStereo, $debug_tf) 
      
-
     }
     
-
     Document_ValidateRegion("HEADER")
     !if ($DOC_HEADER_EMPTY)
         Document_CreateRel( DOC_HEADER_TOP,DOC_HEADER_BOTTOM)
     !else
-        Document_CreateRel(DOC_HEADER_TOP,$DOC_HEADER_FIRST)
-        Document_CreateRel( $DOC_HEADER_LAST, DOC_HEADER_BOTTOM)
+        Document_CreateRel(DOC_HEADER_TOP, $DOC_HEADER_FIRST)
+        Document_CreateRel($DOC_HEADER_LAST, DOC_HEADER_BOTTOM)
     !endif
 !endprocedure
 
