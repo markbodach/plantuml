@@ -1,7 +1,7 @@
 ========================================================
 Bundle Documentation
 Bundle Name: Core Framework
-Generated on: 2026-11-28 11:01:00 EST
+Generated on: 2026-11-30 15:28:55 EST
 ========================================================
 
 ========================================================
@@ -770,6 +770,10 @@ FILE: /c/dev/plantuml/src/libs/stdlib/framework/_document_layout_model.puml
 ==============================================================================
 Sets the current document region.
 ==============================================================================
+    'Document_CreateRel( $RegionTopAnchor($DOC_CURRENT_REGION), $element )
+    'Document_CreateRel( $element, $RegionBottomAnchor($DOC_CURRENT_REGION) )
+    'Document_CreateRel(DOC_HEADER_ANCHOR_BOTTOM, DOC_BODY_TOP)
+    'Document_CreateRel(DOC_BODY_BOTTOM, DOC_FOOTER_TOP)
 STEP 1 :: VARS includes
 ========================================================
 FILE: /c/dev/plantuml/src/libs/stdlib/vars/index.puml
@@ -2184,6 +2188,7 @@ FILE: /c/dev/plantuml/src/libs/stdlib/styles/_transparent.puml
 FILE: /c/dev/plantuml/src/libs/stdlib/styles/_document_layout_model.puml
 ========================================================
 
+    'No MinimumWidth set
 ========================================================
 FILE: /c/dev/plantuml/src/libs/stdlib/styles/_card.puml
 ========================================================

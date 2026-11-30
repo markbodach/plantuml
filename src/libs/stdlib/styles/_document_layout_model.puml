@@ -8,6 +8,10 @@
     MinimumWidth $DOC_WIDTH
 }
 
+.diagramAutoWidth {
+    'No MinimumWidth set
+}
+
 .documentRegion {
     RoundCorner 0
     Padding 0

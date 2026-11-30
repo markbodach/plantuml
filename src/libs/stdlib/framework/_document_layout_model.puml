@@ -53,8 +53,12 @@
     !$vn = "$DOC_" + $DOC_CURRENT_REGION + "_HAS_FIRST" 
     %set_variable_value($vn, %true())
 
-    Document_CreateRel( $RegionTopAnchor($DOC_CURRENT_REGION), $element )
+    !$vn = "$DOC_" + $DOC_CURRENT_REGION + "_EMPTY"
+    %set_variable_value($vn, %false())
+
+    'Document_CreateRel( $RegionTopAnchor($DOC_CURRENT_REGION), $element )
 !endprocedure
+
 
 !procedure RegionLast($element)
 
@@ -64,9 +68,13 @@
     !$vn = "$DOC_" + $DOC_CURRENT_REGION + "_HAS_LAST" 
     %set_variable_value($vn, %true())
 
-    Document_CreateRel( $element, $RegionBottomAnchor($DOC_CURRENT_REGION) )
+    !$vn = "$DOC_" + $DOC_CURRENT_REGION + "_EMPTY"
+    %set_variable_value($vn, %false())
+
+    'Document_CreateRel( $element, $RegionBottomAnchor($DOC_CURRENT_REGION) )
 
 !endprocedure
+
 
 !procedure Document_ValidateRegion($region)
 
@@ -107,7 +115,7 @@ Document_SetCurrentRegion("HEADER")
 Document_CreateAnchor($debug_anchor, DOC_HEADER_ANCHOR, layoutAnchorHeader, $widthStereo, $debug_tf)
 !endprocedure
 
-!procedure Document_HeaderEnd($widthStereo="diagramWidth", $debug_tf=$DOC_DEBUG)
+!procedure Document_HeaderEnd($widthStereo="diagramAutoWidth", $debug_tf=$DOC_DEBUG)
     
     !$debug_anchor = " "
     !if ($debug_tf)
@@ -118,11 +126,16 @@ Document_CreateAnchor($debug_anchor, DOC_HEADER_ANCHOR, layoutAnchorHeader, $wid
 
     }
     
+
     Document_ValidateRegion("HEADER")
-    !if ($DOC_HEADER_EMPTY == %true() )
-        Document_CreateRel(DOC_HEADER_ANCHOR_TOP, DOC_HEADER_ANCHOR_BOTTOM)
+    !if ($DOC_HEADER_EMPTY)
+        Document_CreateRel( DOC_HEADER_TOP,DOC_HEADER_BOTTOM)
+    !else
+        Document_CreateRel(DOC_HEADER_TOP,$DOC_HEADER_FIRST)
+        Document_CreateRel( $DOC_HEADER_LAST, DOC_HEADER_BOTTOM)
     !endif
 !endprocedure
+
 
 !procedure Document_Body($widthStereo="diagramWidth", $debug_tf=$DOC_DEBUG)
     Document_SetCurrentRegion("BODY")
@@ -138,7 +151,7 @@ Document_CreateAnchor($debug_anchor, DOC_HEADER_ANCHOR, layoutAnchorHeader, $wid
     Document_CreateAnchor($debug_anchor, DOC_BODY_TOP, layoutAnchorBody, $widthStereo,  $debug_tf) 
 !endprocedure
 
-!procedure Document_BodyEnd($widthStereo="diagramWidth", $debug_tf=$DOC_DEBUG)
+!procedure Document_BodyEnd($widthStereo="diagramAutoWidth", $debug_tf=$DOC_DEBUG)
     !$debug_anchor = " "
     !if ($debug_tf)
         !$debug_anchor = "Document_Body_Anchor_Bottom"
@@ -148,9 +161,14 @@ Document_CreateAnchor($debug_anchor, DOC_HEADER_ANCHOR, layoutAnchorHeader, $wid
     }
     
     Document_ValidateRegion("BODY")
-    !if ($DOC_BODY_EMPTY == %true() )
-        Document_CreateRel(DOC_BODY_TOP, DOC_BODY_BOTTOM)
-    !endif 
+    !if ($DOC_BODY_EMPTY) 
+        Document_CreateRel( DOC_BODY_TOP, DOC_BODY_BOTTOM ) 
+    !else 
+        Document_CreateRel( DOC_BODY_TOP, $DOC_BODY_FIRST ) 
+        Document_CreateRel( $DOC_BODY_LAST, DOC_BODY_BOTTOM ) 
+    !endif
+
+
 !endprocedure
 
 
@@ -170,7 +188,7 @@ Document_CreateAnchor($debug_anchor, DOC_HEADER_ANCHOR, layoutAnchorHeader, $wid
 
 !endprocedure
 
-!procedure Document_FooterEnd($widthStereo="diagramWidth", $debug_tf=$DOC_DEBUG)
+!procedure Document_FooterEnd($widthStereo="diagramAutoWidth", $debug_tf=$DOC_DEBUG)
     !$debug_anchor = " "
     !if ($debug_tf)
         !$debug_anchor = "Document_Footer_Anchor_Bottom"
@@ -180,20 +198,22 @@ Document_CreateAnchor($debug_anchor, DOC_HEADER_ANCHOR, layoutAnchorHeader, $wid
     }
 
     Document_ValidateRegion("FOOTER")
-    !if ($DOC_FOOTER_EMPTY == %true() )
-        Document_CreateRel(DOC_FOOTER_TOP, DOC_FOOTER_BOTTOM)
-    !endif 
+    !if ($DOC_FOOTER_EMPTY) 
+        Document_CreateRel( DOC_FOOTER_TOP, DOC_FOOTER_BOTTOM ) 
+    !else 
+        Document_CreateRel( DOC_FOOTER_TOP, $DOC_FOOTER_FIRST ) 
+        Document_CreateRel( $DOC_FOOTER_LAST, DOC_FOOTER_BOTTOM ) 
+    !endif
 
 !endprocedure
 
 
 !procedure DocumentEnd()
 
-    
-    Document_CreateRel(DOC_HEADER_ANCHOR_BOTTOM, DOC_BODY_TOP)
-    Document_CreateRel(DOC_BODY_BOTTOM, DOC_FOOTER_TOP)
-    
-    
+    'Document_CreateRel(DOC_HEADER_ANCHOR_BOTTOM, DOC_BODY_TOP)
+    'Document_CreateRel(DOC_BODY_BOTTOM, DOC_FOOTER_TOP)
+    Document_CreateRel( DOC_HEADER_BOTTOM, DOC_BODY_TOP ) 
+    Document_CreateRel( DOC_BODY_BOTTOM, DOC_FOOTER_TOP )
 !endprocedure
 
 
