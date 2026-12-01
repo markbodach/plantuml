@@ -1,10 +1,9 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-01 13:16:40 EST
-' Build Commit Hash: 688a42bd1de9f4fc7483034063d5f620bdce86cb
-' Build Commit Comment: SAADSD:AS
-D:AS
+' Generated on: 2026-12-01 13:52:20 EST
+' Build Commit Hash: 21565ac1410ef47684c32872e7527ec80b1cb606
+' Build Commit Comment: Document Layout Model v16
 ' ========================================================
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
@@ -392,16 +391,16 @@ D:AS
 !endprocedure
 !procedure Document_Header($widthStereo="diagramWidth", $debug_tf=$DOC_DEBUG)
 top to bottom direction
-Document_SetCurrentRegion("HEADER")
+    Document_SetCurrentRegion("HEADER")
     !$debug_header = " "
     !$debug_anchor = " "
+    !$debug_stereotype = "documentRegionDebugOff"
     !if ($debug_tf) 
         !$debug_header = "Document_Header"
         !$debug_anchor = "Document_Header_Anchor_TOP"
-        rectangle "$debug_header" as DOC_HEADER <<documentRegion>> <<documentRegionHeader>> <<documentRegionDebug>> {
-    !else 
-        rectangle "$debug_header" as DOC_HEADER <<documentRegion>> <<documentRegionHeader>> {
+        !$debug_stereotype = "documentRegionDebug"
     !endif
+    rectangle "$debug_header" as DOC_HEADER <<documentRegion>> <<documentRegionHeader>> <<$debug_stereotype>> {
     Document_CreateAnchor($debug_anchor, DOC_HEADER_TOP, layoutAnchorHeader, $widthStereo, $debug_tf)
 !endprocedure
 !procedure Document_HeaderEnd($widthStereo="diagramWidth", $debug_tf=$DOC_DEBUG)
@@ -423,13 +422,13 @@ Document_SetCurrentRegion("HEADER")
     Document_SetCurrentRegion("BODY")
     !$debug_body = " "
     !$debug_anchor = " "
+    !$debug_stereotype = "documentRegionDebugOff"
     !if ($debug_tf) 
         !$debug_body = "Document_Body"
         !$debug_anchor = "Document_Body_Anchor_Top"
-        rectangle "$debug_body" as DOC_BODY <<documentRegion>> <<documentRegionBody>> <<documentRegionDebug>> {
-    !else 
-        rectangle "$debug_body" as DOC_BODY <<documentRegion>> <<documentRegionBody>> {
+        !$debug_stereotype = "documentRegionDebug"
     !endif
+    rectangle "$debug_body" as DOC_BODY <<documentRegion>> <<documentRegionBody>> <<$debug_stereotype>> {
     Document_CreateAnchor($debug_anchor, DOC_BODY_TOP, layoutAnchorBody, $widthStereo,  $debug_tf) 
 !endprocedure
 !procedure Document_BodyEnd($widthStereo="diagramWidth", $debug_tf=$DOC_DEBUG)
@@ -451,13 +450,13 @@ Document_SetCurrentRegion("HEADER")
     Document_SetCurrentRegion("FOOTER")
     !$debug_footer = " "
     !$debug_anchor = " "
+    !$debug_stereotype = "documentRegionDebugOff"
     !if ($debug_tf) 
         !$debug_footer = "Document_Footer"
         !$debug_anchor = "Document_Footer_Anchor_TOP"
-        rectangle "$debug_footer" as DOC_FOOTER <<documentRegion>><<documentRegionFooter>><<documentRegionDebug>> {
-    !else 
-        rectangle "$debug_footer" as DOC_FOOTER <<documentRegion>><<documentRegionFooter>> {
+        !$debug_stereotype = "documentRegionDebug"
     !endif
+    rectangle "$debug_footer" as DOC_FOOTER <<documentRegion>> <<documentRegionFooter>> <<$debug_stereotype>> {
     Document_CreateAnchor($debug_anchor, DOC_FOOTER_TOP, layoutAnchorFooter, $widthStereo, $debug_tf) 
 !endprocedure
 !procedure Document_FooterEnd($widthStereo="diagramWidth", $debug_tf=$DOC_DEBUG)
@@ -2736,6 +2735,8 @@ Inherit_If("SIZE_LINE_TITLE", "SIZE_LINE")
 .layoutAnchorBody {
 }
 .layoutAnchorFooter {
+}
+.documentRegionDebugOff {
 }
 .documentRegionDebug {
     BackgroundColor #FFF8DC

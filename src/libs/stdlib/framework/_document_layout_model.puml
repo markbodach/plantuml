@@ -101,17 +101,18 @@
 
 top to bottom direction
 
-Document_SetCurrentRegion("HEADER")
+    Document_SetCurrentRegion("HEADER")
+
     !$debug_header = " "
     !$debug_anchor = " "
+    !$debug_stereotype = "documentRegionDebugOff"
     !if ($debug_tf) 
         !$debug_header = "Document_Header"
         !$debug_anchor = "Document_Header_Anchor_TOP"
-        rectangle "$debug_header" as DOC_HEADER <<documentRegion>> <<documentRegionHeader>> <<documentRegionDebug>> {
-    !else 
-        rectangle "$debug_header" as DOC_HEADER <<documentRegion>> <<documentRegionHeader>> {
+        !$debug_stereotype = "documentRegionDebug"
     !endif
-
+    rectangle "$debug_header" as DOC_HEADER <<documentRegion>> <<documentRegionHeader>> <<$debug_stereotype>> {
+    
     Document_CreateAnchor($debug_anchor, DOC_HEADER_TOP, layoutAnchorHeader, $widthStereo, $debug_tf)
 
 !endprocedure
@@ -140,13 +141,13 @@ Document_SetCurrentRegion("HEADER")
     Document_SetCurrentRegion("BODY")
     !$debug_body = " "
     !$debug_anchor = " "
+    !$debug_stereotype = "documentRegionDebugOff"
     !if ($debug_tf) 
         !$debug_body = "Document_Body"
         !$debug_anchor = "Document_Body_Anchor_Top"
-        rectangle "$debug_body" as DOC_BODY <<documentRegion>> <<documentRegionBody>> <<documentRegionDebug>> {
-    !else 
-        rectangle "$debug_body" as DOC_BODY <<documentRegion>> <<documentRegionBody>> {
+        !$debug_stereotype = "documentRegionDebug"
     !endif
+    rectangle "$debug_body" as DOC_BODY <<documentRegion>> <<documentRegionBody>> <<$debug_stereotype>> {
     Document_CreateAnchor($debug_anchor, DOC_BODY_TOP, layoutAnchorBody, $widthStereo,  $debug_tf) 
 !endprocedure
 
@@ -177,13 +178,13 @@ Document_SetCurrentRegion("HEADER")
     Document_SetCurrentRegion("FOOTER")
     !$debug_footer = " "
     !$debug_anchor = " "
+    !$debug_stereotype = "documentRegionDebugOff"
     !if ($debug_tf) 
         !$debug_footer = "Document_Footer"
         !$debug_anchor = "Document_Footer_Anchor_TOP"
-        rectangle "$debug_footer" as DOC_FOOTER <<documentRegion>><<documentRegionFooter>><<documentRegionDebug>> {
-    !else 
-        rectangle "$debug_footer" as DOC_FOOTER <<documentRegion>><<documentRegionFooter>> {
+        !$debug_stereotype = "documentRegionDebug"
     !endif
+    rectangle "$debug_footer" as DOC_FOOTER <<documentRegion>> <<documentRegionFooter>> <<$debug_stereotype>> {
     Document_CreateAnchor($debug_anchor, DOC_FOOTER_TOP, layoutAnchorFooter, $widthStereo, $debug_tf) 
 
 !endprocedure

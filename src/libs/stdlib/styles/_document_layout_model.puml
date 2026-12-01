@@ -59,7 +59,9 @@
 }
 
 
+.documentRegionDebugOff {
 
+}
 .documentRegionDebug {
     BackgroundColor #FFF8DC
     LineColor #FF0000
