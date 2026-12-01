@@ -353,3 +353,14 @@
     !return $surround( $centered, $horizontal, $vertical )
 
 !endfunction
+
+
+!function $Element_Label($alias, $label)
+    !if ($SHOW_ALIAS == %true())
+        !if (%strpos($label, "[" + $alias + "]") < 0)
+            !return "[" + $alias + "] " + $label
+        !endif
+    !endif
+    !return $label
+!endfunction
+

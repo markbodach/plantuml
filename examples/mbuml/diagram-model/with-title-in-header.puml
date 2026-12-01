@@ -12,6 +12,9 @@ hide stereotype
 !includeurl MBpuml/theme-ontariohealth.puml 
 Register_Lib_All("OntarioHealth") 
 
+
+!include https://raw.githubusercontent.com/plantuml-stdlib/Archimate-PlantUML/master/dist/plantuml-stdlib/stdlib/archimate/Archimate.puml
+
 Load_Lib_All() 
 
 
@@ -44,11 +47,11 @@ ArchComposite(po1, "ArchComposite Outer", "package")
 
 EndArchComposite() 
 
-    s1 --> s2
+    s1 -left--> s2
     s2 --> sp1
-    sp1 --> sp2
-    sp2 --> sp3
-    sp3 --> sp4
+    sp1 -left---------> sp2
+    sp2 -left--> sp3
+    sp3 -left--> sp4
 
 RegionFirst(po1) 
 RegionLast(sp4) 

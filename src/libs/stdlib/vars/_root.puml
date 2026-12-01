@@ -6,4 +6,6 @@
 
 !global $POUND ?= "#"
 
+!global $SHOW_ALIAS ?= %false()
+
 
