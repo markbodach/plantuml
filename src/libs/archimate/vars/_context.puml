@@ -6,6 +6,13 @@
 !global $ARCH_CTX_SPRITE      = ""
 !global $ARCH_CTX_STEREOTYPES = ""
 
+!global $ARCH_CTX_STEREOTYPE1 = "nostereotype"
+!global $ARCH_CTX_STEREOTYPE2 = "nostereotype"
+!global $ARCH_CTX_STEREOTYPE3 = "nostereotype"
+!global $ARCH_CTX_STEREOTYPE4 = "nostereotype"
+!global $ARCH_CTX_STEREOTYPE5 = "nostereotype"
+
+
 !global $ARCH_CTX_LABEL       = ""
 !global $ARCH_CTX_COMPOSITE_MODE = %false()
 !global $ARCH_CTX_COUNT       = 0

@@ -147,7 +147,68 @@
 
 !endfunction
 
+!procedure Archimate_Parse_Stereotypes($stereotypes)
+
+    !$ARCH_CTX_STEREOTYPE1 = "nostereotype"
+    !$ARCH_CTX_STEREOTYPE2 = "nostereotype"
+    !$ARCH_CTX_STEREOTYPE3 = "nostereotype"
+    !$ARCH_CTX_STEREOTYPE4 = "nostereotype"
+    !$ARCH_CTX_STEREOTYPE5 = "nostereotype"
+
+    !$remaining = %trim($stereotypes)
+
+    !if ($remaining == "")
+        !return
+    !endif
+
+    !$pos = %strpos($remaining, " ")
+    !if ($pos < 0)
+        !$ARCH_CTX_STEREOTYPE1 = $remaining
+        !return
+    !endif
+
+    !$ARCH_CTX_STEREOTYPE1 = %substr($remaining,0,$pos)
+    !$remaining = %trim(%substr($remaining,$pos+1))
+
+    !$pos = %strpos($remaining, " ")
+    !if ($pos < 0)
+        !$ARCH_CTX_STEREOTYPE2 = $remaining
+        !return
+    !endif
+
+    !$ARCH_CTX_STEREOTYPE2 = %substr($remaining,0,$pos)
+    !$remaining = %trim(%substr($remaining,$pos+1))
+
+    !$pos = %strpos($remaining, " ")
+    !if ($pos < 0)
+        !$ARCH_CTX_STEREOTYPE3 = $remaining
+        !return
+    !endif
+
+    !$ARCH_CTX_STEREOTYPE3 = %substr($remaining,0,$pos)
+    !$remaining = %trim(%substr($remaining,$pos+1))
+
+    !$pos = %strpos($remaining, " ")
+    !if ($pos < 0)
+        !$ARCH_CTX_STEREOTYPE4 = $remaining
+        !return
+    !endif
+
+    !$ARCH_CTX_STEREOTYPE4 = %substr($remaining,0,$pos)
+    !$remaining = %trim(%substr($remaining,$pos+1))
+
+    !$ARCH_CTX_STEREOTYPE5 = $remaining
+
+    !if (%strpos($remaining, " ") >= 0)
+        Trigger_Internal_Error("Maximum of 5 stereotypes supported. Remaining=[" + $remaining + "]")
+    !endif
+
+!endprocedure
+
+
 !procedure Archimate_Build_Context( $label, $stereotype="", $shape="", $layer="" )
+
+    Archimate_Parse_Stereotypes($stereotype)
 
     !$ARCH_CTX_ENTITY = $archimate_entity($stereotype)
 

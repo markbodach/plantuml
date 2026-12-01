@@ -2,6 +2,8 @@
 
 !unquoted procedure ArchRectangle( $alias, $label, $sprite = "", $layer = "" )
 
+    ArchElementGuard("ArchRectangle")
+
     !$label = $Element_Label($alias, $label)
 
     !$stereotypeSprite = "nostereotype"
@@ -224,6 +226,6 @@
 
     !endif
 
-    rectangle "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>>
+    rectangle "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> <<$ARCH_CTX_STEREOTYPE1>> <<$ARCH_CTX_STEREOTYPE2>> <<$ARCH_CTX_STEREOTYPE3>> <<$ARCH_CTX_STEREOTYPE4>> <<$ARCH_CTX_STEREOTYPE5>>
 
 !endprocedure

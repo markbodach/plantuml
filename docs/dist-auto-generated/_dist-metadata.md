@@ -23,9 +23,9 @@ theme-panelapp.puml
 
 ## Build Metadata
 
-* Generated on: **2026-12-01 14:52:21 EST**
-* Build Commit Hash: **d11f3c6764793f9b1c023b49a6a7cde501d40c03**
-* Build Commit Comment: **Document Layout Model v17**
+* Generated on: **2026-12-01 15:47:42 EST**
+* Build Commit Hash: **1e7e16e07575aaaf75d014bc7c7459174e15fa15**
+* Build Commit Comment: **sterotypes refactor v1**
 
 ## Usage
 

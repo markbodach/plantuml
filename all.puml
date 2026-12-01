@@ -1,9 +1,9 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-01 14:52:21 EST
-' Build Commit Hash: d11f3c6764793f9b1c023b49a6a7cde501d40c03
-' Build Commit Comment: Document Layout Model v17
+' Generated on: 2026-12-01 15:47:42 EST
+' Build Commit Hash: 1e7e16e07575aaaf75d014bc7c7459174e15fa15
+' Build Commit Comment: sterotypes refactor v1
 ' ========================================================
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
@@ -532,6 +532,7 @@ top to bottom direction
 !global $ARCHIMATE_HIDE_SPRITE_OF_SHAPE ?= %true()
 !global $ARCHIMATE_HIDE_SPRITES ?= %false()
 !global $ARCHIMATE_TYPE_IN_LABEL ?= %false()
+!global $ARCH_ALLOW_SHAPE_RENDER = %false()
 !procedure Register_Archimate_Corruption_Variables()
     Register_Corruption_Variable("ARCH_NONE_FILLCOLOR")
     Register_Corruption_Variable("ARCH_NONE_BORDERCOLOR")
@@ -563,6 +564,11 @@ top to bottom direction
 !global $ARCH_CTX_SHAPE       = ""
 !global $ARCH_CTX_SPRITE      = ""
 !global $ARCH_CTX_STEREOTYPES = ""
+!global $ARCH_CTX_STEREOTYPE1 = "nostereotype"
+!global $ARCH_CTX_STEREOTYPE2 = "nostereotype"
+!global $ARCH_CTX_STEREOTYPE3 = "nostereotype"
+!global $ARCH_CTX_STEREOTYPE4 = "nostereotype"
+!global $ARCH_CTX_STEREOTYPE5 = "nostereotype"
 !global $ARCH_CTX_LABEL       = ""
 !global $ARCH_CTX_COMPOSITE_MODE = %false()
 !global $ARCH_CTX_COUNT       = 0
@@ -1810,6 +1816,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !return ($archimate_hide_sprite_for_shape($shape,$sprite) == %false())
 !endfunction
 !unquoted procedure ArchRectangle( $alias, $label, $sprite = "", $layer = "" )
+    ArchElementGuard("ArchRectangle")
     !$label = $Element_Label($alias, $label)
     !$stereotypeSprite = "nostereotype"
     !$stereotypeLayer  = "nostereotype"
@@ -1939,11 +1946,11 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !elseif ($sprite == "sprite_arch_other_location")
         !$stereotypeSprite = $sprite_arch_other_location
     !endif
-    rectangle "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>>
+    rectangle "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> <<$ARCH_CTX_STEREOTYPE1>> <<$ARCH_CTX_STEREOTYPE2>> <<$ARCH_CTX_STEREOTYPE3>> <<$ARCH_CTX_STEREOTYPE4>> <<$ARCH_CTX_STEREOTYPE5>>
 !endprocedure
 !unquoted procedure ArchComponent($alias, $label, $sprite, $layer)
     !if ($sprite != "") && ($archimate_sprite_base_entity($sprite) != "component")
-        ArchRectangle($alias, $label, "", $sprite, $layer)
+        ArchElement($alias, $label, $sprite, $layer)
     !else
         component "$label" as $alias <<%lower($layer)>>
     !endif
@@ -2000,6 +2007,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !return "rectangle"
 !endfunction
 !unquoted procedure ArchActor($alias, $label, $sprite, $layer)
+    ArchElementGuard("ArchActor")
     !$label = $Element_Label($alias, $label)
     !if ($archimate_show_sprite_for_shape("actor",$sprite))
         actor "$label" as $alias <<$sprite_arch_business_actor>> <<%lower($layer)>>
@@ -2008,6 +2016,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !endif
 !endprocedure
 !unquoted procedure ArchNode( $alias, $label, $sprite, $layer )
+    ArchElementGuard("ArchNode")
     !$label = $Element_Label($alias, $label)
     !if ($sprite == "sprite_arch_technology_node")
         node "$label" as $alias <<$sprite_arch_technology_node>> <<%lower($layer)>>
@@ -2016,6 +2025,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !endif
 !endprocedure
 !unquoted procedure ArchQueue( $alias, $label, $sprite, $layer )
+    ArchElementGuard("ArchQueue")
     !$label = $Element_Label($alias, $label)
     !if ($sprite == "sprite_arch_business_role")
         queue "$label" as $alias <<$sprite_arch_business_role>> <<%lower($layer)>>
@@ -2024,6 +2034,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !endif
 !endprocedure
 !unquoted procedure ArchFrame( $alias, $label, $sprite, $layer )
+    ArchElementGuard("ArchFrame")
     !$label = $Element_Label($alias, $label)
     !if ($sprite == "sprite_arch_business_product")
         frame "$label" as $alias <<$sprite_arch_business_product>> <<%lower($layer)>>
@@ -2032,6 +2043,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !endif
 !endprocedure
 !unquoted procedure ArchFile( $alias, $label, $sprite, $layer )
+    ArchElementGuard("ArchFile")
     !$label = $Element_Label($alias, $label)
     !if ($sprite == "sprite_arch_technology_artifact")
         file "$label" as $alias <<$sprite_arch_technology_artifact>> <<%lower($layer)>>
@@ -2042,6 +2054,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !endif
 !endprocedure
 !unquoted procedure ArchCloud( $alias, $label, $sprite, $layer )
+    ArchElementGuard("ArchCloud")
     !$label = $Element_Label($alias, $label)
     !if ($sprite == "sprite_arch_technology_communicationnetwork")
         cloud "$label" as $alias <<$sprite_arch_technology_communicationnetwork>> <<%lower($layer)>>
@@ -2054,6 +2067,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !endif
 !endprocedure
 !unquoted procedure ArchUseCase( $alias, $label, $sprite, $layer )
+    ArchElementGuard("ArchUseCase")
     !$label = $Element_Label($alias, $label)
     !if ($sprite == "sprite_arch_motivation_value")
         usecase "$label" as $alias <<$sprite_arch_motivation_value>> <<%lower($layer)>>
@@ -2062,6 +2076,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !endif
 !endprocedure
 !unquoted procedure ArchPackage( $alias, $label, $sprite, $layer )
+    ArchElementGuard("ArchPackage")
     !$label = $Element_Label($alias, $label)
     !if ($Archimate_Is_Composite())
         !if ($sprite == "sprite_arch_implementation_workpackage")
@@ -2082,13 +2097,16 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !endif
 !endprocedure
 !unquoted procedure ArchProcess( $alias, $label, $sprite, $layer )
-    ArchRectangle( $alias, $label, "", $sprite, $layer )
+    ArchElementGuard("ArchProcess")
+    ArchRectangle( $alias, $label, $sprite, $layer )
 !endprocedure
 !unquoted procedure ArchFolder( $alias, $label, $sprite, $layer )
+    ArchElementGuard("ArchFolder")
     !$label = $Element_Label($alias, $label)
     folder "$label" as $alias <<%lower($layer)>>
 !endprocedure
 !unquoted procedure ArchCircle( $alias, $label, $sprite, $layer )
+    ArchElementGuard("ArchCircle")
     !$label = $Element_Label($alias, $label)
     circle "$label" as $alias <<%lower($layer)>>
 !endprocedure
@@ -2187,7 +2205,51 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !function $archimate_resolve_label( $label, $baseEntity )
     !return $archimate_label( $label, $baseEntity )
 !endfunction
+!procedure Archimate_Parse_Stereotypes($stereotypes)
+    !$ARCH_CTX_STEREOTYPE1 = "nostereotype"
+    !$ARCH_CTX_STEREOTYPE2 = "nostereotype"
+    !$ARCH_CTX_STEREOTYPE3 = "nostereotype"
+    !$ARCH_CTX_STEREOTYPE4 = "nostereotype"
+    !$ARCH_CTX_STEREOTYPE5 = "nostereotype"
+    !$remaining = %trim($stereotypes)
+    !if ($remaining == "")
+        !return
+    !endif
+    !$pos = %strpos($remaining, " ")
+    !if ($pos < 0)
+        !$ARCH_CTX_STEREOTYPE1 = $remaining
+        !return
+    !endif
+    !$ARCH_CTX_STEREOTYPE1 = %substr($remaining,0,$pos)
+    !$remaining = %trim(%substr($remaining,$pos+1))
+    !$pos = %strpos($remaining, " ")
+    !if ($pos < 0)
+        !$ARCH_CTX_STEREOTYPE2 = $remaining
+        !return
+    !endif
+    !$ARCH_CTX_STEREOTYPE2 = %substr($remaining,0,$pos)
+    !$remaining = %trim(%substr($remaining,$pos+1))
+    !$pos = %strpos($remaining, " ")
+    !if ($pos < 0)
+        !$ARCH_CTX_STEREOTYPE3 = $remaining
+        !return
+    !endif
+    !$ARCH_CTX_STEREOTYPE3 = %substr($remaining,0,$pos)
+    !$remaining = %trim(%substr($remaining,$pos+1))
+    !$pos = %strpos($remaining, " ")
+    !if ($pos < 0)
+        !$ARCH_CTX_STEREOTYPE4 = $remaining
+        !return
+    !endif
+    !$ARCH_CTX_STEREOTYPE4 = %substr($remaining,0,$pos)
+    !$remaining = %trim(%substr($remaining,$pos+1))
+    !$ARCH_CTX_STEREOTYPE5 = $remaining
+    !if (%strpos($remaining, " ") >= 0)
+        Trigger_Internal_Error("Maximum of 5 stereotypes supported. Remaining=[" + $remaining + "]")
+    !endif
+!endprocedure
 !procedure Archimate_Build_Context( $label, $stereotype="", $shape="", $layer="" )
+    Archimate_Parse_Stereotypes($stereotype)
     !$ARCH_CTX_ENTITY = $archimate_entity($stereotype)
     !$ARCH_CTX_BASEENTITY = $archimate_base_entity( $ARCH_CTX_ENTITY )
     !$ARCH_CTX_LABEL = $archimate_resolve_label( $label, $ARCH_CTX_BASEENTITY )
@@ -2221,8 +2283,14 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !$ARCH_CTX_STYLE_LAYER = ""
     !$ARCH_CTX_STYLE_COMPOSITE = ""
 !endprocedure
-!unquoted procedure ArchElement( $alias, $label, $stereotype="", $shape="", $layer="" )
+!procedure ArchElementGuard($caller=="")
+    !if ($ARCH_ALLOW_SHAPE_RENDER == %false()) 
+        Trigger_Internal_Error( $caller + " is an internal shape. Use ArchElement() with the required 'shape'" ) 
+    !endif
+!endprocedure
+!unquoted procedure ArchElement( $alias, $label, $stereotypes="", $shape="", $layer="" )
     Archimate_Build_Context( $label, $stereotype, $shape, $layer )
+    !$ARCH_ALLOW_SHAPE_RENDER = %true()
     !if ($ARCH_CTX_SHAPE == "actor")
         ArchActor( $alias, $ARCH_CTX_LABEL,$ARCH_CTX_SPRITE, $ARCH_CTX_LAYER )
     !elseif ($ARCH_CTX_SHAPE == "queue")
@@ -2248,8 +2316,9 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !elseif ($ARCH_CTX_SHAPE == "circle")
         ArchCircle( $alias, $ARCH_CTX_LABEL, $ARCH_CTX_SPRITE, $ARCH_CTX_LAYER )
     !else
-        ArchRectangle( $alias, $ARCH_CTX_LABEL, "", $ARCH_CTX_SPRITE, $ARCH_CTX_LAYER )
+        ArchRectangle( $alias, $ARCH_CTX_LABEL, $ARCH_CTX_SPRITE, $ARCH_CTX_LAYER )
     !endif
+    !$ARCH_ALLOW_SHAPE_RENDER = %false()
 !endprocedure
 !procedure Archimate_Composite_Open()
     !$ARCH_CTX_COMPOSITE_MODE = %true()

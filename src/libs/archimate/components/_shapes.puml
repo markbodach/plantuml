@@ -79,6 +79,8 @@
 
 
 !unquoted procedure ArchActor($alias, $label, $sprite, $layer)
+    ArchElementGuard("ArchActor")
+
     !$label = $Element_Label($alias, $label)
     !if ($archimate_show_sprite_for_shape("actor",$sprite))
         actor "$label" as $alias <<$sprite_arch_business_actor>> <<%lower($layer)>>
@@ -91,6 +93,8 @@
 
 
 !unquoted procedure ArchNode( $alias, $label, $sprite, $layer )
+    ArchElementGuard("ArchNode")
+
     !$label = $Element_Label($alias, $label)
     !if ($sprite == "sprite_arch_technology_node")
         node "$label" as $alias <<$sprite_arch_technology_node>> <<%lower($layer)>>
@@ -103,6 +107,7 @@
 
 
 !unquoted procedure ArchQueue( $alias, $label, $sprite, $layer )
+    ArchElementGuard("ArchQueue")
     !$label = $Element_Label($alias, $label)
     !if ($sprite == "sprite_arch_business_role")
         queue "$label" as $alias <<$sprite_arch_business_role>> <<%lower($layer)>>
@@ -114,6 +119,7 @@
 
 
 !unquoted procedure ArchFrame( $alias, $label, $sprite, $layer )
+    ArchElementGuard("ArchFrame")
     !$label = $Element_Label($alias, $label)
     !if ($sprite == "sprite_arch_business_product")
         frame "$label" as $alias <<$sprite_arch_business_product>> <<%lower($layer)>>
@@ -126,6 +132,7 @@
 
 
 !unquoted procedure ArchFile( $alias, $label, $sprite, $layer )
+    ArchElementGuard("ArchFile")
     !$label = $Element_Label($alias, $label)
     !if ($sprite == "sprite_arch_technology_artifact")
         file "$label" as $alias <<$sprite_arch_technology_artifact>> <<%lower($layer)>>
@@ -139,6 +146,7 @@
 
 
 !unquoted procedure ArchCloud( $alias, $label, $sprite, $layer )
+    ArchElementGuard("ArchCloud")
     !$label = $Element_Label($alias, $label)
     !if ($sprite == "sprite_arch_technology_communicationnetwork")
         cloud "$label" as $alias <<$sprite_arch_technology_communicationnetwork>> <<%lower($layer)>>
@@ -154,6 +162,7 @@
 
 
 !unquoted procedure ArchUseCase( $alias, $label, $sprite, $layer )
+    ArchElementGuard("ArchUseCase")
     !$label = $Element_Label($alias, $label)
     !if ($sprite == "sprite_arch_motivation_value")
         usecase "$label" as $alias <<$sprite_arch_motivation_value>> <<%lower($layer)>>
@@ -165,6 +174,7 @@
 
 
 !unquoted procedure ArchPackage( $alias, $label, $sprite, $layer )
+    ArchElementGuard("ArchPackage")
     !$label = $Element_Label($alias, $label)
     !if ($Archimate_Is_Composite())
 
@@ -190,13 +200,14 @@
 
 
 !unquoted procedure ArchProcess( $alias, $label, $sprite, $layer )
-
-    ArchRectangle( $alias, $label, "", $sprite, $layer )
+    ArchElementGuard("ArchProcess")
+    ArchRectangle( $alias, $label, $sprite, $layer )
 
 !endprocedure
 
 
 !unquoted procedure ArchFolder( $alias, $label, $sprite, $layer )
+    ArchElementGuard("ArchFolder")
     !$label = $Element_Label($alias, $label)
     folder "$label" as $alias <<%lower($layer)>>
 
@@ -204,6 +215,7 @@
 
 
 !unquoted procedure ArchCircle( $alias, $label, $sprite, $layer )
+    ArchElementGuard("ArchCircle")
     !$label = $Element_Label($alias, $label)
     circle "$label" as $alias <<%lower($layer)>>
 

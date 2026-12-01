@@ -1,7 +1,7 @@
 ========================================================
 Bundle Documentation
 Bundle Name: Core Framework
-Generated on: 2026-12-01 14:52:21 EST
+Generated on: 2026-12-01 15:47:42 EST
 ========================================================
 
 ========================================================
@@ -1923,6 +1923,7 @@ FILE: /c/dev/plantuml/src/libs/archimate/components/_rectangle.puml
 FILE: /c/dev/plantuml/src/libs/archimate/components/_component.puml
 ========================================================
 
+        'ArchRectangle($alias, $label, $sprite, $layer)
 ========================================================
 FILE: /c/dev/plantuml/src/libs/archimate/components/_shapes.puml
 ========================================================
