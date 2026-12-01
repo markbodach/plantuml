@@ -1,9 +1,9 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-01 10:52:48 EST
-' Build Commit Hash: 65d856051bb20525d2065f61e06730c8ddb1e55d
-' Build Commit Comment: Document Layout Model v11
+' Generated on: 2026-12-01 11:23:50 EST
+' Build Commit Hash: 10b7f0227380308729623c3bbdb7735d82a47541
+' Build Commit Comment: Document Layout Model v12
 ' ========================================================
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
@@ -347,7 +347,7 @@
     !return ( %strpos( $DOC_VALID_REGION, $REGISTRY_DEL + $region + $REGISTRY_DEL ) >= 0 )
 !endfunction
 !procedure Document_ValidateCurrentRegion($caller="")
-    !if (!$Document_IsValidRegion($DOC_CURRENT_REGION))
+    !if ($Document_IsValidRegion($DOC_CURRENT_REGION))
         Trigger_Internal_Error( $caller + " :: Invalid DOC_CURRENT_REGION=[" + $DOC_CURRENT_REGION + "] Valid Regions=[" + $DOC_VALID_REGION + "]" )
     !endif
 !endprocedure
@@ -383,9 +383,9 @@
     !$hasLastVar  = "$DOC_" + $region + "_HAS_LAST"
     !$hasFirst = %get_variable_value($hasFirstVar)
     !$hasLast  = %get_variable_value($hasLastVar)
-    !if ($hasFirst == %true()) &&  ($hasLast == %false())
+    !if (($hasFirst == %true()) && ($hasLast == %false()))
         Trigger_Internal_Error( "Region contains RegionFirst() but no matching RegionLast() [" + $region + "]" )
-    !elseif ($hasFirst == %false()) &&  ($hasLast == %true())
+    !else!if (($hasFirst == %false()) && ($hasLast == %true()))
         Trigger_Internal_Error( "Region contains RegionLast() but no matching RegionFirst() [" + $region + "]" )
     !endif
 !endprocedure

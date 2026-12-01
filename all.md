@@ -1,7 +1,7 @@
 ========================================================
 Bundle Documentation
 Bundle Name: Core Framework
-Generated on: 2026-12-01 10:52:48 EST
+Generated on: 2026-12-01 11:23:50 EST
 ========================================================
 
 ========================================================
@@ -770,28 +770,6 @@ FILE: /c/dev/plantuml/src/libs/stdlib/framework/_document_layout_model.puml
 ==============================================================================
 Sets the current document region.
 ==============================================================================
-!function $RegionTopAnchor($region)
-!if ($region == "HEADER")
-!return "DOC_HEADER_ANCHOR_TOP"
-!elseif ($region == "BODY")
-!return "DOC_BODY_ANCHOR_TOP"
-!elseif ($region == "FOOTER")
-!return "DOC_FOOTER_ANCHOR_TOP"
-!endif
-Trigger_Internal_Error( "Unknown document region for RegionTopAnchor [" + $region + "]" )
-!endfunction
-!function $RegionBottomAnchor($region)
-!if ($region == "HEADER")
-!return "DOC_HEADER_ANCHOR_BOTTOM"
-!elseif ($region == "BODY")
-!return "DOC_BODY_ANCHOR_BOTTOM"
-!elseif ($region == "FOOTER")
-!return "DOC_FOOTER_ANCHOR_BOTTOM"
-!endif
-Trigger_Internal_Error( "Unknown document region for RegionBottomAnchor [" + $region + "]" )
-!endfunction
-    'Document_CreateRel( $RegionTopAnchor($DOC_CURRENT_REGION), $element )
-    'Document_CreateRel( $element, $RegionBottomAnchor($DOC_CURRENT_REGION) )
     'Document_CreateRel(DOC_HEADER_ANCHOR_BOTTOM, DOC_BODY_TOP)
     'Document_CreateRel(DOC_BODY_BOTTOM, DOC_FOOTER_TOP)
 STEP 1 :: VARS includes

@@ -30,7 +30,7 @@
 !endfunction
 
 !procedure Document_ValidateCurrentRegion($caller="")
-    !if (!$Document_IsValidRegion($DOC_CURRENT_REGION))
+    !if ($Document_IsValidRegion($DOC_CURRENT_REGION))
         Trigger_Internal_Error( $caller + " :: Invalid DOC_CURRENT_REGION=[" + $DOC_CURRENT_REGION + "] Valid Regions=[" + $DOC_VALID_REGION + "]" )
     !endif
 !endprocedure
@@ -40,29 +40,6 @@
 !procedure Document_SetCurrentRegion($region)
     %set_variable_value( "$DOC_CURRENT_REGION", $region )
 !endprocedure
-
-'!function $RegionTopAnchor($region)
-'    !if ($region == "HEADER")
-'        !return "DOC_HEADER_ANCHOR_TOP"
-'    !elseif ($region == "BODY")
-'        !return "DOC_BODY_ANCHOR_TOP"
-'    !elseif ($region == "FOOTER")
-'        !return "DOC_FOOTER_ANCHOR_TOP"
-'    !endif
-'    Trigger_Internal_Error( "Unknown document region for RegionTopAnchor [" + $region + "]" )
-'!endfunction
-
-'!function $RegionBottomAnchor($region)
-'    !if ($region == "HEADER")
-'        !return "DOC_HEADER_ANCHOR_BOTTOM"
-'    !elseif ($region == "BODY")
-'        !return "DOC_BODY_ANCHOR_BOTTOM"
-'    !elseif ($region == "FOOTER")
-'        !return "DOC_FOOTER_ANCHOR_BOTTOM"
-'    !endif
-'    Trigger_Internal_Error( "Unknown document region for RegionBottomAnchor [" + $region + "]" )
-'!endfunction
-
 
 !procedure RegionFirst($element)
     !if ($DOC_CURRENT_REGION == "") 
@@ -79,7 +56,6 @@
     !$vn = "$DOC_" + $DOC_CURRENT_REGION + "_EMPTY"
     %set_variable_value($vn, %false())
 
-    'Document_CreateRel( $RegionTopAnchor($DOC_CURRENT_REGION), $element )
 !endprocedure
 
 
@@ -99,8 +75,6 @@
     !$vn = "$DOC_" + $DOC_CURRENT_REGION + "_EMPTY"
     %set_variable_value($vn, %false())
 
-    'Document_CreateRel( $element, $RegionBottomAnchor($DOC_CURRENT_REGION) )
-
 !endprocedure
 
 
@@ -112,13 +86,10 @@
     !$hasFirst = %get_variable_value($hasFirstVar)
     !$hasLast  = %get_variable_value($hasLastVar)
 
-    !if ($hasFirst == %true()) &&  ($hasLast == %false())
+    !if (($hasFirst == %true()) && ($hasLast == %false()))
         Trigger_Internal_Error( "Region contains RegionFirst() but no matching RegionLast() [" + $region + "]" )
-        
-
-    !elseif ($hasFirst == %false()) &&  ($hasLast == %true())
+    !else!if (($hasFirst == %false()) && ($hasLast == %true()))
         Trigger_Internal_Error( "Region contains RegionLast() but no matching RegionFirst() [" + $region + "]" )
-
     !endif
 
 !endprocedure

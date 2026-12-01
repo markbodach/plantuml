@@ -12,12 +12,12 @@ hide stereotype
 !includeurl MBpuml/theme-ontariohealth.puml 
 Register_Lib_All("OntarioHealth") 
 
-!include  Load_Lib_All() 
+Load_Lib_All() 
 
 
 Document_Header() 
 
-rectangle "2 Using DiagramWidth, ariaHidden, label.anchor, size0" as headerTitle <<title>><<diagramWidth>> 
+rectangle "Using DiagramWidth, ariaHidden, label.anchor, size0" as headerTitle <<title>><<diagramWidth>> 
 
 RegionFirst(headerTitle) 
 RegionLast(headerTitle) 
