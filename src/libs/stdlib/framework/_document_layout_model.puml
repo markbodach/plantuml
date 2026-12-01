@@ -24,6 +24,19 @@
 '==============================================================================
 ' Sets the current document region.
 '==============================================================================
+
+!function $Document_IsValidRegion($region)
+    !return ( %strpos( $DOC_VALID_REGION, $REGISTRY_DEL + $region + $REGISTRY_DEL ) >= 0 )
+!endfunction
+
+!procedure Document_ValidateCurrentRegion($caller="")
+    !if (!$Document_IsValidRegion($DOC_CURRENT_REGION))
+        Trigger_Internal_Error( $caller + " :: Invalid DOC_CURRENT_REGION=[" + $DOC_CURRENT_REGION + "] Valid Regions=[" + $DOC_VALID_REGION + "]" )
+    !endif
+!endprocedure
+
+
+
 !procedure Document_SetCurrentRegion($region)
     %set_variable_value( "$DOC_CURRENT_REGION", $region )
 !endprocedure
@@ -52,6 +65,11 @@
 
 
 !procedure RegionFirst($element)
+    !if ($DOC_CURRENT_REGION == "") 
+        Trigger_Internal_Error( "RegionFirst(" + $element + ") called before a document region was activated" )
+    !endif
+    Document_ValidateCurrentRegion("RegionFirst")
+
     !$vn = "$DOC_" + $DOC_CURRENT_REGION + "_FIRST"
     %set_variable_value($vn, $element)
 
@@ -66,7 +84,11 @@
 
 
 !procedure RegionLast($element)
-
+    !if ($DOC_CURRENT_REGION == "") 
+        Trigger_Internal_Error( "RegionLast(" + $element + ") called before a document region was activated" )
+    !endif
+    Document_ValidateCurrentRegion("RegionLast")
+    
     !$vn = "$DOC_" + $DOC_CURRENT_REGION + "_LAST"
     %set_variable_value($vn, $element)
 

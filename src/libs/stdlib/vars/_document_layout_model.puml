@@ -3,6 +3,7 @@
 !global $DOC_DEBUG ?= %false()
 
 !global $DOC_CURRENT_REGION = ""
+!global $DOC_VALID_REGION = $REGISTRY_DEL + "HEADER" + $REGISTRY_DEL + "BODY" + $REGISTRY_DEL + "FOOTER" + $REGISTRY_DEL
 
 !global $DOC_HEADER_EMPTY = %true()
 !global $DOC_HEADER_HAS_FIRST = %false()

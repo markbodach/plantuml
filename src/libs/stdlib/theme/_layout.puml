@@ -5,8 +5,8 @@
 ' !$variable_name ?= "variable_value"
 '---------------------------------------------------------
 
-!global $NODE_SEP ?= 75
-!global $RANK_SEP ?= 75
+!global $NODE_SEP ?= 12
+!global $RANK_SEP ?= 2
 !global $ROUND_CORNER ?= 10
 !global $MARGIN ?= 15
 !global $PADDING ?= 10

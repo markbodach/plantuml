@@ -1,9 +1,9 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-01 09:51:27 EST
-' Build Commit Hash: bae83fb361d5a6c5e8b653f1c69126a1048e7ecb
-' Build Commit Comment: dlm update 9
+' Generated on: 2026-12-01 10:52:48 EST
+' Build Commit Hash: 65d856051bb20525d2065f61e06730c8ddb1e55d
+' Build Commit Comment: Document Layout Model v11
 ' ========================================================
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
@@ -343,10 +343,22 @@
         $top -[hidden]down-> $bottom
     !endif
 !endprocedure
+!function $Document_IsValidRegion($region)
+    !return ( %strpos( $DOC_VALID_REGION, $REGISTRY_DEL + $region + $REGISTRY_DEL ) >= 0 )
+!endfunction
+!procedure Document_ValidateCurrentRegion($caller="")
+    !if (!$Document_IsValidRegion($DOC_CURRENT_REGION))
+        Trigger_Internal_Error( $caller + " :: Invalid DOC_CURRENT_REGION=[" + $DOC_CURRENT_REGION + "] Valid Regions=[" + $DOC_VALID_REGION + "]" )
+    !endif
+!endprocedure
 !procedure Document_SetCurrentRegion($region)
     %set_variable_value( "$DOC_CURRENT_REGION", $region )
 !endprocedure
 !procedure RegionFirst($element)
+    !if ($DOC_CURRENT_REGION == "") 
+        Trigger_Internal_Error( "RegionFirst(" + $element + ") called before a document region was activated" )
+    !endif
+    Document_ValidateCurrentRegion("RegionFirst")
     !$vn = "$DOC_" + $DOC_CURRENT_REGION + "_FIRST"
     %set_variable_value($vn, $element)
     !$vn = "$DOC_" + $DOC_CURRENT_REGION + "_HAS_FIRST" 
@@ -355,6 +367,10 @@
     %set_variable_value($vn, %false())
 !endprocedure
 !procedure RegionLast($element)
+    !if ($DOC_CURRENT_REGION == "") 
+        Trigger_Internal_Error( "RegionLast(" + $element + ") called before a document region was activated" )
+    !endif
+    Document_ValidateCurrentRegion("RegionLast")
     !$vn = "$DOC_" + $DOC_CURRENT_REGION + "_LAST"
     %set_variable_value($vn, $element)
     !$vn = "$DOC_" + $DOC_CURRENT_REGION + "_HAS_LAST" 
@@ -493,6 +509,7 @@ Document_SetCurrentRegion("HEADER")
 !global $DOC_WIDTH ?= 1350
 !global $DOC_DEBUG ?= %false()
 !global $DOC_CURRENT_REGION = ""
+!global $DOC_VALID_REGION = $REGISTRY_DEL + "HEADER" + $REGISTRY_DEL + "BODY" + $REGISTRY_DEL + "FOOTER" + $REGISTRY_DEL
 !global $DOC_HEADER_EMPTY = %true()
 !global $DOC_HEADER_HAS_FIRST = %false()
 !global $DOC_HEADER_HAS_LAST  = %false()
@@ -2374,8 +2391,8 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     Inherit_If("SIZE_LINE_ELEMENT","SIZE_LINE")
 !endprocedure
 !procedure Load_Lib_Theme_StdLib_Layout()
-!global $NODE_SEP ?= 75
-!global $RANK_SEP ?= 75
+!global $NODE_SEP ?= 12
+!global $RANK_SEP ?= 2
 !global $ROUND_CORNER ?= 10
 !global $MARGIN ?= 15
 !global $PADDING ?= 10
