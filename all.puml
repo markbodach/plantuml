@@ -1,9 +1,9 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-01 15:47:42 EST
-' Build Commit Hash: 1e7e16e07575aaaf75d014bc7c7459174e15fa15
-' Build Commit Comment: sterotypes refactor v1
+' Generated on: 2026-12-01 16:01:18 EST
+' Build Commit Hash: effcb093a308ce8768f9445564f7973502b82cb5
+' Build Commit Comment: sterotypes refactor v2
 ' ========================================================
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
@@ -680,6 +680,22 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
         !$remaining = %substr( $remaining, $pos + %strlen($find) )
     !endwhile
     !return $result + $remaining
+!endfunction
+!function $Pop_First_Word($text)
+    !$text = %trim($text)
+    !$pos = %strpos($text, " ")
+    !if ($pos < 0)
+        !return $text
+    !endif
+    !return %substr($text, 0, $pos)
+!endfunction
+!function $Remove_First_Word($text)
+    !$text = %trim($text)
+    !$pos = %strpos($text, " ")
+    !if ($pos < 0)
+        !return ""
+    !endif
+    !return %trim(%substr($text, $pos + 1))
 !endfunction
 !function $has_dollar($name)
     !return (%strlen($name) > 0) && (%substr($name, 0, 1) == %chr(36))
@@ -2211,41 +2227,29 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !$ARCH_CTX_STEREOTYPE3 = "nostereotype"
     !$ARCH_CTX_STEREOTYPE4 = "nostereotype"
     !$ARCH_CTX_STEREOTYPE5 = "nostereotype"
-    !$remaining = %trim($stereotypes)
-    !if ($remaining == "")
-        !return
+    !$remaining = %trim($stereotype)
+    !if ($remaining != "")
+        !$ARCH_CTX_STEREOTYPE1 = $Pop_First_Word($remaining)
+        !$remaining = $Remove_First_Word($remaining)
     !endif
-    !$pos = %strpos($remaining, " ")
-    !if ($pos < 0)
-        !$ARCH_CTX_STEREOTYPE1 = $remaining
-        !return
+    !if ($remaining != "")
+        !$ARCH_CTX_STEREOTYPE2 = $Pop_First_Word($remaining)
+        !$remaining = $Remove_First_Word($remaining)
     !endif
-    !$ARCH_CTX_STEREOTYPE1 = %substr($remaining,0,$pos)
-    !$remaining = %trim(%substr($remaining,$pos+1))
-    !$pos = %strpos($remaining, " ")
-    !if ($pos < 0)
-        !$ARCH_CTX_STEREOTYPE2 = $remaining
-        !return
+    !if ($remaining != "")
+        !$ARCH_CTX_STEREOTYPE3 = $Pop_First_Word($remaining)
+        !$remaining = $Remove_First_Word($remaining)
     !endif
-    !$ARCH_CTX_STEREOTYPE2 = %substr($remaining,0,$pos)
-    !$remaining = %trim(%substr($remaining,$pos+1))
-    !$pos = %strpos($remaining, " ")
-    !if ($pos < 0)
-        !$ARCH_CTX_STEREOTYPE3 = $remaining
-        !return
+    !if ($remaining != "")
+        !$ARCH_CTX_STEREOTYPE4 = $Pop_First_Word($remaining)
+        !$remaining = $Remove_First_Word($remaining)
     !endif
-    !$ARCH_CTX_STEREOTYPE3 = %substr($remaining,0,$pos)
-    !$remaining = %trim(%substr($remaining,$pos+1))
-    !$pos = %strpos($remaining, " ")
-    !if ($pos < 0)
-        !$ARCH_CTX_STEREOTYPE4 = $remaining
-        !return
+    !if ($remaining != "")
+        !$ARCH_CTX_STEREOTYPE5 = $Pop_First_Word($remaining)
+        !$remaining = $Remove_First_Word($remaining)
     !endif
-    !$ARCH_CTX_STEREOTYPE4 = %substr($remaining,0,$pos)
-    !$remaining = %trim(%substr($remaining,$pos+1))
-    !$ARCH_CTX_STEREOTYPE5 = $remaining
-    !if (%strpos($remaining, " ") >= 0)
-        Trigger_Internal_Error("Maximum of 5 stereotypes supported. Remaining=[" + $remaining + "]")
+    !if ($remaining != "")
+        Trigger_Internal_Error("Maximum of 5 stereotypes supported. Remaining=[" + $remaining + "]" )
     !endif
 !endprocedure
 !procedure Archimate_Build_Context( $label, $stereotype="", $shape="", $layer="" )

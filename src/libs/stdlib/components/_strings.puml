@@ -71,3 +71,21 @@
     !return $result + $remaining
 
 !endfunction
+
+!function $Pop_First_Word($text)
+    !$text = %trim($text)
+    !$pos = %strpos($text, " ")
+    !if ($pos < 0)
+        !return $text
+    !endif
+    !return %substr($text, 0, $pos)
+!endfunction
+
+!function $Remove_First_Word($text)
+    !$text = %trim($text)
+    !$pos = %strpos($text, " ")
+    !if ($pos < 0)
+        !return ""
+    !endif
+    !return %trim(%substr($text, $pos + 1))
+!endfunction
