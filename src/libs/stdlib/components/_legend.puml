@@ -2,8 +2,8 @@
 ' LEGEND
 ' ========================================================
 
-!procedure Document_LegendComposite($title)
-    card $title as DOC_LEGEND <<legend>> {
+!procedure Document_LegendComposite($title, )
+    card "$title" as DOC_LEGEND <<legend>> {
 !endprocedure
 
 

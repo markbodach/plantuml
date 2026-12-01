@@ -1,9 +1,9 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2026-11-30 16:33:26 EST
-' Build Commit Hash: 957fa529e179494f58dc34cafe17056fe5442637
-' Build Commit Comment: dlm update 8
+' Generated on: 2026-12-01 09:51:27 EST
+' Build Commit Hash: bae83fb361d5a6c5e8b653f1c69126a1048e7ecb
+' Build Commit Comment: dlm update 9
 ' ========================================================
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
@@ -336,8 +336,12 @@
         card "" as $alias <<layoutAnchor>> <<$stereotype>> <<$widthStereo>>
     !endif
 !endprocedure
-!procedure Document_CreateRel($top, $bottom)
-    $top -[hidden]down-> $bottom
+!procedure Document_CreateRel($top, $bottom, $debug_tf=$DOC_DEBUG)
+    !if ($debug_tf)
+        $top -down-> $bottom
+    !else
+        $top -[hidden]down-> $bottom
+    !endif
 !endprocedure
 !procedure Document_SetCurrentRegion($region)
     %set_variable_value( "$DOC_CURRENT_REGION", $region )
@@ -383,7 +387,7 @@ Document_SetCurrentRegion("HEADER")
     !endif
     Document_CreateAnchor($debug_anchor, DOC_HEADER_TOP, layoutAnchorHeader, $widthStereo, $debug_tf)
 !endprocedure
-!procedure Document_HeaderEnd($widthStereo="diagramAutoWidth", $debug_tf=$DOC_DEBUG)
+!procedure Document_HeaderEnd($widthStereo="diagramWidth", $debug_tf=$DOC_DEBUG)
     !$debug_anchor = " "
     !if ($debug_tf)
         !$debug_anchor = "Document_Header_Anchor_Bottom"
@@ -411,7 +415,7 @@ Document_SetCurrentRegion("HEADER")
     !endif
     Document_CreateAnchor($debug_anchor, DOC_BODY_TOP, layoutAnchorBody, $widthStereo,  $debug_tf) 
 !endprocedure
-!procedure Document_BodyEnd($widthStereo="diagramAutoWidth", $debug_tf=$DOC_DEBUG)
+!procedure Document_BodyEnd($widthStereo="diagramWidth", $debug_tf=$DOC_DEBUG)
     !$debug_anchor = " "
     !if ($debug_tf)
         !$debug_anchor = "Document_Body_Anchor_Bottom"
@@ -439,7 +443,7 @@ Document_SetCurrentRegion("HEADER")
     !endif
     Document_CreateAnchor($debug_anchor, DOC_FOOTER_TOP, layoutAnchorFooter, $widthStereo, $debug_tf) 
 !endprocedure
-!procedure Document_FooterEnd($widthStereo="diagramAutoWidth", $debug_tf=$DOC_DEBUG)
+!procedure Document_FooterEnd($widthStereo="diagramWidth", $debug_tf=$DOC_DEBUG)
     !$debug_anchor = " "
     !if ($debug_tf)
         !$debug_anchor = "Document_Footer_Anchor_Bottom"
@@ -1503,8 +1507,8 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !procedure Dump_Corruption_Registry()
     Trigger_Breakpoint("CORRUPTION_REGISTRY","variables=[" + $Registry_Get($REGISTRY_CORRUPTION_VARIABLES) + "]")
 !endprocedure
-!procedure Document_LegendComposite($title)
-    card $title as DOC_LEGEND <<legend>> {
+!procedure Document_LegendComposite($title, )
+    card "$title" as DOC_LEGEND <<legend>> {
 !endprocedure
 !procedure Document_LegendCompositeEnd()
     }
