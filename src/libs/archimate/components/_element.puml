@@ -53,7 +53,7 @@
 
     !else
 
-        ArchRectangle( $alias, $ARCH_CTX_LABEL, $ARCH_CTX_SPRITE, $ARCH_CTX_LAYER )
+        ArchRectangle( $alias, $ARCH_CTX_LABEL, "", $ARCH_CTX_SPRITE, $ARCH_CTX_LAYER )
 
     !endif
 

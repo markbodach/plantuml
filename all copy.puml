@@ -1,9 +1,9 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-01 10:52:48 EST
-' Build Commit Hash: 65d856051bb20525d2065f61e06730c8ddb1e55d
-' Build Commit Comment: Document Layout Model v11
+' Generated on: 2026-12-01 13:52:20 EST
+' Build Commit Hash: 21565ac1410ef47684c32872e7527ec80b1cb606
+' Build Commit Comment: Document Layout Model v16
 ' ========================================================
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
@@ -333,7 +333,7 @@
     !if ($debug_tf)
         card "$name" as $alias <<layoutAnchor>> <<$stereotype>> <<$widthStereo>> <<layoutAnchorDebug>>
     !else
-        card "" as $alias <<layoutAnchor>> <<$stereotype>> <<$widthStereo>>
+        card " " as $alias <<layoutAnchor>> <<$stereotype>> <<$widthStereo>>
     !endif
 !endprocedure
 !procedure Document_CreateRel($top, $bottom, $debug_tf=$DOC_DEBUG)
@@ -347,7 +347,7 @@
     !return ( %strpos( $DOC_VALID_REGION, $REGISTRY_DEL + $region + $REGISTRY_DEL ) >= 0 )
 !endfunction
 !procedure Document_ValidateCurrentRegion($caller="")
-    !if (!$Document_IsValidRegion($DOC_CURRENT_REGION))
+    !if ($Document_IsValidRegion($DOC_CURRENT_REGION) == %false() )
         Trigger_Internal_Error( $caller + " :: Invalid DOC_CURRENT_REGION=[" + $DOC_CURRENT_REGION + "] Valid Regions=[" + $DOC_VALID_REGION + "]" )
     !endif
 !endprocedure
@@ -383,24 +383,24 @@
     !$hasLastVar  = "$DOC_" + $region + "_HAS_LAST"
     !$hasFirst = %get_variable_value($hasFirstVar)
     !$hasLast  = %get_variable_value($hasLastVar)
-    !if ($hasFirst == %true()) &&  ($hasLast == %false())
+    !if ($hasFirst == %true()) && ($hasLast == %false())
         Trigger_Internal_Error( "Region contains RegionFirst() but no matching RegionLast() [" + $region + "]" )
-    !elseif ($hasFirst == %false()) &&  ($hasLast == %true())
+    !elseif ($hasFirst == %false()) && ($hasLast == %true())
         Trigger_Internal_Error( "Region contains RegionLast() but no matching RegionFirst() [" + $region + "]" )
     !endif
 !endprocedure
 !procedure Document_Header($widthStereo="diagramWidth", $debug_tf=$DOC_DEBUG)
 top to bottom direction
-Document_SetCurrentRegion("HEADER")
+    Document_SetCurrentRegion("HEADER")
     !$debug_header = " "
     !$debug_anchor = " "
+    !$debug_stereotype = "documentRegionDebugOff"
     !if ($debug_tf) 
         !$debug_header = "Document_Header"
         !$debug_anchor = "Document_Header_Anchor_TOP"
-        rectangle "$debug_header" as DOC_HEADER <<documentRegion>> <<documentRegionHeader>> <<documentRegionDebug>> {
-    !else 
-        rectangle "$debug_header" as DOC_HEADER <<documentRegion>> <<documentRegionHeader>> {
+        !$debug_stereotype = "documentRegionDebug"
     !endif
+    rectangle "$debug_header" as DOC_HEADER <<documentRegion>> <<documentRegionHeader>> <<$debug_stereotype>> {
     Document_CreateAnchor($debug_anchor, DOC_HEADER_TOP, layoutAnchorHeader, $widthStereo, $debug_tf)
 !endprocedure
 !procedure Document_HeaderEnd($widthStereo="diagramWidth", $debug_tf=$DOC_DEBUG)
@@ -422,13 +422,13 @@ Document_SetCurrentRegion("HEADER")
     Document_SetCurrentRegion("BODY")
     !$debug_body = " "
     !$debug_anchor = " "
+    !$debug_stereotype = "documentRegionDebugOff"
     !if ($debug_tf) 
         !$debug_body = "Document_Body"
         !$debug_anchor = "Document_Body_Anchor_Top"
-        rectangle "$debug_body" as DOC_BODY <<documentRegion>> <<documentRegionBody>> <<documentRegionDebug>> {
-    !else 
-        rectangle "$debug_body" as DOC_BODY <<documentRegion>> <<documentRegionBody>> {
+        !$debug_stereotype = "documentRegionDebug"
     !endif
+    rectangle "$debug_body" as DOC_BODY <<documentRegion>> <<documentRegionBody>> <<$debug_stereotype>> {
     Document_CreateAnchor($debug_anchor, DOC_BODY_TOP, layoutAnchorBody, $widthStereo,  $debug_tf) 
 !endprocedure
 !procedure Document_BodyEnd($widthStereo="diagramWidth", $debug_tf=$DOC_DEBUG)
@@ -450,13 +450,13 @@ Document_SetCurrentRegion("HEADER")
     Document_SetCurrentRegion("FOOTER")
     !$debug_footer = " "
     !$debug_anchor = " "
+    !$debug_stereotype = "documentRegionDebugOff"
     !if ($debug_tf) 
         !$debug_footer = "Document_Footer"
         !$debug_anchor = "Document_Footer_Anchor_TOP"
-        rectangle "$debug_footer" as DOC_FOOTER <<documentRegion>><<documentRegionFooter>><<documentRegionDebug>> {
-    !else 
-        rectangle "$debug_footer" as DOC_FOOTER <<documentRegion>><<documentRegionFooter>> {
+        !$debug_stereotype = "documentRegionDebug"
     !endif
+    rectangle "$debug_footer" as DOC_FOOTER <<documentRegion>> <<documentRegionFooter>> <<$debug_stereotype>> {
     Document_CreateAnchor($debug_anchor, DOC_FOOTER_TOP, layoutAnchorFooter, $widthStereo, $debug_tf) 
 !endprocedure
 !procedure Document_FooterEnd($widthStereo="diagramWidth", $debug_tf=$DOC_DEBUG)
@@ -481,6 +481,7 @@ Document_SetCurrentRegion("HEADER")
 !global $SKINPARAM_ENABLED ?= %false()
 !global $UNSET ?= "__UML_UNSET__"
 !global $POUND ?= "#"
+!global $SHOW_ALIAS ?= %false()
 !global $CORRUPTION_DIAGNOSTICS ?= %false()
 !global $CORRUPTION_VARIABLE_DEL = "|"
 !global $CORRUPTION_VARIABLES ?= "" + $CORRUPTION_VARIABLE_DEL + ""
@@ -856,6 +857,18 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !function $framed_title( $text, $width = 60, $horizontal = 2, $vertical = 1 )
     !$centered = $center_text( $text, $width )
     !return $surround( $centered, $horizontal, $vertical )
+!endfunction
+!function $Element_Label($alias, $label)
+    !if ($SHOW_ALIAS == %true())
+        !if (%strpos($label, "" + $alias + " :: ") < 0)
+            !if (($label == "") || ($label == " ")) 
+                !return $label
+            !else
+                !return "" + $alias + " :: " + $label + ""
+            !endif
+        !endif
+    !endif
+    !return $label
 !endfunction
 !function $is_hex_digit($c)
   !$c = %upper($c)
@@ -1983,6 +1996,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !return "rectangle"
 !endfunction
 !unquoted procedure ArchActor($alias, $label, $sprite, $layer)
+    !$label = $Element_Label($alias, $label)
     !if ($archimate_show_sprite_for_shape("actor",$sprite))
         actor "$label" as $alias <<$sprite_arch_business_actor>> <<%lower($layer)>>
     !else
@@ -1990,6 +2004,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !endif
 !endprocedure
 !unquoted procedure ArchNode( $alias, $label, $sprite, $layer )
+    !$label = $Element_Label($alias, $label)
     !if ($sprite == "sprite_arch_technology_node")
         node "$label" as $alias <<$sprite_arch_technology_node>> <<%lower($layer)>>
     !else
@@ -1997,6 +2012,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !endif
 !endprocedure
 !unquoted procedure ArchQueue( $alias, $label, $sprite, $layer )
+    !$label = $Element_Label($alias, $label)
     !if ($sprite == "sprite_arch_business_role")
         queue "$label" as $alias <<$sprite_arch_business_role>> <<%lower($layer)>>
     !else
@@ -2004,6 +2020,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !endif
 !endprocedure
 !unquoted procedure ArchFrame( $alias, $label, $sprite, $layer )
+    !$label = $Element_Label($alias, $label)
     !if ($sprite == "sprite_arch_business_product")
         frame "$label" as $alias <<$sprite_arch_business_product>> <<%lower($layer)>>
     !else
@@ -2011,6 +2028,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !endif
 !endprocedure
 !unquoted procedure ArchFile( $alias, $label, $sprite, $layer )
+    !$label = $Element_Label($alias, $label)
     !if ($sprite == "sprite_arch_technology_artifact")
         file "$label" as $alias <<$sprite_arch_technology_artifact>> <<%lower($layer)>>
     !elseif ($sprite == "sprite_arch_implementation_deliverable")
@@ -2020,6 +2038,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !endif
 !endprocedure
 !unquoted procedure ArchCloud( $alias, $label, $sprite, $layer )
+    !$label = $Element_Label($alias, $label)
     !if ($sprite == "sprite_arch_technology_communicationnetwork")
         cloud "$label" as $alias <<$sprite_arch_technology_communicationnetwork>> <<%lower($layer)>>
     !elseif ($sprite == "sprite_arch_technology_distributionnetwork")
@@ -2031,6 +2050,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !endif
 !endprocedure
 !unquoted procedure ArchUseCase( $alias, $label, $sprite, $layer )
+    !$label = $Element_Label($alias, $label)
     !if ($sprite == "sprite_arch_motivation_value")
         usecase "$label" as $alias <<$sprite_arch_motivation_value>> <<%lower($layer)>>
     !else
@@ -2038,6 +2058,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !endif
 !endprocedure
 !unquoted procedure ArchPackage( $alias, $label, $sprite, $layer )
+    !$label = $Element_Label($alias, $label)
     !if ($Archimate_Is_Composite())
         !if ($sprite == "sprite_arch_implementation_workpackage")
             package "$label" as $alias <<$sprite_arch_implementation_workpackage>> <<%lower($layer)>> <<$ARCH_CTX_STYLE_LAYER>> <<composite>> <<$ARCH_CTX_STYLE_COMPOSITE>> {
@@ -2060,9 +2081,11 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     ArchRectangle( $alias, $label, $sprite, $layer )
 !endprocedure
 !unquoted procedure ArchFolder( $alias, $label, $sprite, $layer )
+    !$label = $Element_Label($alias, $label)
     folder "$label" as $alias <<%lower($layer)>>
 !endprocedure
 !unquoted procedure ArchCircle( $alias, $label, $sprite, $layer )
+    !$label = $Element_Label($alias, $label)
     circle "$label" as $alias <<%lower($layer)>>
 !endprocedure
 !function $archimate_label( $label, $entity)
@@ -2712,6 +2735,8 @@ Inherit_If("SIZE_LINE_TITLE", "SIZE_LINE")
 .layoutAnchorBody {
 }
 .layoutAnchorFooter {
+}
+.documentRegionDebugOff {
 }
 .documentRegionDebug {
     BackgroundColor #FFF8DC

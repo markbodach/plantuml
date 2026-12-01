@@ -4,6 +4,7 @@
 !global $ARCH_CTX_DEFAULT_LAYER = ""
 !global $ARCH_CTX_SHAPE       = ""
 !global $ARCH_CTX_SPRITE      = ""
+!global $ARCH_CTX_STEREOTYPES = ""
 
 !global $ARCH_CTX_LABEL       = ""
 !global $ARCH_CTX_COMPOSITE_MODE = %false()

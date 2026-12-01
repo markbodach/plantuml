@@ -191,7 +191,7 @@
 
 !unquoted procedure ArchProcess( $alias, $label, $sprite, $layer )
 
-    ArchRectangle( $alias, $label, $sprite, $layer )
+    ArchRectangle( $alias, $label, "", $sprite, $layer )
 
 !endprocedure
 

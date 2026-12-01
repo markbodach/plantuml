@@ -4,6 +4,10 @@
 
 <style>
 
+.nostereotype {
+    'EMPTY
+}
+
 .diagramWidth {
     MinimumWidth $DOC_WIDTH
 }

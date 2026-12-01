@@ -2,7 +2,7 @@
 
     !if ($sprite != "") && ($archimate_sprite_base_entity($sprite) != "component")
 
-        ArchRectangle($alias, $label, $sprite, $layer)
+        ArchRectangle($alias, $label, "", $sprite, $layer)
 
     !else
 
