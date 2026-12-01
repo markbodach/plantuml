@@ -1,4 +1,4 @@
-!procedure ArchElementGuard($caller=="")
+!procedure ArchElementGuard($caller="")
     !if ($ARCH_ALLOW_SHAPE_RENDER == %false()) 
         Trigger_Internal_Error( $caller + " is an internal shape. Use ArchElement() with the required 'shape'" ) 
     !endif

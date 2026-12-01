@@ -1,9 +1,9 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-01 16:01:18 EST
-' Build Commit Hash: effcb093a308ce8768f9445564f7973502b82cb5
-' Build Commit Comment: sterotypes refactor v2
+' Generated on: 2026-12-01 16:09:02 EST
+' Build Commit Hash: 8122de1f1b9d1aee0f1b28240e5f5e97e28a41c2
+' Build Commit Comment: sterotypes refactor v3
 ' ========================================================
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
@@ -2287,7 +2287,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !$ARCH_CTX_STYLE_LAYER = ""
     !$ARCH_CTX_STYLE_COMPOSITE = ""
 !endprocedure
-!procedure ArchElementGuard($caller=="")
+!procedure ArchElementGuard($caller="")
     !if ($ARCH_ALLOW_SHAPE_RENDER == %false()) 
         Trigger_Internal_Error( $caller + " is an internal shape. Use ArchElement() with the required 'shape'" ) 
     !endif
