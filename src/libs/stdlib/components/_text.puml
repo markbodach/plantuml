@@ -357,8 +357,12 @@
 
 !function $Element_Label($alias, $label)
     !if ($SHOW_ALIAS == %true())
-        !if (%strpos($label, "[" + $alias + "]") < 0)
-            !return "[" + $alias + "] " + $label
+        !if (%strpos($label, "" + $alias + " :: ") < 0)
+            !if (($label == "") || ($label == " ")) 
+                !return $label
+            !else
+                !return "" + $alias + " :: " + $label + ""
+            !endif
         !endif
     !endif
     !return $label

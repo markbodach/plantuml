@@ -1,9 +1,10 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-01 12:55:00 EST
-' Build Commit Hash: 107e34c0ddb77224622bc0ef39588d1b7ed42895
-' Build Commit Comment: Document Layout Model v14
+' Generated on: 2026-12-01 13:16:40 EST
+' Build Commit Hash: 688a42bd1de9f4fc7483034063d5f620bdce86cb
+' Build Commit Comment: SAADSD:AS
+D:AS
 ' ========================================================
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
@@ -860,8 +861,12 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !endfunction
 !function $Element_Label($alias, $label)
     !if ($SHOW_ALIAS == %true())
-        !if (%strpos($label, "[" + $alias + "]") < 0)
-            !return "[" + $alias + "] " + $label
+        !if (%strpos($label, "" + $alias + " :: ") < 0)
+            !if (($label == "") || ($label == " ")) 
+                !return $label
+            !else
+                !return "" + $alias + " :: " + $label + ""
+            !endif
         !endif
     !endif
     !return $label
@@ -1992,7 +1997,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !return "rectangle"
 !endfunction
 !unquoted procedure ArchActor($alias, $label, $sprite, $layer)
-    $label = $Element_Label($alias, $label)
+    !$label = $Element_Label($alias, $label)
     !if ($archimate_show_sprite_for_shape("actor",$sprite))
         actor "$label" as $alias <<$sprite_arch_business_actor>> <<%lower($layer)>>
     !else
@@ -2000,7 +2005,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !endif
 !endprocedure
 !unquoted procedure ArchNode( $alias, $label, $sprite, $layer )
-    $label = $Element_Label($alias, $label)
+    !$label = $Element_Label($alias, $label)
     !if ($sprite == "sprite_arch_technology_node")
         node "$label" as $alias <<$sprite_arch_technology_node>> <<%lower($layer)>>
     !else
@@ -2008,7 +2013,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !endif
 !endprocedure
 !unquoted procedure ArchQueue( $alias, $label, $sprite, $layer )
-    $label = $Element_Label($alias, $label)
+    !$label = $Element_Label($alias, $label)
     !if ($sprite == "sprite_arch_business_role")
         queue "$label" as $alias <<$sprite_arch_business_role>> <<%lower($layer)>>
     !else
@@ -2016,7 +2021,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !endif
 !endprocedure
 !unquoted procedure ArchFrame( $alias, $label, $sprite, $layer )
-    $label = $Element_Label($alias, $label)
+    !$label = $Element_Label($alias, $label)
     !if ($sprite == "sprite_arch_business_product")
         frame "$label" as $alias <<$sprite_arch_business_product>> <<%lower($layer)>>
     !else
@@ -2024,7 +2029,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !endif
 !endprocedure
 !unquoted procedure ArchFile( $alias, $label, $sprite, $layer )
-    $label = $Element_Label($alias, $label)
+    !$label = $Element_Label($alias, $label)
     !if ($sprite == "sprite_arch_technology_artifact")
         file "$label" as $alias <<$sprite_arch_technology_artifact>> <<%lower($layer)>>
     !elseif ($sprite == "sprite_arch_implementation_deliverable")
@@ -2034,7 +2039,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !endif
 !endprocedure
 !unquoted procedure ArchCloud( $alias, $label, $sprite, $layer )
-    $label = $Element_Label($alias, $label)
+    !$label = $Element_Label($alias, $label)
     !if ($sprite == "sprite_arch_technology_communicationnetwork")
         cloud "$label" as $alias <<$sprite_arch_technology_communicationnetwork>> <<%lower($layer)>>
     !elseif ($sprite == "sprite_arch_technology_distributionnetwork")
@@ -2046,7 +2051,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !endif
 !endprocedure
 !unquoted procedure ArchUseCase( $alias, $label, $sprite, $layer )
-    $label = $Element_Label($alias, $label)
+    !$label = $Element_Label($alias, $label)
     !if ($sprite == "sprite_arch_motivation_value")
         usecase "$label" as $alias <<$sprite_arch_motivation_value>> <<%lower($layer)>>
     !else
@@ -2054,7 +2059,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !endif
 !endprocedure
 !unquoted procedure ArchPackage( $alias, $label, $sprite, $layer )
-    $label = $Element_Label($alias, $label)
+    !$label = $Element_Label($alias, $label)
     !if ($Archimate_Is_Composite())
         !if ($sprite == "sprite_arch_implementation_workpackage")
             package "$label" as $alias <<$sprite_arch_implementation_workpackage>> <<%lower($layer)>> <<$ARCH_CTX_STYLE_LAYER>> <<composite>> <<$ARCH_CTX_STYLE_COMPOSITE>> {
@@ -2077,11 +2082,11 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     ArchRectangle( $alias, $label, $sprite, $layer )
 !endprocedure
 !unquoted procedure ArchFolder( $alias, $label, $sprite, $layer )
-    $label = $Element_Label($alias, $label)
+    !$label = $Element_Label($alias, $label)
     folder "$label" as $alias <<%lower($layer)>>
 !endprocedure
 !unquoted procedure ArchCircle( $alias, $label, $sprite, $layer )
-    $label = $Element_Label($alias, $label)
+    !$label = $Element_Label($alias, $label)
     circle "$label" as $alias <<%lower($layer)>>
 !endprocedure
 !function $archimate_label( $label, $entity)
