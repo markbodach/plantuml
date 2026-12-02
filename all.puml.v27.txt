@@ -1,9 +1,9 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-02 11:25:32 EST
-' Build Commit Hash: 1bea08fcd0e7e9fe0b1c693798b4eb223a379fc7
-' Build Commit Comment: sterotypes refactor v5
+' Generated on: 2026-12-02 11:44:16 EST
+' Build Commit Hash: fd9c5f0c33372b413cebc7c0e3b1c325473cc6e0
+' Build Commit Comment: refactoring ArchElement v1
 ' ========================================================
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
@@ -1993,7 +1993,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !endprocedure
 !unquoted procedure ArchComponent($alias, $label, $sprite, $layer)
     !if ($sprite != "") && ($archimate_sprite_base_entity($sprite) != "component")
-        ArchElement($alias, $label, $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE, $sprite, $layer)
+        ArchElement($alias, $label, $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE, $ARCHIMATE_DEFAULT_STEREOTYPE, $sprite, $layer)
     !else
         component "$label" as $alias <<%lower($layer)>>
     !endif
@@ -2305,8 +2305,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
         !$ARCH_CTX_STEREOTYPE4 = $ARCH_CTX_STEREOTYPE5
         !$ARCH_CTX_STEREOTYPE5 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
     !endif
-    !$effectiveStereotype =
-        $ARCH_CTX_ARCHIMATE_STEREOTYPE
+    !$effectiveStereotype = $ARCH_CTX_ARCHIMATE_STEREOTYPE
     !if (($effectiveStereotype == "") && ($shape != ""))
         !$effectiveStereotype = $shape
     !endif
@@ -2836,6 +2835,8 @@ Inherit_If("SIZE_LINE_TITLE", "SIZE_LINE")
 }
 </style>
 !endprocedure
+!procedure Write_Lib_Style_Stdlib_Aria()
+<style>
 .ariaHidden {
 }
 .ariaPresentation {
@@ -2857,6 +2858,8 @@ Inherit_If("SIZE_LINE_TITLE", "SIZE_LINE")
 .ariaRole-sectionhead {}
 .ariaRole-tooltip {}
 .ariaRole-main {}
+</style>
+!endprocedure 
 !procedure Write_Lib_Style_Stdlib_Document_Layout_Model()
 <style>
 .noStylingStereoType {
@@ -3042,6 +3045,7 @@ component {
 !procedure Load_Lib_Styles_Stdlib()
     Write_Lib_Style_Stdlib_Utilities()
     Write_Lib_Style_Stdlib_Transparent()
+    Write_Lib_Style_Stdlib_Aria()
     Write_Lib_Style_Stdlib_Document_Layout_Model()
     Write_Lib_Style_Stdlib_Card()
     Write_Lib_Style_Stdlib_Panel()

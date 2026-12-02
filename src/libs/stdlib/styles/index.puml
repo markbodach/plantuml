@@ -3,6 +3,7 @@
 
 !include _aria.puml
 !include _document_layout_model.puml
+!include _grid.puml
 
 !include _card.puml
 !include _panel.puml
@@ -21,6 +22,7 @@
     Write_Lib_Style_Stdlib_Aria()
     
     Write_Lib_Style_Stdlib_Document_Layout_Model()
+    Write_Lib_Style_Stdlib_Grid()
 
     Write_Lib_Style_Stdlib_Card()
     Write_Lib_Style_Stdlib_Panel()

@@ -26,9 +26,9 @@ theme-panelapp.puml
 
 ## Build Metadata
 
-* Generated on: **2026-12-02 11:44:16 EST**
-* Build Commit Hash: **fd9c5f0c33372b413cebc7c0e3b1c325473cc6e0**
-* Build Commit Comment: **refactoring ArchElement v1**
+* Generated on: **2026-12-02 14:52:39 EST**
+* Build Commit Hash: **b3c073b098f76225ac199341c511860c87c88120**
+* Build Commit Comment: **refactoring ArchElement v2**
 
 ## Usage
 
@@ -362,6 +362,7 @@ This tree maps out exactly how the source code files were evaluated and sequence
         └── _transparent.puml
         └── _aria.puml
         └── _document_layout_model.puml
+        └── _grid.puml
         └── _card.puml
         └── _panel.puml
         └── _containers.puml
