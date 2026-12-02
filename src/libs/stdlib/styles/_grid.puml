@@ -1,0 +1,91 @@
+!procedure Write_Lib_Style_Stdlib_Grid()
+
+<style>
+
+' =====================================================
+' Semantic Widths
+' =====================================================
+
+.widthSM {
+    MinimumWidth %intval(($DOC_WIDTH * 3) / 12)
+}
+
+.widthMD {
+    MinimumWidth %intval(($DOC_WIDTH * 6) / 12)
+}
+
+.widthLG {
+    MinimumWidth %intval(($DOC_WIDTH * 9) / 12)
+}
+
+.widthXL {
+    MinimumWidth $DOC_WIDTH
+}
+
+.fullWidth {
+    MinimumWidth $DOC_WIDTH
+}
+
+' =====================================================
+' Deprecated
+' =====================================================
+
+.diagramWidth {
+    MinimumWidth $DOC_WIDTH
+}
+
+' =====================================================
+' Bootstrap 12-Column Grid
+' =====================================================
+
+.col1 {
+    MinimumWidth %intval(($DOC_WIDTH * 1) / 12)
+}
+
+.col2 {
+    MinimumWidth %intval(($DOC_WIDTH * 2) / 12)
+}
+
+.col3 {
+    MinimumWidth %intval(($DOC_WIDTH * 3) / 12)
+}
+
+.col4 {
+    MinimumWidth %intval(($DOC_WIDTH * 4) / 12)
+}
+
+.col5 {
+    MinimumWidth %intval(($DOC_WIDTH * 5) / 12)
+}
+
+.col6 {
+    MinimumWidth %intval(($DOC_WIDTH * 6) / 12)
+}
+
+.col7 {
+    MinimumWidth %intval(($DOC_WIDTH * 7) / 12)
+}
+
+.col8 {
+    MinimumWidth %intval(($DOC_WIDTH * 8) / 12)
+}
+
+.col9 {
+    MinimumWidth %intval(($DOC_WIDTH * 9) / 12)
+}
+
+.col10 {
+    MinimumWidth %intval(($DOC_WIDTH * 10) / 12)
+}
+
+.col11 {
+    MinimumWidth %intval(($DOC_WIDTH * 11) / 12)
+}
+
+.col12 {
+    MinimumWidth $DOC_WIDTH
+}
+
+</style>
+
+!endprocedure

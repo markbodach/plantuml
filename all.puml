@@ -1,9 +1,9 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-02 14:52:39 EST
-' Build Commit Hash: b3c073b098f76225ac199341c511860c87c88120
-' Build Commit Comment: refactoring ArchElement v2
+' Generated on: 2026-12-02 15:08:37 EST
+' Build Commit Hash: f957ebc924b297c58e5f9be2ecdecaef59cee41b
+' Build Commit Comment: BS Grid System v1
 ' ========================================================
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
@@ -2923,6 +2923,64 @@ Inherit_If("SIZE_LINE_TITLE", "SIZE_LINE")
 }
 </style>
 !endprocedure 
+!procedure Write_Lib_Style_Stdlib_Grid()
+<style>
+.widthSM {
+    MinimumWidth %intval(($DOC_WIDTH * 3) / 12)
+}
+.widthMD {
+    MinimumWidth %intval(($DOC_WIDTH * 6) / 12)
+}
+.widthLG {
+    MinimumWidth %intval(($DOC_WIDTH * 9) / 12)
+}
+.widthXL {
+    MinimumWidth $DOC_WIDTH
+}
+.fullWidth {
+    MinimumWidth $DOC_WIDTH
+}
+.diagramWidth {
+    MinimumWidth $DOC_WIDTH
+}
+.col1 {
+    MinimumWidth %intval(($DOC_WIDTH * 1) / 12)
+}
+.col2 {
+    MinimumWidth %intval(($DOC_WIDTH * 2) / 12)
+}
+.col3 {
+    MinimumWidth %intval(($DOC_WIDTH * 3) / 12)
+}
+.col4 {
+    MinimumWidth %intval(($DOC_WIDTH * 4) / 12)
+}
+.col5 {
+    MinimumWidth %intval(($DOC_WIDTH * 5) / 12)
+}
+.col6 {
+    MinimumWidth %intval(($DOC_WIDTH * 6) / 12)
+}
+.col7 {
+    MinimumWidth %intval(($DOC_WIDTH * 7) / 12)
+}
+.col8 {
+    MinimumWidth %intval(($DOC_WIDTH * 8) / 12)
+}
+.col9 {
+    MinimumWidth %intval(($DOC_WIDTH * 9) / 12)
+}
+.col10 {
+    MinimumWidth %intval(($DOC_WIDTH * 10) / 12)
+}
+.col11 {
+    MinimumWidth %intval(($DOC_WIDTH * 11) / 12)
+}
+.col12 {
+    MinimumWidth $DOC_WIDTH
+}
+</style>
+!endprocedure
 !procedure Write_Lib_Style_Stdlib_Card()
 <style>
 .card {

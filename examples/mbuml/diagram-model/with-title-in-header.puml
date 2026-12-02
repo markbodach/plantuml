@@ -1,62 +1,49 @@
 @startuml 
 skinparam shadowing false 
-!global $DOC_DEBUG = %false() 
-!global $DOC_WIDTH = 1350 
+!global $DOC_DEBUG = %false()
+!global $DOC_WIDTH = 1350
 
 !global $NODE_SEP = 25
 !global $RANK_SEP = 2
 
 !global $SHOW_ALIAS = %true()
-!global $SKINPARAM_ENABLED = %true() 
-!global $ARCHIMATE_LIB_ENABLED = %true() 
-!global $ARCHIMATE_TYPE_IN_LABEL = %true() 
-hide stereotype 
+!global $SKINPARAM_ENABLED = %true()
+!global $ARCHIMATE_LIB_ENABLED = %true()
+!global $ARCHIMATE_TYPE_IN_LABEL = %true()
+'hide stereotype
 
 !define MBpuml https://markbodach.github.io/plantuml
-!includeurl MBpuml/all.puml 
-!includeurl MBpuml/theme-ontariohealth.puml 
-Register_Lib_All("OntarioHealth") 
+!includeurl MBpuml/all.puml
+!includeurl MBpuml/theme-ontariohealth.puml
+Register_Lib_All("OntarioHealth")
 
 !include https://raw.githubusercontent.com/plantuml-stdlib/Archimate-PlantUML/master/dist/plantuml-stdlib/stdlib/archimate/Archimate.puml
 
+Load_Lib_All()
 
-Load_Lib_All() 
+Document_Header()
 
+    Document_Title "Using DiagramWidth, ariaHidden, label.anchor, size0"
+    Document_Title_Rel()
 
-<style>
-.documentRegionDebugOff {
-}
-</style>
+Document_HeaderEnd()
 
+Document_Body()
 
+    ArchComposite(pi1, "ArchComposite Inner", "package", "application")
+        ArchElement(s1, "Resource", "resource")
+    EndArchComposite()
 
+    ArchElement(s2, "Capability", "capability")
 
-
-Document_Header() 
-
-rectangle "Using DiagramWidth, ariaHidden, label.anchor, size0" as headerTitle <<title>><<diagramWidth>> 
-
-RegionFirst(headerTitle) 
-RegionLast(headerTitle) 
-
-Document_HeaderEnd() 
-
-Document_Body() 
-
-    ArchComposite(pi1, "ArchComposite Inner", "package", "application") 
-        ArchElement(s1, "Resource", "resource") 
-    EndArchComposite() 
-    ArchElement(s2, "Capability", "capability") 
-    
-    package "Package Outer" { 
-        package "Package Inner" { 
-            ArchElement(sp1, "Resource", "technology-resource") 
-            ArchElement(sp2, "Capability", "capability") 
-            ArchElement(sp3, "CourseOfAction", "courseofaction") 
-            ArchElement(sp4, "ValueStream", "valuestream") 
-        } 
-    } 
-
+    package "Package Outer" {
+        package "Package Inner" {
+            ArchElement(sp1, "Resource","technology-resource")
+            ArchElement(sp2, "Capability","capability")
+            ArchElement(sp3, "CourseOfAction","courseofaction")
+            ArchElement(sp4, "ValueStream","valuestream")
+        }
+    }
 
     s1 -right--> s2
     s2 --> sp1
@@ -64,22 +51,29 @@ Document_Body()
     sp2 -down--> sp3
     sp3 -left--> sp4
 
-RegionFirst(s1) 
-RegionLast(sp4) 
+    RegionFirst(s1)
+    RegionLast(sp4)
 
-Document_BodyEnd() 
-Document_Footer() 
-    Document_LegendComposite("<b>Archimate Layers</b>") 
-        rectangle "Application Item" as legend_application <<application>><<legendItemRect>> 
-        rectangle "Business Item" as legend_business <<business>><<legendItemRect>> 
-        rectangle "Technology Item" as legend_technology <<technology>><<legendItemRect>> 
-        legend_business -[hidden]right-> legend_application 
-        legend_application -[hidden]right-> legend_technology 
-    Document_LegendCompositeEnd() 
-    
-    RegionFirst(DOC_LEGEND) 
-    RegionLast(DOC_LEGEND) 
-Document_FooterEnd() 
+Document_BodyEnd()
 
-DocumentEnd() 
+Document_Footer()
+
+    Document_LegendComposite("<b>Archimate Layers</b>")
+
+        rectangle "Application Item" as legend_application <<application>><<legendItemRect>>
+        rectangle "Business Item" as legend_business <<business>><<legendItemRect>>
+        rectangle "Technology Item" as legend_technology <<technology>><<legendItemRect>>
+
+        legend_business -[hidden]right-> legend_application
+        legend_application -[hidden]right-> legend_technology
+
+    Document_LegendCompositeEnd()
+
+    RegionFirst(DOC_LEGEND)
+    RegionLast(DOC_LEGEND)
+
+Document_FooterEnd()
+
+DocumentEnd()
+
 @enduml
