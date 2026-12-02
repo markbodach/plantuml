@@ -1,9 +1,9 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-01 13:52:20 EST
-' Build Commit Hash: 21565ac1410ef47684c32872e7527ec80b1cb606
-' Build Commit Comment: Document Layout Model v16
+' Generated on: 2026-12-02 11:25:32 EST
+' Build Commit Hash: 1bea08fcd0e7e9fe0b1c693798b4eb223a379fc7
+' Build Commit Comment: sterotypes refactor v5
 ' ========================================================
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
@@ -532,6 +532,9 @@ top to bottom direction
 !global $ARCHIMATE_HIDE_SPRITE_OF_SHAPE ?= %true()
 !global $ARCHIMATE_HIDE_SPRITES ?= %false()
 !global $ARCHIMATE_TYPE_IN_LABEL ?= %false()
+!global $ARCH_ALLOW_SHAPE_RENDER = %false()
+!global $ARCHIMATE_DEFAULT_STEREOTYPE = "noArchimateStereoType"
+!global $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE = "noStylingStereoType"
 !procedure Register_Archimate_Corruption_Variables()
     Register_Corruption_Variable("ARCH_NONE_FILLCOLOR")
     Register_Corruption_Variable("ARCH_NONE_BORDERCOLOR")
@@ -562,6 +565,12 @@ top to bottom direction
 !global $ARCH_CTX_DEFAULT_LAYER = ""
 !global $ARCH_CTX_SHAPE       = ""
 !global $ARCH_CTX_SPRITE      = ""
+!global $ARCH_CTX_ARCHIMATE_STEREOTYPE = ""
+!global $ARCH_CTX_STEREOTYPE1 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+!global $ARCH_CTX_STEREOTYPE2 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+!global $ARCH_CTX_STEREOTYPE3 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+!global $ARCH_CTX_STEREOTYPE4 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+!global $ARCH_CTX_STEREOTYPE5 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
 !global $ARCH_CTX_LABEL       = ""
 !global $ARCH_CTX_COMPOSITE_MODE = %false()
 !global $ARCH_CTX_COUNT       = 0
@@ -673,6 +682,32 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
         !$remaining = %substr( $remaining, $pos + %strlen($find) )
     !endwhile
     !return $result + $remaining
+!endfunction
+!function $trim($text)
+    !$result = $text
+    !while ((%strlen($result) > 0) && (%substr($result,0,1) == " "))
+        !$result = %substr($result,1)
+    !endwhile
+    !while ((%strlen($result) > 0) && (%substr($result,%strlen($result)-1,1) == " "))
+        !$result = %substr($result,0,%strlen($result)-1)
+    !endwhile
+    !return $result
+!endfunction
+!function $pop_first_word($text)
+    !$text = $trim($text)
+    !$pos = %strpos($text, " ")
+    !if ($pos < 0)
+        !return $text
+    !endif
+    !return %substr($text, 0, $pos)
+!endfunction
+!function $remove_first_word($text)
+    !$text = $trim($text)
+    !$pos = %strpos($text, " ")
+    !if ($pos < 0)
+        !return ""
+    !endif
+    !return $trim(%substr($text, $pos + 1))
 !endfunction
 !function $has_dollar($name)
     !return (%strlen($name) > 0) && (%substr($name, 0, 1) == %chr(36))
@@ -1537,6 +1572,30 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !procedure Dump_Corruption_Registry()
     Trigger_Breakpoint("CORRUPTION_REGISTRY","variables=[" + $Registry_Get($REGISTRY_CORRUPTION_VARIABLES) + "]")
 !endprocedure
+!procedure Execute_Page_Resets()
+    For_Each_Lib_Object( "Reset_Page_", $REGISTRY_PAGE_RESET )
+!endprocedure
+!procedure New_Page()
+    New_Page_BEFORE()
+    Execute_Page_Resets()
+    newpage
+    New_Page_AFTER()
+!endprocedure
+!procedure Document_Title_Rel()
+    RegionFirst(DOC_TITLE) 
+    RegionLast(DOC_TITLE) 
+!endprocedure
+!procedure Document_Title($title)
+    rectangle "$title" as DOC_TITLE <<title>><<diagramWidth>>
+    Document_Title_Rel()
+!endprocedure
+!procedure Document_TitleComposite($title)
+    rectangle "$title" as DOC_TITLE <<title>><<diagramWidth>> {
+!endprocedure
+!procedure Document_TitleCompositeEnd()
+    }
+    Document_Title_Rel()
+!endprocedure
 !procedure Document_LegendComposite($title, )
     card "$title" as DOC_LEGEND <<legend>> {
 !endprocedure
@@ -1580,15 +1639,6 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !endprocedure
 !procedure Legend_End()
     endlegend
-!endprocedure
-!procedure Execute_Page_Resets()
-    For_Each_Lib_Object( "Reset_Page_", $REGISTRY_PAGE_RESET )
-!endprocedure
-!procedure New_Page()
-    New_Page_BEFORE()
-    Execute_Page_Resets()
-    newpage
-    New_Page_AFTER()
 !endprocedure
 !function $archimate_base_entity($entity)
     !$e = %lower($entity)
@@ -1809,137 +1859,141 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !return ($archimate_hide_sprite_for_shape($shape,$sprite) == %false())
 !endfunction
 !unquoted procedure ArchRectangle( $alias, $label, $sprite = "", $layer = "" )
-    !if ($sprite == "")
-        rectangle "$label" as $alias <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_strategy_resource")
-        rectangle "$label" as $alias <<$sprite_arch_strategy_resource>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_strategy_capability")
-        rectangle "$label" as $alias <<$sprite_arch_strategy_capability>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_strategy_courseofaction")
-        rectangle "$label" as $alias <<$sprite_arch_strategy_courseofaction>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_strategy_valuestream")
-        rectangle "$label" as $alias <<$sprite_arch_strategy_valuestream>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_business_actor")
-        rectangle "$label" as $alias <<$sprite_arch_business_actor>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_business_role")
-        rectangle "$label" as $alias <<$sprite_arch_business_role>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_business_collaboration")
-        rectangle "$label" as $alias <<$sprite_arch_business_collaboration>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_business_interface")
-        rectangle "$label" as $alias <<$sprite_arch_business_interface>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_business_process")
-        rectangle "$label" as $alias <<$sprite_arch_business_process>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_business_function")
-        rectangle "$label" as $alias <<$sprite_arch_business_function>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_business_interaction")
-        rectangle "$label" as $alias <<$sprite_arch_business_interaction>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_business_event")
-        rectangle "$label" as $alias <<$sprite_arch_business_event>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_business_service")
-        rectangle "$label" as $alias <<$sprite_arch_business_service>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_business_object")
-        rectangle "$label" as $alias <<$sprite_arch_business_object>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_business_contract")
-        rectangle "$label" as $alias <<$sprite_arch_business_contract>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_business_representation")
-        rectangle "$label" as $alias <<$sprite_arch_business_representation>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_business_product")
-        rectangle "$label" as $alias <<$sprite_arch_business_product>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_business_location")
-        rectangle "$label" as $alias <<$sprite_arch_business_location>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_application_component")
-        rectangle "$label" as $alias <<$sprite_arch_application_component>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_application_collaboration")
-        rectangle "$label" as $alias <<$sprite_arch_application_collaboration>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_application_interface")
-        rectangle "$label" as $alias <<$sprite_arch_application_interface>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_application_function")
-        rectangle "$label" as $alias <<$sprite_arch_application_function>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_application_interaction")
-        rectangle "$label" as $alias <<$sprite_arch_application_interaction>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_application_process")
-        rectangle "$label" as $alias <<$sprite_arch_application_process>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_application_event")
-        rectangle "$label" as $alias <<$sprite_arch_application_event>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_application_service")
-        rectangle "$label" as $alias <<$sprite_arch_application_service>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_application_dataobject")
-        rectangle "$label" as $alias <<$sprite_arch_application_dataobject>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_technology_node")
-        rectangle "$label" as $alias <<$sprite_arch_technology_node>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_technology_device")
-        rectangle "$label" as $alias <<$sprite_arch_technology_device>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_technology_systemsoftware")
-        rectangle "$label" as $alias <<$sprite_arch_technology_systemsoftware>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_technology_collaboration")
-        rectangle "$label" as $alias <<$sprite_arch_technology_collaboration>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_technology_interface")
-        rectangle "$label" as $alias <<$sprite_arch_technology_interface>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_technology_path")
-        rectangle "$label" as $alias <<$sprite_arch_technology_path>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_technology_communicationnetwork")
-        rectangle "$label" as $alias <<$sprite_arch_technology_communicationnetwork>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_technology_function")
-        rectangle "$label" as $alias <<$sprite_arch_technology_function>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_technology_process")
-        rectangle "$label" as $alias <<$sprite_arch_technology_process>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_technology_interaction")
-        rectangle "$label" as $alias <<$sprite_arch_technology_interaction>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_technology_event")
-        rectangle "$label" as $alias <<$sprite_arch_technology_event>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_technology_service")
-        rectangle "$label" as $alias <<$sprite_arch_technology_service>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_technology_artifact")
-        rectangle "$label" as $alias <<$sprite_arch_technology_artifact>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_technology_equipment")
-        rectangle "$label" as $alias <<$sprite_arch_technology_equipment>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_technology_facility")
-        rectangle "$label" as $alias <<$sprite_arch_technology_facility>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_technology_distributionnetwork")
-        rectangle "$label" as $alias <<$sprite_arch_technology_distributionnetwork>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_technology_material")
-        rectangle "$label" as $alias <<$sprite_arch_technology_material>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_motivation_stakeholder")
-        rectangle "$label" as $alias <<$sprite_arch_motivation_stakeholder>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_motivation_driver")
-        rectangle "$label" as $alias <<$sprite_arch_motivation_driver>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_motivation_assessment")
-        rectangle "$label" as $alias <<$sprite_arch_motivation_assessment>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_motivation_goal")
-        rectangle "$label" as $alias <<$sprite_arch_motivation_goal>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_motivation_outcome")
-        rectangle "$label" as $alias <<$sprite_arch_motivation_outcome>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_motivation_principle")
-        rectangle "$label" as $alias <<$sprite_arch_motivation_principle>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_motivation_requirement")
-        rectangle "$label" as $alias <<$sprite_arch_motivation_requirement>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_motivation_constraint")
-        rectangle "$label" as $alias <<$sprite_arch_motivation_constraint>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_motivation_meaning")
-        rectangle "$label" as $alias <<$sprite_arch_motivation_meaning>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_motivation_value")
-        rectangle "$label" as $alias <<$sprite_arch_motivation_value>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_implementation_workpackage")
-        rectangle "$label" as $alias <<$sprite_arch_implementation_workpackage>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_implementation_deliverable")
-        rectangle "$label" as $alias <<$sprite_arch_implementation_deliverable>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_implementation_event")
-        rectangle "$label" as $alias <<$sprite_arch_implementation_event>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_implementation_plateau")
-        rectangle "$label" as $alias <<$sprite_arch_implementation_plateau>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_implementation_gap")
-        rectangle "$label" as $alias <<$sprite_arch_implementation_gap>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_other_grouping")
-        rectangle "$label" as $alias <<$sprite_arch_other_grouping>> <<%lower($layer)>>
-    !elseif ($sprite == "sprite_arch_other_location")
-        rectangle "$label" as $alias <<$sprite_arch_other_location>> <<%lower($layer)>>
-    !else
-        rectangle "$label" as $alias <<%lower($layer)>>
+    ArchElementGuard("ArchRectangle")
+    !$label = $Element_Label($alias, $label)
+    !$stereotypeSprite = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !$stereotypeLayer  = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !if ($layer != "")
+        !$stereotypeLayer = %lower($layer)
     !endif
+    !if ($sprite == "sprite_arch_strategy_resource")
+        !$stereotypeSprite = $sprite_arch_strategy_resource
+    !elseif ($sprite == "sprite_arch_strategy_capability")
+        !$stereotypeSprite = $sprite_arch_strategy_capability
+    !elseif ($sprite == "sprite_arch_strategy_courseofaction")
+        !$stereotypeSprite = $sprite_arch_strategy_courseofaction
+    !elseif ($sprite == "sprite_arch_strategy_valuestream")
+        !$stereotypeSprite = $sprite_arch_strategy_valuestream
+    !elseif ($sprite == "sprite_arch_business_actor")
+        !$stereotypeSprite = $sprite_arch_business_actor
+    !elseif ($sprite == "sprite_arch_business_role")
+        !$stereotypeSprite = $sprite_arch_business_role
+    !elseif ($sprite == "sprite_arch_business_collaboration")
+        !$stereotypeSprite = $sprite_arch_business_collaboration
+    !elseif ($sprite == "sprite_arch_business_interface")
+        !$stereotypeSprite = $sprite_arch_business_interface
+    !elseif ($sprite == "sprite_arch_business_process")
+        !$stereotypeSprite = $sprite_arch_business_process
+    !elseif ($sprite == "sprite_arch_business_function")
+        !$stereotypeSprite = $sprite_arch_business_function
+    !elseif ($sprite == "sprite_arch_business_interaction")
+        !$stereotypeSprite = $sprite_arch_business_interaction
+    !elseif ($sprite == "sprite_arch_business_event")
+        !$stereotypeSprite = $sprite_arch_business_event
+    !elseif ($sprite == "sprite_arch_business_service")
+        !$stereotypeSprite = $sprite_arch_business_service
+    !elseif ($sprite == "sprite_arch_business_object")
+        !$stereotypeSprite = $sprite_arch_business_object
+    !elseif ($sprite == "sprite_arch_business_contract")
+        !$stereotypeSprite = $sprite_arch_business_contract
+    !elseif ($sprite == "sprite_arch_business_representation")
+        !$stereotypeSprite = $sprite_arch_business_representation
+    !elseif ($sprite == "sprite_arch_business_product")
+        !$stereotypeSprite = $sprite_arch_business_product
+    !elseif ($sprite == "sprite_arch_business_location")
+        !$stereotypeSprite = $sprite_arch_business_location
+    !elseif ($sprite == "sprite_arch_application_component")
+        !$stereotypeSprite = $sprite_arch_application_component
+    !elseif ($sprite == "sprite_arch_application_collaboration")
+        !$stereotypeSprite = $sprite_arch_application_collaboration
+    !elseif ($sprite == "sprite_arch_application_interface")
+        !$stereotypeSprite = $sprite_arch_application_interface
+    !elseif ($sprite == "sprite_arch_application_function")
+        !$stereotypeSprite = $sprite_arch_application_function
+    !elseif ($sprite == "sprite_arch_application_interaction")
+        !$stereotypeSprite = $sprite_arch_application_interaction
+    !elseif ($sprite == "sprite_arch_application_process")
+        !$stereotypeSprite = $sprite_arch_application_process
+    !elseif ($sprite == "sprite_arch_application_event")
+        !$stereotypeSprite = $sprite_arch_application_event
+    !elseif ($sprite == "sprite_arch_application_service")
+        !$stereotypeSprite = $sprite_arch_application_service
+    !elseif ($sprite == "sprite_arch_application_dataobject")
+        !$stereotypeSprite = $sprite_arch_application_dataobject
+    !elseif ($sprite == "sprite_arch_technology_node")
+        !$stereotypeSprite = $sprite_arch_technology_node
+    !elseif ($sprite == "sprite_arch_technology_device")
+        !$stereotypeSprite = $sprite_arch_technology_device
+    !elseif ($sprite == "sprite_arch_technology_systemsoftware")
+        !$stereotypeSprite = $sprite_arch_technology_systemsoftware
+    !elseif ($sprite == "sprite_arch_technology_collaboration")
+        !$stereotypeSprite = $sprite_arch_technology_collaboration
+    !elseif ($sprite == "sprite_arch_technology_interface")
+        !$stereotypeSprite = $sprite_arch_technology_interface
+    !elseif ($sprite == "sprite_arch_technology_path")
+        !$stereotypeSprite = $sprite_arch_technology_path
+    !elseif ($sprite == "sprite_arch_technology_communicationnetwork")
+        !$stereotypeSprite = $sprite_arch_technology_communicationnetwork
+    !elseif ($sprite == "sprite_arch_technology_function")
+        !$stereotypeSprite = $sprite_arch_technology_function
+    !elseif ($sprite == "sprite_arch_technology_process")
+        !$stereotypeSprite = $sprite_arch_technology_process
+    !elseif ($sprite == "sprite_arch_technology_interaction")
+        !$stereotypeSprite = $sprite_arch_technology_interaction
+    !elseif ($sprite == "sprite_arch_technology_event")
+        !$stereotypeSprite = $sprite_arch_technology_event
+    !elseif ($sprite == "sprite_arch_technology_service")
+        !$stereotypeSprite = $sprite_arch_technology_service
+    !elseif ($sprite == "sprite_arch_technology_artifact")
+        !$stereotypeSprite = $sprite_arch_technology_artifact
+    !elseif ($sprite == "sprite_arch_technology_equipment")
+        !$stereotypeSprite = $sprite_arch_technology_equipment
+    !elseif ($sprite == "sprite_arch_technology_facility")
+        !$stereotypeSprite = $sprite_arch_technology_facility
+    !elseif ($sprite == "sprite_arch_technology_distributionnetwork")
+        !$stereotypeSprite = $sprite_arch_technology_distributionnetwork
+    !elseif ($sprite == "sprite_arch_technology_material")
+        !$stereotypeSprite = $sprite_arch_technology_material
+    !elseif ($sprite == "sprite_arch_motivation_stakeholder")
+        !$stereotypeSprite = $sprite_arch_motivation_stakeholder
+    !elseif ($sprite == "sprite_arch_motivation_driver")
+        !$stereotypeSprite = $sprite_arch_motivation_driver
+    !elseif ($sprite == "sprite_arch_motivation_assessment")
+        !$stereotypeSprite = $sprite_arch_motivation_assessment
+    !elseif ($sprite == "sprite_arch_motivation_goal")
+        !$stereotypeSprite = $sprite_arch_motivation_goal
+    !elseif ($sprite == "sprite_arch_motivation_outcome")
+        !$stereotypeSprite = $sprite_arch_motivation_outcome
+    !elseif ($sprite == "sprite_arch_motivation_principle")
+        !$stereotypeSprite = $sprite_arch_motivation_principle
+    !elseif ($sprite == "sprite_arch_motivation_requirement")
+        !$stereotypeSprite = $sprite_arch_motivation_requirement
+    !elseif ($sprite == "sprite_arch_motivation_constraint")
+        !$stereotypeSprite = $sprite_arch_motivation_constraint
+    !elseif ($sprite == "sprite_arch_motivation_meaning")
+        !$stereotypeSprite = $sprite_arch_motivation_meaning
+    !elseif ($sprite == "sprite_arch_motivation_value")
+        !$stereotypeSprite = $sprite_arch_motivation_value
+    !elseif ($sprite == "sprite_arch_implementation_workpackage")
+        !$stereotypeSprite = $sprite_arch_implementation_workpackage
+    !elseif ($sprite == "sprite_arch_implementation_deliverable")
+        !$stereotypeSprite = $sprite_arch_implementation_deliverable
+    !elseif ($sprite == "sprite_arch_implementation_event")
+        !$stereotypeSprite = $sprite_arch_implementation_event
+    !elseif ($sprite == "sprite_arch_implementation_plateau")
+        !$stereotypeSprite = $sprite_arch_implementation_plateau
+    !elseif ($sprite == "sprite_arch_implementation_gap")
+        !$stereotypeSprite = $sprite_arch_implementation_gap
+    !elseif ($sprite == "sprite_arch_other_grouping")
+        !$stereotypeSprite = $sprite_arch_other_grouping
+    !elseif ($sprite == "sprite_arch_other_location")
+        !$stereotypeSprite = $sprite_arch_other_location
+    !endif
+    rectangle "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> <<$ARCH_CTX_STEREOTYPE1>> <<$ARCH_CTX_STEREOTYPE2>> <<$ARCH_CTX_STEREOTYPE3>> <<$ARCH_CTX_STEREOTYPE4>> <<$ARCH_CTX_STEREOTYPE5>>
 !endprocedure
 !unquoted procedure ArchComponent($alias, $label, $sprite, $layer)
     !if ($sprite != "") && ($archimate_sprite_base_entity($sprite) != "component")
-        ArchRectangle($alias, $label, $sprite, $layer)
+        ArchElement($alias, $label, $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE, $sprite, $layer)
     !else
         component "$label" as $alias <<%lower($layer)>>
     !endif
@@ -1996,6 +2050,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !return "rectangle"
 !endfunction
 !unquoted procedure ArchActor($alias, $label, $sprite, $layer)
+    ArchElementGuard("ArchActor")
     !$label = $Element_Label($alias, $label)
     !if ($archimate_show_sprite_for_shape("actor",$sprite))
         actor "$label" as $alias <<$sprite_arch_business_actor>> <<%lower($layer)>>
@@ -2004,6 +2059,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !endif
 !endprocedure
 !unquoted procedure ArchNode( $alias, $label, $sprite, $layer )
+    ArchElementGuard("ArchNode")
     !$label = $Element_Label($alias, $label)
     !if ($sprite == "sprite_arch_technology_node")
         node "$label" as $alias <<$sprite_arch_technology_node>> <<%lower($layer)>>
@@ -2012,6 +2068,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !endif
 !endprocedure
 !unquoted procedure ArchQueue( $alias, $label, $sprite, $layer )
+    ArchElementGuard("ArchQueue")
     !$label = $Element_Label($alias, $label)
     !if ($sprite == "sprite_arch_business_role")
         queue "$label" as $alias <<$sprite_arch_business_role>> <<%lower($layer)>>
@@ -2020,6 +2077,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !endif
 !endprocedure
 !unquoted procedure ArchFrame( $alias, $label, $sprite, $layer )
+    ArchElementGuard("ArchFrame")
     !$label = $Element_Label($alias, $label)
     !if ($sprite == "sprite_arch_business_product")
         frame "$label" as $alias <<$sprite_arch_business_product>> <<%lower($layer)>>
@@ -2028,6 +2086,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !endif
 !endprocedure
 !unquoted procedure ArchFile( $alias, $label, $sprite, $layer )
+    ArchElementGuard("ArchFile")
     !$label = $Element_Label($alias, $label)
     !if ($sprite == "sprite_arch_technology_artifact")
         file "$label" as $alias <<$sprite_arch_technology_artifact>> <<%lower($layer)>>
@@ -2038,6 +2097,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !endif
 !endprocedure
 !unquoted procedure ArchCloud( $alias, $label, $sprite, $layer )
+    ArchElementGuard("ArchCloud")
     !$label = $Element_Label($alias, $label)
     !if ($sprite == "sprite_arch_technology_communicationnetwork")
         cloud "$label" as $alias <<$sprite_arch_technology_communicationnetwork>> <<%lower($layer)>>
@@ -2050,6 +2110,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !endif
 !endprocedure
 !unquoted procedure ArchUseCase( $alias, $label, $sprite, $layer )
+    ArchElementGuard("ArchUseCase")
     !$label = $Element_Label($alias, $label)
     !if ($sprite == "sprite_arch_motivation_value")
         usecase "$label" as $alias <<$sprite_arch_motivation_value>> <<%lower($layer)>>
@@ -2058,6 +2119,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !endif
 !endprocedure
 !unquoted procedure ArchPackage( $alias, $label, $sprite, $layer )
+    ArchElementGuard("ArchPackage")
     !$label = $Element_Label($alias, $label)
     !if ($Archimate_Is_Composite())
         !if ($sprite == "sprite_arch_implementation_workpackage")
@@ -2078,13 +2140,16 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !endif
 !endprocedure
 !unquoted procedure ArchProcess( $alias, $label, $sprite, $layer )
+    ArchElementGuard("ArchProcess")
     ArchRectangle( $alias, $label, $sprite, $layer )
 !endprocedure
 !unquoted procedure ArchFolder( $alias, $label, $sprite, $layer )
+    ArchElementGuard("ArchFolder")
     !$label = $Element_Label($alias, $label)
     folder "$label" as $alias <<%lower($layer)>>
 !endprocedure
 !unquoted procedure ArchCircle( $alias, $label, $sprite, $layer )
+    ArchElementGuard("ArchCircle")
     !$label = $Element_Label($alias, $label)
     circle "$label" as $alias <<%lower($layer)>>
 !endprocedure
@@ -2183,23 +2248,84 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !function $archimate_resolve_label( $label, $baseEntity )
     !return $archimate_label( $label, $baseEntity )
 !endfunction
-!procedure Archimate_Build_Context( $label, $stereotype="", $shape="", $layer="" )
-    !$ARCH_CTX_ENTITY = $archimate_entity($stereotype)
-    !$ARCH_CTX_BASEENTITY = $archimate_base_entity( $ARCH_CTX_ENTITY )
+!procedure Assert_Max_Stereotypes($remaining, $source)
+    !if ($remaining != "")
+        Trigger_Internal_Error( "Maximum of 5 stereotypes supported. Remaining=[" + $remaining + "] Source=[" + $source + "]")
+    !endif
+!endprocedure
+!procedure Archimate_Add_Styling_Stereotype($value, $source)
+    !$assigned = %false()
+    !if ($value != "")
+        !if ($ARCH_CTX_STEREOTYPE1 == $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
+            !$ARCH_CTX_STEREOTYPE1 = $value
+            !$assigned = %true()
+        !elseif ($ARCH_CTX_STEREOTYPE2 == $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
+            !$ARCH_CTX_STEREOTYPE2 = $value
+            !$assigned = %true()
+        !elseif ($ARCH_CTX_STEREOTYPE3 == $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
+            !$ARCH_CTX_STEREOTYPE3 = $value
+            !$assigned = %true()
+        !elseif ($ARCH_CTX_STEREOTYPE4 == $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
+            !$ARCH_CTX_STEREOTYPE4 = $value
+            !$assigned = %true()
+        !elseif ($ARCH_CTX_STEREOTYPE5 == $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
+            !$ARCH_CTX_STEREOTYPE5 = $value
+            !$assigned = %true()
+        !endif
+        !if ($assigned == %false())
+            Trigger_Internal_Error( "Maximum of 5 styling stereotypes supported. " + "Overflow=[" + $value + "] " + "Source=[" + $source + "]" )
+        !endif
+    !endif
+!endprocedure
+!procedure Archimate_Parse_StylingStereotypes($stylingStereotypes)
+    !$ARCH_CTX_STEREOTYPE1 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !$ARCH_CTX_STEREOTYPE2 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !$ARCH_CTX_STEREOTYPE3 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !$ARCH_CTX_STEREOTYPE4 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !$ARCH_CTX_STEREOTYPE5 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !if ($stylingStereotypes != $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
+        !$remaining = $trim($stylingStereotypes)
+        !while ($remaining != "")
+            !$token = $pop_first_word($remaining)
+            Archimate_Add_Styling_Stereotype($token, $stylingStereotypes)
+            !$remaining = $remove_first_word($remaining)
+        !endwhile
+    !endif
+!endprocedure
+!procedure Archimate_Build_Context( $label, $stylingStereotypes = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE, $archimateStereotype = $ARCHIMATE_DEFAULT_STEREOTYPE, $shape = "", $layer = "")
+    Archimate_Parse_StylingStereotypes($stylingStereotypes)
+    !$ARCH_CTX_ARCHIMATE_STEREOTYPE = ""
+    !if ($archimateStereotype != $ARCHIMATE_DEFAULT_STEREOTYPE)
+        !$ARCH_CTX_ARCHIMATE_STEREOTYPE = $archimate_normalize_entity($archimateStereotype)
+    !elseif ($ARCH_CTX_STEREOTYPE1 != $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
+        !$ARCH_CTX_ARCHIMATE_STEREOTYPE = $archimate_normalize_entity( $ARCH_CTX_STEREOTYPE1 )
+        !$ARCH_CTX_STEREOTYPE1 = $ARCH_CTX_STEREOTYPE2
+        !$ARCH_CTX_STEREOTYPE2 = $ARCH_CTX_STEREOTYPE3
+        !$ARCH_CTX_STEREOTYPE3 = $ARCH_CTX_STEREOTYPE4
+        !$ARCH_CTX_STEREOTYPE4 = $ARCH_CTX_STEREOTYPE5
+        !$ARCH_CTX_STEREOTYPE5 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !endif
+    !$effectiveStereotype =
+        $ARCH_CTX_ARCHIMATE_STEREOTYPE
+    !if (($effectiveStereotype == "") && ($shape != ""))
+        !$effectiveStereotype = $shape
+    !endif
+    !$ARCH_CTX_ENTITY = $archimate_entity($effectiveStereotype)
+    !$ARCH_CTX_BASEENTITY = $archimate_base_entity($ARCH_CTX_ENTITY)
     !$ARCH_CTX_LABEL = $archimate_resolve_label( $label, $ARCH_CTX_BASEENTITY )
     !$ARCH_CTX_LAYER = $archimate_resolve_layer( $ARCH_CTX_ENTITY, $layer )
-    Validate_Archimate_Layer( $ARCH_CTX_LAYER )
+    Validate_Archimate_Layer($ARCH_CTX_LAYER)
     Archimate_Register_Legend_Layer($ARCH_CTX_LAYER)
     !if ($ARCH_CTX_DEFAULT_LAYER == "")
-        !if ($ARCH_CTX_LAYER != "NONE" && $ARCH_CTX_LAYER != "INVISIBLE")
+        !if (($ARCH_CTX_LAYER != "NONE") && ($ARCH_CTX_LAYER != "INVISIBLE"))
             !$ARCH_CTX_DEFAULT_LAYER = $ARCH_CTX_LAYER
         !endif
     !endif
     !$ARCH_CTX_STYLE_LAYER = ""
     !$ARCH_CTX_STYLE_COMPOSITE = ""
-    !if ( $Archimate_Is_Composite() )
-        !$ARCH_CTX_STYLE_LAYER = "" + %lower($ARCH_CTX_LAYER) + "-" + $ARCH_CTX_COUNT + ""
-        !$ARCH_CTX_STYLE_COMPOSITE = "composite-" + $ARCH_CTX_COUNT + ""
+    !if ($Archimate_Is_Composite())
+        !$ARCH_CTX_STYLE_LAYER = %lower($ARCH_CTX_LAYER) + "-" + $ARCH_CTX_COUNT
+        !$ARCH_CTX_STYLE_COMPOSITE = "composite-" + $ARCH_CTX_COUNT
     !endif
     !$ARCH_CTX_SHAPE = $archimate_resolve_shape( $ARCH_CTX_BASEENTITY, $shape )
     !$ARCH_CTX_SPRITE = $archimate_resolve_sprite( $ARCH_CTX_ENTITY )
@@ -2211,14 +2337,27 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !$ARCH_CTX_DEFAULT_LAYER = ""
     !$ARCH_CTX_SHAPE = ""
     !$ARCH_CTX_SPRITE = ""
+    !$ARCH_CTX_ARCHIMATE_STEREOTYPE = ""
     !$ARCH_CTX_LABEL = ""
     !$ARCH_CTX_COMPOSITE_MODE = %false()
     !$ARCH_CTX_COUNT = 0
     !$ARCH_CTX_STYLE_LAYER = ""
     !$ARCH_CTX_STYLE_COMPOSITE = ""
+    !$ARCH_CTX_STEREOTYPE1 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !$ARCH_CTX_STEREOTYPE2 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !$ARCH_CTX_STEREOTYPE3 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !$ARCH_CTX_STEREOTYPE4 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !$ARCH_CTX_STEREOTYPE5 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
 !endprocedure
-!unquoted procedure ArchElement( $alias, $label, $stereotype="", $shape="", $layer="" )
-    Archimate_Build_Context( $label, $stereotype, $shape, $layer )
+!procedure ArchElementGuard($caller="")
+    !if ($ARCH_ALLOW_SHAPE_RENDER == %false()) 
+        Trigger_Internal_Error( $caller + " is an internal shape. Use ArchElement() with the required 'shape'" ) 
+    !endif
+!endprocedure
+!unquoted procedure ArchElement( $alias, $label, $stylingStereotypes=$ARCHIMATE_DEFAULT_STYLING_STEREOTYPE, $archimateStereotype=$ARCHIMATE_DEFAULT_STEREOTYPE, $shape="", $layer="" )
+    Archimate_Build_Context( $label, $stylingStereotypes, $archimateStereotype, $shape, $layer )
+    !$previousAllowShapeRender = $ARCH_ALLOW_SHAPE_RENDER 
+    !$ARCH_ALLOW_SHAPE_RENDER = %true()
     !if ($ARCH_CTX_SHAPE == "actor")
         ArchActor( $alias, $ARCH_CTX_LABEL,$ARCH_CTX_SPRITE, $ARCH_CTX_LAYER )
     !elseif ($ARCH_CTX_SHAPE == "queue")
@@ -2246,6 +2385,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !else
         ArchRectangle( $alias, $ARCH_CTX_LABEL, $ARCH_CTX_SPRITE, $ARCH_CTX_LAYER )
     !endif
+    !$ARCH_ALLOW_SHAPE_RENDER = $previousAllowShapeRender
 !endprocedure
 !procedure Archimate_Composite_Open()
     !$ARCH_CTX_COMPOSITE_MODE = %true()
@@ -2263,7 +2403,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !endfunction
 !unquoted procedure ArchComposite( $alias, $label, $containerShape="package", $layer="")
     Archimate_Composite_Open()
-    ArchElement( $alias, $label, $layer, $containerShape, $layer ) 
+    ArchElement($alias, $label, $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE, $ARCHIMATE_DEFAULT_STEREOTYPE, $containerShape, $layer ) 
     Archimate_Composite_Close()
 !endprocedure
 !procedure EndArchComposite() 
@@ -2696,8 +2836,33 @@ Inherit_If("SIZE_LINE_TITLE", "SIZE_LINE")
 }
 </style>
 !endprocedure
+.ariaHidden {
+}
+.ariaPresentation {
+}
+.ariaRole-banner {}
+.ariaRole-button {}
+.ariaRole-columnheader {}
+.ariaRole-comment {}
+.ariaRole-composite {}
+.ariaRole-heading {}
+    .ariaLevel-1 {}
+    .ariaLevel-2 {}
+    .ariaLevel-3 {}
+    .ariaLevel-4 {}
+    .ariaLevel-5 {}
+    .ariaLevel-6 {}
+.ariaRole-region {}
+.ariaRole-section {}
+.ariaRole-sectionhead {}
+.ariaRole-tooltip {}
+.ariaRole-main {}
 !procedure Write_Lib_Style_Stdlib_Document_Layout_Model()
 <style>
+.noStylingStereoType {
+}
+.noArchimateStereoType {
+}
 .diagramWidth {
     MinimumWidth $DOC_WIDTH
 }

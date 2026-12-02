@@ -1,14 +1,15 @@
 @startuml 
 skinparam shadowing false 
-!$DOC_DEBUG = %false() 
-!$DOC_WIDTH = 1350 
+!global $DOC_DEBUG = %false() 
+!global $DOC_WIDTH = 1350 
 
-!$NODE_SEP = 25
-!$RANK_SEP = 2
+!global $NODE_SEP = 25
+!global $RANK_SEP = 2
 
-!$SKINPARAM_ENABLED = %true() 
-!$ARCHIMATE_LIB_ENABLED = %true() 
-!$ARCHIMATE_TYPE_IN_LABEL = %true() 
+!global $SHOW_ALIAS = %true()
+!global $SKINPARAM_ENABLED = %true() 
+!global $ARCHIMATE_LIB_ENABLED = %true() 
+!global $ARCHIMATE_TYPE_IN_LABEL = %true() 
 hide stereotype 
 
 !define MBpuml https://markbodach.github.io/plantuml
@@ -18,21 +19,18 @@ Register_Lib_All("OntarioHealth")
 
 !include https://raw.githubusercontent.com/plantuml-stdlib/Archimate-PlantUML/master/dist/plantuml-stdlib/stdlib/archimate/Archimate.puml
 
-!procedure Document_CreateAnchor($name, $alias, $stereotype, $widthStereo="diagramWidth", $debug_tf=$DOC_DEBUG)
-    !if ($debug_tf)
-        card "$name" as $alias <<layoutAnchor>> <<$stereotype>> <<$widthStereo>> <<layoutAnchorDebug>>
-    !else
-        card " " as $alias <<layoutAnchor>> <<$stereotype>> <<$widthStereo>>
-    !endif
-!endprocedure
-
 
 Load_Lib_All() 
 
 
+
+
+
+
 Document_Header() 
 
-rectangle "Using DiagramWidth, ariaHidden, label.anchor, size0" as headerTitle <<title>><<diagramWidth>> 
+ArchElement(headerTitle, "Using DiagramWidth, ariaHidden, label.anchor, size0", "title diagramWidth")
+
 
 RegionFirst(headerTitle) 
 RegionLast(headerTitle) 
@@ -41,11 +39,10 @@ Document_HeaderEnd()
 
 Document_Body() 
 
-'ArchComposite(po1, "ArchComposite Outer", "package") 
     ArchComposite(pi1, "ArchComposite Inner", "package", "application") 
         ArchElement(s1, "Resource", "resource") 
     EndArchComposite() 
-    ArchElement(s2, "Capability", "capability") 
+    ArchElement(s2, "Capability","", "capability") 
     
     package "Package Outer" { 
         package "Package Inner" { 
@@ -57,15 +54,13 @@ Document_Body()
     } 
 
 
-'EndArchComposite() 
-
-    s1 -left--> s2
+    s1 -right--> s2
     s2 --> sp1
-    sp1 -left-> sp2
+    sp1 -right-> sp2
     sp2 -down--> sp3
     sp3 -left--> sp4
 
-RegionFirst(pi1) 
+RegionFirst(s1) 
 RegionLast(sp4) 
 
 Document_BodyEnd() 

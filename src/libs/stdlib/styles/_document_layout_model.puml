@@ -4,9 +4,14 @@
 
 <style>
 
-.nostereotype {
+.noStylingStereoType {
     'EMPTY
 }
+
+.noArchimateStereoType {
+    'EMPTY
+}
+
 
 .diagramWidth {
     MinimumWidth $DOC_WIDTH

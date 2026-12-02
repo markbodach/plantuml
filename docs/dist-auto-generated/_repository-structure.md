@@ -41,8 +41,9 @@ This tree maps out exactly how the source code files were evaluated and sequence
         └── _lighten.puml
         └── _resolver.puml
         └── _corruption_detection.puml
-        └── _legend.puml
         └── _new_page.puml
+        └── _title.puml
+        └── _legend.puml
       └── archimate/components/index.puml
         └── _sprite_registry.puml
         └── _sprite.puml
@@ -78,6 +79,7 @@ This tree maps out exactly how the source code files were evaluated and sequence
       └── stdlib/styles/index.puml
         └── _utilities.puml
         └── _transparent.puml
+        └── _aria.puml
         └── _document_layout_model.puml
         └── _card.puml
         └── _panel.puml

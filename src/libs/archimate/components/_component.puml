@@ -1,7 +1,7 @@
 !unquoted procedure ArchComponent($alias, $label, $sprite, $layer)
 
     !if ($sprite != "") && ($archimate_sprite_base_entity($sprite) != "component")
-        ArchElement($alias, $label, $sprite, $layer)
+        ArchElement($alias, $label, $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE, $ARCHIMATE_DEFAULT_STEREOTYPE, $sprite, $layer)
         'ArchRectangle($alias, $label, $sprite, $layer)
 
     !else

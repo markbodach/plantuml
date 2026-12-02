@@ -1,0 +1,26 @@
+
+.ariaHidden {
+    ' Marker class -> SVG parser emits aria-hidden="true"
+}
+.ariaPresentation {
+    ' Marker class -> SVG parser emits role="presentation" (preserves children)
+}
+
+
+.ariaRole-banner {}
+.ariaRole-button {}
+.ariaRole-columnheader {}
+.ariaRole-comment {}
+.ariaRole-composite {}
+.ariaRole-heading {}
+    .ariaLevel-1 {}
+    .ariaLevel-2 {}
+    .ariaLevel-3 {}
+    .ariaLevel-4 {}
+    .ariaLevel-5 {}
+    .ariaLevel-6 {}
+.ariaRole-region {}
+.ariaRole-section {}
+.ariaRole-sectionhead {}
+.ariaRole-tooltip {}
+.ariaRole-main {}

@@ -26,9 +26,9 @@ theme-panelapp.puml
 
 ## Build Metadata
 
-* Generated on: **2026-12-02 01:52:51 EST**
-* Build Commit Hash: **1b78f6e8bfaaea905c3402c027a71c8cdcac5bc8**
-* Build Commit Comment: **sterotypes refactor v4**
+* Generated on: **2026-12-02 11:33:38 EST**
+* Build Commit Hash: **1bea08fcd0e7e9fe0b1c693798b4eb223a379fc7**
+* Build Commit Comment: **sterotypes refactor v5**
 
 ## Usage
 
@@ -322,8 +322,9 @@ This tree maps out exactly how the source code files were evaluated and sequence
         └── _lighten.puml
         └── _resolver.puml
         └── _corruption_detection.puml
-        └── _legend.puml
         └── _new_page.puml
+        └── _title.puml
+        └── _legend.puml
       └── archimate/components/index.puml
         └── _sprite_registry.puml
         └── _sprite.puml
@@ -359,6 +360,7 @@ This tree maps out exactly how the source code files were evaluated and sequence
       └── stdlib/styles/index.puml
         └── _utilities.puml
         └── _transparent.puml
+        └── _aria.puml
         └── _document_layout_model.puml
         └── _card.puml
         └── _panel.puml

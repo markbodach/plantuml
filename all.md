@@ -1,7 +1,7 @@
 ========================================================
 Bundle Documentation
 Bundle Name: Core Framework
-Generated on: 2026-12-02 01:52:51 EST
+Generated on: 2026-12-02 11:33:38 EST
 ========================================================
 
 ========================================================
@@ -1871,16 +1871,20 @@ Example:
 
 =========================================================
 ========================================================
+FILE: /c/dev/plantuml/src/libs/stdlib/components/_new_page.puml
+========================================================
+
+========================================================
+FILE: /c/dev/plantuml/src/libs/stdlib/components/_title.puml
+========================================================
+
+========================================================
 FILE: /c/dev/plantuml/src/libs/stdlib/components/_legend.puml
 ========================================================
 
 ========================================================
 LEGEND
 ========================================================
-========================================================
-FILE: /c/dev/plantuml/src/libs/stdlib/components/_new_page.puml
-========================================================
-
 ========================================================
 FILE: /c/dev/plantuml/src/libs/archimate/components/index.puml
 ========================================================
@@ -1941,6 +1945,15 @@ FILE: /c/dev/plantuml/src/libs/archimate/components/_resolve.puml
     ' Composite inheritance
     ' Global default
     ' Sprite-derived fallback
+    'REMOVE !$ARCH_CTX_ARCHIMATE_STEREOTYPE = ""
+    ' =====================================================
+    ' Semantic stereotype resolution
+    ' =====================================================
+        ' -------------------------------------------------
+        ' Backward compatibility
+        ' ArchElement( alias, label, "capability diagramWidth rounded")
+        ' -------------------------------------------------
+        ' Shift styling stereotypes left
 ========================================================
 FILE: /c/dev/plantuml/src/libs/archimate/components/_element.puml
 ========================================================
@@ -2193,9 +2206,16 @@ FILE: /c/dev/plantuml/src/libs/stdlib/styles/_transparent.puml
 ========================================================
 
 ========================================================
+FILE: /c/dev/plantuml/src/libs/stdlib/styles/_aria.puml
+========================================================
+
+    ' Marker class -> SVG parser emits aria-hidden="true"
+    ' Marker class -> SVG parser emits role="presentation" (preserves children)
+========================================================
 FILE: /c/dev/plantuml/src/libs/stdlib/styles/_document_layout_model.puml
 ========================================================
 
+    'EMPTY
     'EMPTY
     'No MinimumWidth set
 ========================================================

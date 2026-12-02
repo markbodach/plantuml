@@ -154,73 +154,142 @@
     !endif
 !endprocedure
 
+!procedure Archimate_Add_Styling_Stereotype($value, $source)
 
-!procedure Archimate_Parse_Stereotypes($stereotypes)
+    !$assigned = %false()
 
-    !$ARCH_CTX_STEREOTYPE1 = "nostereotype"
-    !$ARCH_CTX_STEREOTYPE2 = "nostereotype"
-    !$ARCH_CTX_STEREOTYPE3 = "nostereotype"
-    !$ARCH_CTX_STEREOTYPE4 = "nostereotype"
-    !$ARCH_CTX_STEREOTYPE5 = "nostereotype"
+    !if ($value != "")
 
-    !$remaining = $trim($stereotype)
+        !if ($ARCH_CTX_STEREOTYPE1 == $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
 
+            !$ARCH_CTX_STEREOTYPE1 = $value
+            !$assigned = %true()
 
-    !$ARCH_CTX_STEREOTYPE1 = $pop_first_word($remaining)
-    !$remaining = $remove_first_word($remaining)
+        !elseif ($ARCH_CTX_STEREOTYPE2 == $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
 
-    !$ARCH_CTX_STEREOTYPE2 = $pop_first_word($remaining)
-    !$remaining = $remove_first_word($remaining)
+            !$ARCH_CTX_STEREOTYPE2 = $value
+            !$assigned = %true()
 
-    !$ARCH_CTX_STEREOTYPE3 = $pop_first_word($remaining)
-    !$remaining = $remove_first_word($remaining)
+        !elseif ($ARCH_CTX_STEREOTYPE3 == $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
 
-    !$ARCH_CTX_STEREOTYPE4 = $pop_first_word($remaining)
-    !$remaining = $remove_first_word($remaining)
+            !$ARCH_CTX_STEREOTYPE3 = $value
+            !$assigned = %true()
 
-    !$ARCH_CTX_STEREOTYPE5 = $pop_first_word($remaining)
-    !$remaining = $remove_first_word($remaining)
+        !elseif ($ARCH_CTX_STEREOTYPE4 == $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
 
+            !$ARCH_CTX_STEREOTYPE4 = $value
+            !$assigned = %true()
 
-    Assert_Max_Stereotypes($remaining, $stereotype)
+        !elseif ($ARCH_CTX_STEREOTYPE5 == $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
+
+            !$ARCH_CTX_STEREOTYPE5 = $value
+            !$assigned = %true()
+
+        !endif
+
+        !if ($assigned == %false())
+            Trigger_Internal_Error( "Maximum of 5 styling stereotypes supported. " + "Overflow=[" + $value + "] " + "Source=[" + $source + "]" )
+
+        !endif
+
+    !endif
 
 !endprocedure
 
 
-!procedure Archimate_Build_Context( $label, $stereotype="", $shape="", $layer="" )
 
-    Archimate_Parse_Stereotypes($stereotype)
+!procedure Archimate_Parse_StylingStereotypes($stylingStereotypes)
 
-    !$ARCH_CTX_ENTITY = $archimate_entity($stereotype)
+    'REMOVE !$ARCH_CTX_ARCHIMATE_STEREOTYPE = ""
 
-    !$ARCH_CTX_BASEENTITY = $archimate_base_entity( $ARCH_CTX_ENTITY )
+    !$ARCH_CTX_STEREOTYPE1 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !$ARCH_CTX_STEREOTYPE2 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !$ARCH_CTX_STEREOTYPE3 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !$ARCH_CTX_STEREOTYPE4 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !$ARCH_CTX_STEREOTYPE5 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
 
+    !if ($stylingStereotypes != $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
+        !$remaining = $trim($stylingStereotypes)
+
+        !while ($remaining != "")
+
+            !$token = $pop_first_word($remaining)
+
+            Archimate_Add_Styling_Stereotype($token, $stylingStereotypes)
+
+            !$remaining = $remove_first_word($remaining)
+
+        !endwhile
+    !endif
+!endprocedure
+
+!procedure Archimate_Build_Context( $label, $stylingStereotypes = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE, $archimateStereotype = $ARCHIMATE_DEFAULT_STEREOTYPE, $shape = "", $layer = "")
+
+    Archimate_Parse_StylingStereotypes($stylingStereotypes)
+
+    ' =====================================================
+    ' Semantic stereotype resolution
+    ' =====================================================
+
+    !$ARCH_CTX_ARCHIMATE_STEREOTYPE = ""
+
+    !if ($archimateStereotype != $ARCHIMATE_DEFAULT_STEREOTYPE)
+
+        !$ARCH_CTX_ARCHIMATE_STEREOTYPE = $archimate_normalize_entity($archimateStereotype)
+
+    !elseif ($ARCH_CTX_STEREOTYPE1 != $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
+
+        ' -------------------------------------------------
+        ' Backward compatibility
+        ' ArchElement( alias, label, "capability diagramWidth rounded")
+        ' -------------------------------------------------
+
+        !$ARCH_CTX_ARCHIMATE_STEREOTYPE = $archimate_normalize_entity( $ARCH_CTX_STEREOTYPE1 )
+
+        ' Shift styling stereotypes left
+        !$ARCH_CTX_STEREOTYPE1 = $ARCH_CTX_STEREOTYPE2
+        !$ARCH_CTX_STEREOTYPE2 = $ARCH_CTX_STEREOTYPE3
+        !$ARCH_CTX_STEREOTYPE3 = $ARCH_CTX_STEREOTYPE4
+        !$ARCH_CTX_STEREOTYPE4 = $ARCH_CTX_STEREOTYPE5
+        !$ARCH_CTX_STEREOTYPE5 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+
+    !endif
+
+    !$effectiveStereotype =
+        $ARCH_CTX_ARCHIMATE_STEREOTYPE
+
+    !if (($effectiveStereotype == "") && ($shape != ""))
+        !$effectiveStereotype = $shape
+    !endif
+
+    !$ARCH_CTX_ENTITY = $archimate_entity($effectiveStereotype)
+    !$ARCH_CTX_BASEENTITY = $archimate_base_entity($ARCH_CTX_ENTITY)
     !$ARCH_CTX_LABEL = $archimate_resolve_label( $label, $ARCH_CTX_BASEENTITY )
-
     !$ARCH_CTX_LAYER = $archimate_resolve_layer( $ARCH_CTX_ENTITY, $layer )
-    Validate_Archimate_Layer( $ARCH_CTX_LAYER )
+
+    Validate_Archimate_Layer($ARCH_CTX_LAYER)
     Archimate_Register_Legend_Layer($ARCH_CTX_LAYER)
 
     !if ($ARCH_CTX_DEFAULT_LAYER == "")
-        !if ($ARCH_CTX_LAYER != "NONE" && $ARCH_CTX_LAYER != "INVISIBLE")
+        !if (($ARCH_CTX_LAYER != "NONE") && ($ARCH_CTX_LAYER != "INVISIBLE"))
             !$ARCH_CTX_DEFAULT_LAYER = $ARCH_CTX_LAYER
         !endif
     !endif
 
     !$ARCH_CTX_STYLE_LAYER = ""
     !$ARCH_CTX_STYLE_COMPOSITE = ""
-    !if ( $Archimate_Is_Composite() )
-        !$ARCH_CTX_STYLE_LAYER = "" + %lower($ARCH_CTX_LAYER) + "-" + $ARCH_CTX_COUNT + ""
-        !$ARCH_CTX_STYLE_COMPOSITE = "composite-" + $ARCH_CTX_COUNT + ""
+
+    !if ($Archimate_Is_Composite())
+        !$ARCH_CTX_STYLE_LAYER = %lower($ARCH_CTX_LAYER) + "-" + $ARCH_CTX_COUNT
+        !$ARCH_CTX_STYLE_COMPOSITE = "composite-" + $ARCH_CTX_COUNT
     !endif
 
-
-    
     !$ARCH_CTX_SHAPE = $archimate_resolve_shape( $ARCH_CTX_BASEENTITY, $shape )
 
     !$ARCH_CTX_SPRITE = $archimate_resolve_sprite( $ARCH_CTX_ENTITY )
 
 !endprocedure
+
 
 
 !procedure Reset_Archimate_Context()
@@ -233,6 +302,7 @@
 
     !$ARCH_CTX_SHAPE = ""
     !$ARCH_CTX_SPRITE = ""
+    !$ARCH_CTX_ARCHIMATE_STEREOTYPE = ""
 
     !$ARCH_CTX_LABEL = ""
 
@@ -241,5 +311,11 @@
 
     !$ARCH_CTX_STYLE_LAYER = ""
     !$ARCH_CTX_STYLE_COMPOSITE = ""
+
+    !$ARCH_CTX_STEREOTYPE1 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !$ARCH_CTX_STEREOTYPE2 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !$ARCH_CTX_STEREOTYPE3 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !$ARCH_CTX_STEREOTYPE4 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !$ARCH_CTX_STEREOTYPE5 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
 
 !endprocedure

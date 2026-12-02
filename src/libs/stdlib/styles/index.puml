@@ -1,6 +1,7 @@
 !include _utilities.puml
 !include _transparent.puml
 
+!include _aria.puml
 !include _document_layout_model.puml
 
 !include _card.puml
