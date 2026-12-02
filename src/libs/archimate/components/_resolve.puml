@@ -255,8 +255,7 @@
 
     !endif
 
-    !$effectiveStereotype =
-        $ARCH_CTX_ARCHIMATE_STEREOTYPE
+    !$effectiveStereotype = $ARCH_CTX_ARCHIMATE_STEREOTYPE
 
     !if (($effectiveStereotype == "") && ($shape != ""))
         !$effectiveStereotype = $shape

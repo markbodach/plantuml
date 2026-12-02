@@ -1,9 +1,9 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Theme: ontariohealth
-' Generated on: 2026-12-02 11:33:38 EST
-' Build Commit Hash: 1bea08fcd0e7e9fe0b1c693798b4eb223a379fc7
-' Build Commit Comment: sterotypes refactor v5
+' Generated on: 2026-12-02 11:44:16 EST
+' Build Commit Hash: fd9c5f0c33372b413cebc7c0e3b1c325473cc6e0
+' Build Commit Comment: refactoring ArchElement v1
 ' ========================================================
 !global $OH_THEME_NAME = "OntarioHealth"
 !global $COLOR_OH_LABEL ?= "#4D4D4D"

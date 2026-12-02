@@ -1,3 +1,6 @@
+!procedure Write_Lib_Style_Stdlib_Aria()
+
+<style>
 
 .ariaHidden {
     ' Marker class -> SVG parser emits aria-hidden="true"
@@ -24,3 +27,6 @@
 .ariaRole-sectionhead {}
 .ariaRole-tooltip {}
 .ariaRole-main {}
+
+</style>
+!endprocedure 
