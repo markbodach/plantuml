@@ -1,7 +1,7 @@
 
 
 
-!procedure Document_CreateAnchor($name, $alias, $stereotype, $widthStereo="diagramWidth", $debug_tf=$DOC_DEBUG)
+!procedure DocumentCreateAnchor($name, $alias, $stereotype, $widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
     !if ($debug_tf)
         card "$name" as $alias <<layoutAnchor>> <<$stereotype>> <<$widthStereo>> <<layoutAnchorDebug>>
     !else
@@ -9,7 +9,7 @@
     !endif
 !endprocedure
 
-!procedure Document_CreateRel($top, $bottom, $debug_tf=$DOC_DEBUG)
+!procedure DocumentCreateRel($top, $bottom, $debug_tf=$DOC_DEBUG)
 
     !if ($debug_tf)
         $top -down-> $bottom
@@ -25,19 +25,19 @@
 ' Sets the current document region.
 '==============================================================================
 
-!function $Document_IsValidRegion($region)
+!function $DocumentIsValidRegion($region)
     !return ( %strpos( $DOC_VALID_REGION, $REGISTRY_DEL + $region + $REGISTRY_DEL ) >= 0 )
 !endfunction
 
-!procedure Document_ValidateCurrentRegion($caller="")
-    !if ($Document_IsValidRegion($DOC_CURRENT_REGION) == %false() )
+!procedure DocumentValidateCurrentRegion($caller="")
+    !if ($DocumentIsValidRegion($DOC_CURRENT_REGION) == %false() )
         Trigger_Internal_Error( $caller + " :: Invalid DOC_CURRENT_REGION=[" + $DOC_CURRENT_REGION + "] Valid Regions=[" + $DOC_VALID_REGION + "]" )
     !endif
 !endprocedure
 
 
 
-!procedure Document_SetCurrentRegion($region)
+!procedure DocumentSetCurrentRegion($region)
     %set_variable_value( "$DOC_CURRENT_REGION", $region )
 !endprocedure
 
@@ -45,7 +45,7 @@
     !if ($DOC_CURRENT_REGION == "") 
         Trigger_Internal_Error( "RegionFirst(" + $element + ") called before a document region was activated" )
     !endif
-    Document_ValidateCurrentRegion("RegionFirst")
+    DocumentValidateCurrentRegion("RegionFirst")
 
     !$vn = "$DOC_" + $DOC_CURRENT_REGION + "_FIRST"
     %set_variable_value($vn, $element)
@@ -63,7 +63,7 @@
     !if ($DOC_CURRENT_REGION == "") 
         Trigger_Internal_Error( "RegionLast(" + $element + ") called before a document region was activated" )
     !endif
-    Document_ValidateCurrentRegion("RegionLast")
+    DocumentValidateCurrentRegion("RegionLast")
     
     !$vn = "$DOC_" + $DOC_CURRENT_REGION + "_LAST"
     %set_variable_value($vn, $element)
@@ -78,7 +78,7 @@
 !endprocedure
 
 
-!procedure Document_ValidateRegion($region)
+!procedure DocumentValidateRegion($region)
 
     !$hasFirstVar = "$DOC_" + $region + "_HAS_FIRST"
     !$hasLastVar  = "$DOC_" + $region + "_HAS_LAST"
@@ -97,11 +97,11 @@
 
 
 
-!procedure Document_Header($widthStereo="diagramWidth", $debug_tf=$DOC_DEBUG)
+!procedure DocumentHeader($widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
 
 top to bottom direction
 
-    Document_SetCurrentRegion("HEADER")
+    DocumentSetCurrentRegion("HEADER")
 
     !$debug_header = " "
     !$debug_anchor = " "
@@ -113,32 +113,32 @@ top to bottom direction
     !endif
     rectangle "$debug_header" as DOC_HEADER <<documentRegion>> <<documentRegionHeader>> <<$debug_stereotype>> {
     
-    Document_CreateAnchor($debug_anchor, DOC_HEADER_TOP, layoutAnchorHeader, $widthStereo, $debug_tf)
+    DocumentCreateAnchor($debug_anchor, DOC_HEADER_TOP, layoutAnchorHeader, $widthStereo, $debug_tf)
 
 !endprocedure
 
-!procedure Document_HeaderEnd($widthStereo="diagramWidth", $debug_tf=$DOC_DEBUG)
+!procedure DocumentHeaderEnd($widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
     
     !$debug_anchor = " "
     !if ($debug_tf)
         !$debug_anchor = "Document_Header_Anchor_Bottom"
     !endif
-    Document_CreateAnchor($debug_anchor, DOC_HEADER_BOTTOM, layoutAnchorHeader, $widthStereo, $debug_tf) 
+    DocumentCreateAnchor($debug_anchor, DOC_HEADER_BOTTOM, layoutAnchorHeader, $widthStereo, $debug_tf) 
      
     }
     
-    Document_ValidateRegion("HEADER")
+    DocumentValidateRegion("HEADER")
     !if ($DOC_HEADER_EMPTY)
-        Document_CreateRel( DOC_HEADER_TOP,DOC_HEADER_BOTTOM)
+        DocumentCreateRel( DOC_HEADER_TOP,DOC_HEADER_BOTTOM)
     !else
-        Document_CreateRel(DOC_HEADER_TOP, $DOC_HEADER_FIRST)
-        Document_CreateRel($DOC_HEADER_LAST, DOC_HEADER_BOTTOM)
+        DocumentCreateRel(DOC_HEADER_TOP, $DOC_HEADER_FIRST)
+        DocumentCreateRel($DOC_HEADER_LAST, DOC_HEADER_BOTTOM)
     !endif
 !endprocedure
 
 
-!procedure Document_Body($widthStereo="diagramWidth", $debug_tf=$DOC_DEBUG)
-    Document_SetCurrentRegion("BODY")
+!procedure DocumentBody($widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
+    DocumentSetCurrentRegion("BODY")
     !$debug_body = " "
     !$debug_anchor = " "
     !$debug_stereotype = "documentRegionDebugOff"
@@ -148,25 +148,25 @@ top to bottom direction
         !$debug_stereotype = "documentRegionDebug"
     !endif
     rectangle "$debug_body" as DOC_BODY <<documentRegion>> <<documentRegionBody>> <<$debug_stereotype>> {
-    Document_CreateAnchor($debug_anchor, DOC_BODY_TOP, layoutAnchorBody, $widthStereo,  $debug_tf) 
+    DocumentCreateAnchor($debug_anchor, DOC_BODY_TOP, layoutAnchorBody, $widthStereo,  $debug_tf) 
 !endprocedure
 
-!procedure Document_BodyEnd($widthStereo="diagramWidth", $debug_tf=$DOC_DEBUG)
+!procedure DocumentBodyEnd($widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
     !$debug_anchor = " "
     !if ($debug_tf)
         !$debug_anchor = "Document_Body_Anchor_Bottom"
     !endif
     
-    Document_CreateAnchor($debug_anchor, DOC_BODY_BOTTOM, layoutAnchorBody, $widthStereo, $debug_tf) 
+    DocumentCreateAnchor($debug_anchor, DOC_BODY_BOTTOM, layoutAnchorBody, $widthStereo, $debug_tf) 
         
     }
     
-    Document_ValidateRegion("BODY")
+    DocumentValidateRegion("BODY")
     !if ($DOC_BODY_EMPTY) 
-        Document_CreateRel( DOC_BODY_TOP, DOC_BODY_BOTTOM ) 
+        DocumentCreateRel( DOC_BODY_TOP, DOC_BODY_BOTTOM ) 
     !else 
-        Document_CreateRel( DOC_BODY_TOP, $DOC_BODY_FIRST ) 
-        Document_CreateRel( $DOC_BODY_LAST, DOC_BODY_BOTTOM ) 
+        DocumentCreateRel( DOC_BODY_TOP, $DOC_BODY_FIRST ) 
+        DocumentCreateRel( $DOC_BODY_LAST, DOC_BODY_BOTTOM ) 
     !endif
 
 
@@ -174,8 +174,8 @@ top to bottom direction
 
 
 
-!procedure Document_Footer($widthStereo="diagramWidth", $debug_tf=$DOC_DEBUG)
-    Document_SetCurrentRegion("FOOTER")
+!procedure DocumentFooter($widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
+    DocumentSetCurrentRegion("FOOTER")
     !$debug_footer = " "
     !$debug_anchor = " "
     !$debug_stereotype = "documentRegionDebugOff"
@@ -185,36 +185,33 @@ top to bottom direction
         !$debug_stereotype = "documentRegionDebug"
     !endif
     rectangle "$debug_footer" as DOC_FOOTER <<documentRegion>> <<documentRegionFooter>> <<$debug_stereotype>> {
-    Document_CreateAnchor($debug_anchor, DOC_FOOTER_TOP, layoutAnchorFooter, $widthStereo, $debug_tf) 
+    DocumentCreateAnchor($debug_anchor, DOC_FOOTER_TOP, layoutAnchorFooter, $widthStereo, $debug_tf) 
 
 !endprocedure
 
-!procedure Document_FooterEnd($widthStereo="diagramWidth", $debug_tf=$DOC_DEBUG)
+!procedure DocumentFooterEnd($widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
     !$debug_anchor = " "
     !if ($debug_tf)
         !$debug_anchor = "Document_Footer_Anchor_Bottom"
     !endif
-    Document_CreateAnchor($debug_anchor, DOC_FOOTER_BOTTOM, layoutAnchorFooter, $widthStereo, $debug_tf) 
+    DocumentCreateAnchor($debug_anchor, DOC_FOOTER_BOTTOM, layoutAnchorFooter, $widthStereo, $debug_tf) 
     
     }
 
-    Document_ValidateRegion("FOOTER")
+    DocumentValidateRegion("FOOTER")
     !if ($DOC_FOOTER_EMPTY) 
-        Document_CreateRel( DOC_FOOTER_TOP, DOC_FOOTER_BOTTOM ) 
+        DocumentCreateRel( DOC_FOOTER_TOP, DOC_FOOTER_BOTTOM ) 
     !else 
-        Document_CreateRel( DOC_FOOTER_TOP, $DOC_FOOTER_FIRST ) 
-        Document_CreateRel( $DOC_FOOTER_LAST, DOC_FOOTER_BOTTOM ) 
+        DocumentCreateRel( DOC_FOOTER_TOP, $DOC_FOOTER_FIRST ) 
+        DocumentCreateRel( $DOC_FOOTER_LAST, DOC_FOOTER_BOTTOM ) 
     !endif
 
 !endprocedure
 
 
 !procedure DocumentEnd()
-
-    'Document_CreateRel(DOC_HEADER_ANCHOR_BOTTOM, DOC_BODY_TOP)
-    'Document_CreateRel(DOC_BODY_BOTTOM, DOC_FOOTER_TOP)
-    Document_CreateRel( DOC_HEADER_BOTTOM, DOC_BODY_TOP ) 
-    Document_CreateRel( DOC_BODY_BOTTOM, DOC_FOOTER_TOP )
+    DocumentCreateRel( DOC_HEADER_BOTTOM, DOC_BODY_TOP ) 
+    DocumentCreateRel( DOC_BODY_BOTTOM, DOC_FOOTER_TOP )
 !endprocedure
 
 

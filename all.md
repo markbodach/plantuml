@@ -1,7 +1,7 @@
 ========================================================
 Bundle Documentation
 Bundle Name: Core Framework
-Generated on: 2026-12-02 15:27:15 EST
+Generated on: 2026-12-02 16:17:58 EST
 ========================================================
 
 ========================================================
@@ -770,8 +770,6 @@ FILE: /c/dev/plantuml/src/libs/stdlib/framework/_document_layout_model.puml
 ==============================================================================
 Sets the current document region.
 ==============================================================================
-    'Document_CreateRel(DOC_HEADER_ANCHOR_BOTTOM, DOC_BODY_TOP)
-    'Document_CreateRel(DOC_BODY_BOTTOM, DOC_FOOTER_TOP)
 STEP 1 :: VARS includes
 ========================================================
 FILE: /c/dev/plantuml/src/libs/stdlib/vars/index.puml
@@ -1951,7 +1949,7 @@ FILE: /c/dev/plantuml/src/libs/archimate/components/_resolve.puml
     ' =====================================================
         ' -------------------------------------------------
         ' Backward compatibility
-        ' ArchElement( alias, label, "capability diagramWidth rounded")
+        ' ArchElement( alias, label, "capability fullWidth rounded")
         ' -------------------------------------------------
         ' Shift styling stereotypes left
 ========================================================

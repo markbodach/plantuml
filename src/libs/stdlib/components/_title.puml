@@ -1,23 +1,24 @@
 
-!procedure Document_Title_Rel()
+!procedure DocumentTitleRel()
     RegionFirst(DOC_TITLE) 
     RegionLast(DOC_TITLE) 
 !endprocedure
 
-!unquoted procedure Document_Title($title)
-    rectangle "$title" as DOC_TITLE <<title>><<diagramWidth>>
-    Document_Title_Rel()
+!procedure DocumentTitle($title)
+    rectangle "$title" as DOC_TITLE <<title>><<fullWidth>>
+    DocumentTitleRel()
 !endprocedure
 
 
-!unquoted procedure Document_TitleComposite($title)
-    rectangle "$title" as DOC_TITLE <<title>><<diagramWidth>> {
+!procedure DocumentTitleComposite($title)
+    rectangle "$title" as DOC_TITLE <<title>><<fullWidth>> {
 !endprocedure
 
-!procedure Document_TitleCompositeEnd()
+!procedure DocumentTitleCompositeEnd()
+    
     }
 
-    Document_Title_Rel()
+    DocumentTitleRel()
 !endprocedure
 
 

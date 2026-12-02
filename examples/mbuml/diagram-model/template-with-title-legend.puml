@@ -29,7 +29,7 @@ Load_Lib_All()
 
 Document_Header() 
 
-ArchElement(headerTitle, "Using DiagramWidth, ariaHidden, label.anchor, size0", "title diagramWidth")
+ArchElement(headerTitle, "Using fullWidth, ariaHidden, label.anchor, size0", "title fullWidth")
 
 
 RegionFirst(headerTitle) 

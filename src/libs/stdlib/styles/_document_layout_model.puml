@@ -13,7 +13,7 @@
 }
 
 
-.diagramWidth {
+.fullWidth {
     MinimumWidth $DOC_WIDTH
 }
 

@@ -2,12 +2,12 @@
 ' LEGEND
 ' ========================================================
 
-!unquoted procedure Document_LegendComposite($title)
+!procedure DocumentLegendComposite($title)
     card "$title" as DOC_LEGEND <<legend>> {
 !endprocedure
 
 
-!procedure Document_LegendCompositeEnd()
+!procedure DocumentLegendCompositeEnd()
     }
 !endprocedure
 

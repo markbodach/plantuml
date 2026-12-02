@@ -241,7 +241,7 @@
 
         ' -------------------------------------------------
         ' Backward compatibility
-        ' ArchElement( alias, label, "capability diagramWidth rounded")
+        ' ArchElement( alias, label, "capability fullWidth rounded")
         ' -------------------------------------------------
 
         !$ARCH_CTX_ARCHIMATE_STEREOTYPE = $archimate_normalize_entity( $ARCH_CTX_STEREOTYPE1 )

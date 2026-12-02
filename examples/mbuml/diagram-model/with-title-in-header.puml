@@ -23,7 +23,7 @@ Load_Lib_All()
 
 Document_Header()
 
-    Document_Title "Using DiagramWidth, ariaHidden, label.anchor, size0"
+    Document_Title "Using fullWidth, ariaHidden, label.anchor, size0"
     Document_Title_Rel()
 
 Document_HeaderEnd()

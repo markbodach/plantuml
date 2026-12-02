@@ -56,7 +56,7 @@ Load_Lib_All()
 }
 
 
-.diagramWidth {
+.fullWidth {
     MinimumWidth $DOC_WIDTH
 }
 
@@ -88,14 +88,14 @@ Load_Lib_All()
 
 top to bottom direction
 
-title "Using DiagramWidth, ariaHidden, label.anchor, size0"
+title "Using fullWidth, ariaHidden, label.anchor, size0"
 
-rectangle " " as diagramHeader <<diagramDocument>> <<diagramWidth>> <<ariaPresentation>> {
-    card " " as hAnchor <<layoutAnchor>> <<diagramWidth>> <<ariaHidden>>
+rectangle " " as diagramHeader <<diagramDocument>> <<fullWidth>> <<ariaPresentation>> {
+    card " " as hAnchor <<layoutAnchor>> <<fullWidth>> <<ariaHidden>>
 }
 
-rectangle " " as diagramBody <<diagramDocument>> <<diagramWidth>> <<ariaPresentation>> {
-    card " " as bAnchor <<layoutAnchor>> <<diagramWidth>> <<ariaHidden>>
+rectangle " " as diagramBody <<diagramDocument>> <<fullWidth>> <<ariaPresentation>> {
+    card " " as bAnchor <<layoutAnchor>> <<fullWidth>> <<ariaHidden>>
 
     ArchComposite(po1, "ArchComposite Outer", "package")
         ArchComposite(pi1, "ArchComposite Inner", "package", "application")
@@ -113,15 +113,15 @@ rectangle " " as diagramBody <<diagramDocument>> <<diagramWidth>> <<ariaPresenta
         }
     EndArchComposite()
 
-    card " " as bBottomAnchor <<layoutAnchor>> <<diagramWidth>> <<ariaHidden>>
+    card " " as bBottomAnchor <<layoutAnchor>> <<fullWidth>> <<ariaHidden>>
 
     ' Single unbranched path through B:
     bAnchor -[hidden]down-> sp2
     sp3 -[hidden]down-> bBottomAnchor
 }
 
-rectangle " " as diagramFooter <<diagramDocument>> <<diagramWidth>> <<ariaPresentation>> {
-    card " " as fAnchor <<layoutAnchor>> <<diagramWidth>> <<ariaHidden>>
+rectangle " " as diagramFooter <<diagramDocument>> <<fullWidth>> <<ariaPresentation>> {
+    card " " as fAnchor <<layoutAnchor>> <<fullWidth>> <<ariaHidden>>
 
     card "<b>Archimate Layers</b>" as ARCH_LEGEND <<legend>> {
         rectangle "Application Item" as legend_application <<application>> <<legendItemRect>>

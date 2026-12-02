@@ -329,14 +329,14 @@
     !endif
     !return "??" + %upper($key) + "??"
 !endfunction
-!procedure Document_CreateAnchor($name, $alias, $stereotype, $widthStereo="diagramWidth", $debug_tf=$DOC_DEBUG)
+!procedure DocumentCreateAnchor($name, $alias, $stereotype, $widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
     !if ($debug_tf)
         card "$name" as $alias <<layoutAnchor>> <<$stereotype>> <<$widthStereo>> <<layoutAnchorDebug>>
     !else
         card " " as $alias <<layoutAnchor>> <<$stereotype>> <<$widthStereo>>
     !endif
 !endprocedure
-!procedure Document_CreateRel($top, $bottom, $debug_tf=$DOC_DEBUG)
+!procedure DocumentCreateRel($top, $bottom, $debug_tf=$DOC_DEBUG)
     !if ($debug_tf)
         $top -down-> $bottom
     !else
@@ -346,12 +346,12 @@
 !function $Document_IsValidRegion($region)
     !return ( %strpos( $DOC_VALID_REGION, $REGISTRY_DEL + $region + $REGISTRY_DEL ) >= 0 )
 !endfunction
-!procedure Document_ValidateCurrentRegion($caller="")
+!procedure DocumentValidateCurrentRegion($caller="")
     !if ($Document_IsValidRegion($DOC_CURRENT_REGION) == %false() )
         Trigger_Internal_Error( $caller + " :: Invalid DOC_CURRENT_REGION=[" + $DOC_CURRENT_REGION + "] Valid Regions=[" + $DOC_VALID_REGION + "]" )
     !endif
 !endprocedure
-!procedure Document_SetCurrentRegion($region)
+!procedure DocumentSetCurrentRegion($region)
     %set_variable_value( "$DOC_CURRENT_REGION", $region )
 !endprocedure
 !procedure RegionFirst($element)
@@ -378,7 +378,7 @@
     !$vn = "$DOC_" + $DOC_CURRENT_REGION + "_EMPTY"
     %set_variable_value($vn, %false())
 !endprocedure
-!procedure Document_ValidateRegion($region)
+!procedure DocumentValidateRegion($region)
     !$hasFirstVar = "$DOC_" + $region + "_HAS_FIRST"
     !$hasLastVar  = "$DOC_" + $region + "_HAS_LAST"
     !$hasFirst = %get_variable_value($hasFirstVar)
@@ -389,7 +389,7 @@
         Trigger_Internal_Error( "Region contains RegionLast() but no matching RegionFirst() [" + $region + "]" )
     !endif
 !endprocedure
-!procedure Document_Header($widthStereo="diagramWidth", $debug_tf=$DOC_DEBUG)
+!procedure DocumentHeader($widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
 top to bottom direction
     Document_SetCurrentRegion("HEADER")
     !$debug_header = " "
@@ -403,7 +403,7 @@ top to bottom direction
     rectangle "$debug_header" as DOC_HEADER <<documentRegion>> <<documentRegionHeader>> <<$debug_stereotype>> {
     Document_CreateAnchor($debug_anchor, DOC_HEADER_TOP, layoutAnchorHeader, $widthStereo, $debug_tf)
 !endprocedure
-!procedure Document_HeaderEnd($widthStereo="diagramWidth", $debug_tf=$DOC_DEBUG)
+!procedure DocumentHeaderEnd($widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
     !$debug_anchor = " "
     !if ($debug_tf)
         !$debug_anchor = "Document_Header_Anchor_Bottom"
@@ -418,7 +418,7 @@ top to bottom direction
         Document_CreateRel($DOC_HEADER_LAST, DOC_HEADER_BOTTOM)
     !endif
 !endprocedure
-!procedure Document_Body($widthStereo="diagramWidth", $debug_tf=$DOC_DEBUG)
+!procedure DocumentBody($widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
     Document_SetCurrentRegion("BODY")
     !$debug_body = " "
     !$debug_anchor = " "
@@ -431,7 +431,7 @@ top to bottom direction
     rectangle "$debug_body" as DOC_BODY <<documentRegion>> <<documentRegionBody>> <<$debug_stereotype>> {
     Document_CreateAnchor($debug_anchor, DOC_BODY_TOP, layoutAnchorBody, $widthStereo,  $debug_tf) 
 !endprocedure
-!procedure Document_BodyEnd($widthStereo="diagramWidth", $debug_tf=$DOC_DEBUG)
+!procedure DocumentBodyEnd($widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
     !$debug_anchor = " "
     !if ($debug_tf)
         !$debug_anchor = "Document_Body_Anchor_Bottom"
@@ -446,7 +446,7 @@ top to bottom direction
         Document_CreateRel( $DOC_BODY_LAST, DOC_BODY_BOTTOM ) 
     !endif
 !endprocedure
-!procedure Document_Footer($widthStereo="diagramWidth", $debug_tf=$DOC_DEBUG)
+!procedure DocumentFooter($widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
     Document_SetCurrentRegion("FOOTER")
     !$debug_footer = " "
     !$debug_anchor = " "
@@ -459,7 +459,7 @@ top to bottom direction
     rectangle "$debug_footer" as DOC_FOOTER <<documentRegion>> <<documentRegionFooter>> <<$debug_stereotype>> {
     Document_CreateAnchor($debug_anchor, DOC_FOOTER_TOP, layoutAnchorFooter, $widthStereo, $debug_tf) 
 !endprocedure
-!procedure Document_FooterEnd($widthStereo="diagramWidth", $debug_tf=$DOC_DEBUG)
+!procedure DocumentFooterEnd($widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
     !$debug_anchor = " "
     !if ($debug_tf)
         !$debug_anchor = "Document_Footer_Anchor_Bottom"
@@ -1581,25 +1581,25 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     newpage
     New_Page_AFTER()
 !endprocedure
-!procedure Document_Title_Rel()
+!procedure DocumentTitle_Rel()
     RegionFirst(DOC_TITLE) 
     RegionLast(DOC_TITLE) 
 !endprocedure
-!procedure Document_Title($title)
-    rectangle "$title" as DOC_TITLE <<title>><<diagramWidth>>
+!procedure DocumentTitle($title)
+    rectangle "$title" as DOC_TITLE <<title>><<fullWidth>>
     Document_Title_Rel()
 !endprocedure
-!procedure Document_TitleComposite($title)
-    rectangle "$title" as DOC_TITLE <<title>><<diagramWidth>> {
+!procedure DocumentTitleComposite($title)
+    rectangle "$title" as DOC_TITLE <<title>><<fullWidth>> {
 !endprocedure
-!procedure Document_TitleCompositeEnd()
+!procedure DocumentTitleCompositeEnd()
     }
     Document_Title_Rel()
 !endprocedure
-!procedure Document_LegendComposite($title, )
+!procedure DocumentLegendComposite($title, )
     card "$title" as DOC_LEGEND <<legend>> {
 !endprocedure
-!procedure Document_LegendCompositeEnd()
+!procedure DocumentLegendCompositeEnd()
     }
 !endprocedure
 !function $Legend_Column_Count($c1="",$c2="",$c3="",$c4="",$c5="")
@@ -2866,7 +2866,7 @@ Inherit_If("SIZE_LINE_TITLE", "SIZE_LINE")
 }
 .noArchimateStereoType {
 }
-.diagramWidth {
+.fullWidth {
     MinimumWidth $DOC_WIDTH
 }
 .diagramAutoWidth {
