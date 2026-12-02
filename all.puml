@@ -1,9 +1,9 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-02 15:08:37 EST
-' Build Commit Hash: f957ebc924b297c58e5f9be2ecdecaef59cee41b
-' Build Commit Comment: BS Grid System v1
+' Generated on: 2026-12-02 15:27:15 EST
+' Build Commit Hash: f5458b85dd0c992844b634fb216fb26eeebc4afb
+' Build Commit Comment: BS Grid System v2
 ' ========================================================
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
@@ -1585,18 +1585,18 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     RegionFirst(DOC_TITLE) 
     RegionLast(DOC_TITLE) 
 !endprocedure
-!procedure Document_Title($title)
+!unquoted procedure Document_Title($title)
     rectangle "$title" as DOC_TITLE <<title>><<diagramWidth>>
     Document_Title_Rel()
 !endprocedure
-!procedure Document_TitleComposite($title)
+!unquoted procedure Document_TitleComposite($title)
     rectangle "$title" as DOC_TITLE <<title>><<diagramWidth>> {
 !endprocedure
 !procedure Document_TitleCompositeEnd()
     }
     Document_Title_Rel()
 !endprocedure
-!procedure Document_LegendComposite($title, )
+!unquoted procedure Document_LegendComposite($title)
     card "$title" as DOC_LEGEND <<legend>> {
 !endprocedure
 !procedure Document_LegendCompositeEnd()

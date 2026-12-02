@@ -4,13 +4,13 @@
     RegionLast(DOC_TITLE) 
 !endprocedure
 
-!procedure Document_Title($title)
+!unquoted procedure Document_Title($title)
     rectangle "$title" as DOC_TITLE <<title>><<diagramWidth>>
     Document_Title_Rel()
 !endprocedure
 
 
-!procedure Document_TitleComposite($title)
+!unquoted procedure Document_TitleComposite($title)
     rectangle "$title" as DOC_TITLE <<title>><<diagramWidth>> {
 !endprocedure
 
