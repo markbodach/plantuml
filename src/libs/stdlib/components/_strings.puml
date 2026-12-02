@@ -72,8 +72,28 @@
 
 !endfunction
 
-!function $Pop_First_Word($text)
-    !$text = %trim($text)
+
+!function $trim($text)
+
+    !$result = $text
+
+    ' Remove leading spaces
+    !while ((%strlen($result) > 0) && (%substr($result,0,1) == " "))
+        !$result = %substr($result,1)
+    !endwhile
+
+    ' Remove trailing spaces
+    !while ((%strlen($result) > 0) && (%substr($result,%strlen($result)-1,1) == " "))
+        !$result = %substr($result,0,%strlen($result)-1)
+    !endwhile
+
+    !return $result
+
+!endfunction
+
+
+!function $pop_first_word($text)
+    !$text = $trim($text)
     !$pos = %strpos($text, " ")
     !if ($pos < 0)
         !return $text
@@ -81,11 +101,11 @@
     !return %substr($text, 0, $pos)
 !endfunction
 
-!function $Remove_First_Word($text)
-    !$text = %trim($text)
+!function $remove_first_word($text)
+    !$text = $trim($text)
     !$pos = %strpos($text, " ")
     !if ($pos < 0)
         !return ""
     !endif
-    !return %trim(%substr($text, $pos + 1))
+    !return $trim(%substr($text, $pos + 1))
 !endfunction

@@ -1,7 +1,7 @@
 ========================================================
 Bundle Documentation
 Bundle Name: Core Framework
-Generated on: 2026-12-01 16:09:02 EST
+Generated on: 2026-12-02 01:52:51 EST
 ========================================================
 
 ========================================================
@@ -935,6 +935,8 @@ FILE: /c/dev/plantuml/src/libs/stdlib/components/_strings.puml
 ========================================================
 
   'token value should not be coming in with a prefix, like being processed by get_semantic_color
+    ' Remove leading spaces
+    ' Remove trailing spaces
 ---------------------------------------------------------
 Variable Utilities
 

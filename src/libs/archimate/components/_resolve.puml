@@ -148,6 +148,11 @@
 !endfunction
 
 
+!procedure Assert_Max_Stereotypes($remaining, $source)
+    !if ($remaining != "")
+        Trigger_Internal_Error( "Maximum of 5 stereotypes supported. Remaining=[" + $remaining + "] Source=[" + $source + "]")
+    !endif
+!endprocedure
 
 
 !procedure Archimate_Parse_Stereotypes($stereotypes)
@@ -158,36 +163,26 @@
     !$ARCH_CTX_STEREOTYPE4 = "nostereotype"
     !$ARCH_CTX_STEREOTYPE5 = "nostereotype"
 
-    !$remaining = %trim($stereotype)
+    !$remaining = $trim($stereotype)
 
-    !if ($remaining != "")
-        !$ARCH_CTX_STEREOTYPE1 = $Pop_First_Word($remaining)
-        !$remaining = $Remove_First_Word($remaining)
-    !endif
 
-    !if ($remaining != "")
-        !$ARCH_CTX_STEREOTYPE2 = $Pop_First_Word($remaining)
-        !$remaining = $Remove_First_Word($remaining)
-    !endif
+    !$ARCH_CTX_STEREOTYPE1 = $pop_first_word($remaining)
+    !$remaining = $remove_first_word($remaining)
 
-    !if ($remaining != "")
-        !$ARCH_CTX_STEREOTYPE3 = $Pop_First_Word($remaining)
-        !$remaining = $Remove_First_Word($remaining)
-    !endif
+    !$ARCH_CTX_STEREOTYPE2 = $pop_first_word($remaining)
+    !$remaining = $remove_first_word($remaining)
 
-    !if ($remaining != "")
-        !$ARCH_CTX_STEREOTYPE4 = $Pop_First_Word($remaining)
-        !$remaining = $Remove_First_Word($remaining)
-    !endif
+    !$ARCH_CTX_STEREOTYPE3 = $pop_first_word($remaining)
+    !$remaining = $remove_first_word($remaining)
 
-    !if ($remaining != "")
-        !$ARCH_CTX_STEREOTYPE5 = $Pop_First_Word($remaining)
-        !$remaining = $Remove_First_Word($remaining)
-    !endif
+    !$ARCH_CTX_STEREOTYPE4 = $pop_first_word($remaining)
+    !$remaining = $remove_first_word($remaining)
 
-    !if ($remaining != "")
-        Trigger_Internal_Error("Maximum of 5 stereotypes supported. Remaining=[" + $remaining + "]" )
-    !endif
+    !$ARCH_CTX_STEREOTYPE5 = $pop_first_word($remaining)
+    !$remaining = $remove_first_word($remaining)
+
+
+    Assert_Max_Stereotypes($remaining, $stereotype)
 
 !endprocedure
 

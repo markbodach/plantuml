@@ -1,9 +1,9 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-01 16:09:02 EST
-' Build Commit Hash: 8122de1f1b9d1aee0f1b28240e5f5e97e28a41c2
-' Build Commit Comment: sterotypes refactor v3
+' Generated on: 2026-12-02 01:52:51 EST
+' Build Commit Hash: 1b78f6e8bfaaea905c3402c027a71c8cdcac5bc8
+' Build Commit Comment: sterotypes refactor v4
 ' ========================================================
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
@@ -681,21 +681,31 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !endwhile
     !return $result + $remaining
 !endfunction
-!function $Pop_First_Word($text)
-    !$text = %trim($text)
+!function $trim($text)
+    !$result = $text
+    !while ((%strlen($result) > 0) && (%substr($result,0,1) == " "))
+        !$result = %substr($result,1)
+    !endwhile
+    !while ((%strlen($result) > 0) && (%substr($result,%strlen($result)-1,1) == " "))
+        !$result = %substr($result,0,%strlen($result)-1)
+    !endwhile
+    !return $result
+!endfunction
+!function $pop_first_word($text)
+    !$text = $trim($text)
     !$pos = %strpos($text, " ")
     !if ($pos < 0)
         !return $text
     !endif
     !return %substr($text, 0, $pos)
 !endfunction
-!function $Remove_First_Word($text)
-    !$text = %trim($text)
+!function $remove_first_word($text)
+    !$text = $trim($text)
     !$pos = %strpos($text, " ")
     !if ($pos < 0)
         !return ""
     !endif
-    !return %trim(%substr($text, $pos + 1))
+    !return $trim(%substr($text, $pos + 1))
 !endfunction
 !function $has_dollar($name)
     !return (%strlen($name) > 0) && (%substr($name, 0, 1) == %chr(36))
@@ -2221,36 +2231,29 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !function $archimate_resolve_label( $label, $baseEntity )
     !return $archimate_label( $label, $baseEntity )
 !endfunction
+!procedure Assert_Max_Stereotypes($remaining, $source)
+    !if ($remaining != "")
+        Trigger_Internal_Error( "Maximum of 5 stereotypes supported. Remaining=[" + $remaining + "] Source=[" + $source + "]")
+    !endif
+!endprocedure
 !procedure Archimate_Parse_Stereotypes($stereotypes)
     !$ARCH_CTX_STEREOTYPE1 = "nostereotype"
     !$ARCH_CTX_STEREOTYPE2 = "nostereotype"
     !$ARCH_CTX_STEREOTYPE3 = "nostereotype"
     !$ARCH_CTX_STEREOTYPE4 = "nostereotype"
     !$ARCH_CTX_STEREOTYPE5 = "nostereotype"
-    !$remaining = %trim($stereotype)
-    !if ($remaining != "")
-        !$ARCH_CTX_STEREOTYPE1 = $Pop_First_Word($remaining)
-        !$remaining = $Remove_First_Word($remaining)
-    !endif
-    !if ($remaining != "")
-        !$ARCH_CTX_STEREOTYPE2 = $Pop_First_Word($remaining)
-        !$remaining = $Remove_First_Word($remaining)
-    !endif
-    !if ($remaining != "")
-        !$ARCH_CTX_STEREOTYPE3 = $Pop_First_Word($remaining)
-        !$remaining = $Remove_First_Word($remaining)
-    !endif
-    !if ($remaining != "")
-        !$ARCH_CTX_STEREOTYPE4 = $Pop_First_Word($remaining)
-        !$remaining = $Remove_First_Word($remaining)
-    !endif
-    !if ($remaining != "")
-        !$ARCH_CTX_STEREOTYPE5 = $Pop_First_Word($remaining)
-        !$remaining = $Remove_First_Word($remaining)
-    !endif
-    !if ($remaining != "")
-        Trigger_Internal_Error("Maximum of 5 stereotypes supported. Remaining=[" + $remaining + "]" )
-    !endif
+    !$remaining = $trim($stereotype)
+    !$ARCH_CTX_STEREOTYPE1 = $pop_first_word($remaining)
+    !$remaining = $remove_first_word($remaining)
+    !$ARCH_CTX_STEREOTYPE2 = $pop_first_word($remaining)
+    !$remaining = $remove_first_word($remaining)
+    !$ARCH_CTX_STEREOTYPE3 = $pop_first_word($remaining)
+    !$remaining = $remove_first_word($remaining)
+    !$ARCH_CTX_STEREOTYPE4 = $pop_first_word($remaining)
+    !$remaining = $remove_first_word($remaining)
+    !$ARCH_CTX_STEREOTYPE5 = $pop_first_word($remaining)
+    !$remaining = $remove_first_word($remaining)
+    Assert_Max_Stereotypes($remaining, $stereotype)
 !endprocedure
 !procedure Archimate_Build_Context( $label, $stereotype="", $shape="", $layer="" )
     Archimate_Parse_Stereotypes($stereotype)

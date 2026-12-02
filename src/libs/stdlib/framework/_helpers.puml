@@ -93,6 +93,7 @@
 !endprocedure
 
 
+
 !function $token_registered($token,$registry)
     !return %strpos(%upper($registry), $REGISTRY_DEL + %upper($token) + $REGISTRY_DEL) >= 0
 !endfunction
