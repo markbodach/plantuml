@@ -1,0 +1,58 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultTextAlignment center
+
+' Hide standard diagram elements
+hide empty description
+
+
+left to right direction
+
+circle " " as L1 #FFFFFF
+circle " " as L2 #0B95A5
+circle " " as L3 #FFFFFF
+circle " " as L4 #FFFFFF
+circle " " as L5 #FFFFFF
+
+L1 -[thickness=2,#AAB2B7]- L2
+L2 -[thickness=2,#AAB2B7]- L3
+L3 -[thickness=2,#AAB2B7]- L4
+L4 -[thickness=2,#AAB2B7]- L5
+
+
+note bottom of L1
+<b>Level 1</b>
+
+Ad hoc
+end note
+
+note top of L2
+<color:#0B95A5><b>CURRENT</b></color>
+
+<b>Level 2</b>
+end note
+
+note bottom of L2
+<b>Defined</b>
+end note
+
+note bottom of L3
+<b>Level 3</b>
+
+Standardized
+end note
+
+note bottom of L4
+<b>Level 4</b>
+
+Automated
+end note
+
+note bottom of L5
+<b>Level 5</b>
+
+Optimized
+end note
+
+@enduml

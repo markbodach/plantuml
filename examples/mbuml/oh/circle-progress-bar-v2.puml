@@ -1,0 +1,26 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam defaultTextAlignment center
+
+circle "Ad\nHoc" as L1 #FFFFFF
+circle "Defined" as L2 #0B95A5
+circle "Std" as L3 #FFFFFF
+circle "Auto" as L4 #FFFFFF
+circle "Optim." as L5 #FFFFFF
+
+L1 -[hidden]-> L2
+L2 -[hidden]-> L3
+L3 -[hidden]-> L4
+L4 -[hidden]-> L5
+
+L1 -[thickness=2,#AAB2B7]- L2
+L2 -[thickness=2,#AAB2B7]- L3
+L3 -[thickness=2,#AAB2B7]- L4
+L4 -[thickness=2,#AAB2B7]- L5
+
+note top of L2
+<b>CURRENT</b>
+end note
+
+@enduml

@@ -1,0 +1,39 @@
+@startuml
+
+skinparam shadowing false
+skinparam roundcorner 10
+
+<style>
+.outerboundary {
+    BackgroundColor #F8F8F8
+    BorderColor #5DADE2
+    BorderStyle dashed
+    LineStyle 7-7
+    LineThickness 3
+}
+</style>
+
+skinparam rectangle {
+    BackgroundColor #EFEFEF
+    BorderColor #2E86C1
+    RoundCorner 8
+}
+
+rectangle "\l<size:18><b>Three workstreams create one enterprise direction</b></size>\n<size:1> </size>\n<back:#F2A900><color:#F2A900><size:10>          </size></color></back>" as Azure <<outerboundary>> {
+
+    rectangle "CCO-MFT\n\nSFTP + RI Services/MFT\nVITALGEMINI share" as MFT #FFFFFF
+
+    rectangle "# Download" as Download #FFFFFF
+
+    actor "VITAL research team" as Team
+
+    Team -up-> Download
+    Download -up-> MFT
+}
+
+skinparam frameBorderStyle dashed
+skinparam frameBorderColor #5DADE2
+skinparam frameBackgroundColor #F8F8F8
+
+@enduml
+

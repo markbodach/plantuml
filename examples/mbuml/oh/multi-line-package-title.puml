@@ -1,0 +1,39 @@
+@startuml
+
+skinparam shadowing false
+skinparam roundcorner 5
+
+hide stereotypes
+
+<style>
+.fullwidth {
+ MinimumWidth 600
+ MaximumWidth 600
+}
+</style>
+
+top to bottom direction
+
+rectangle "<#transparent,#transparent>|<#EEF4F5><color:#007C89><size:18><b>HOW ROLES WORK Table   </b></size>|=<b>Cheryl and Farzin</b> are your Ontario Health contacts; Hong and Rudra will join you in every working session.Cheryl and Farzin are your Ontario Health contacts; Hong and Rudra will join you in every working session.|" as Banner1 <<fullwidth>>
+
+
+skinparam shadowing false
+skinparam roundcorner 3
+
+rectangle "<color:#007C89><b>HOW ROLES WORK LR</b></color>\nCheryl and Farzin are your Ontario Health contacts; Hong and Rudra will join you in every working session." as Azure <<outerboundary>><<fullwidth>>
+
+
+
+rectangle " " as Banner2 <<fullwidth>> #EEF4F5 {
+
+    rectangle "<color:#007C89><b>HOW ROLES WORK Composite</b></color>\n\n" as Header
+    rectangle "Cheryl and Farzin are your Ontario Health contacts; Hong and Rudra will join you in every working session.\nCheryl and Farzin are your Ontario Health contacts; Hong and Rudra will join you in every working session.\nCheryl and Farzin are your Ontario Health contacts; Hong and Rudra will join you in every working session." as Body
+
+    Header -[hidden]- Body
+} 
+
+Azure -[hidden]- Banner1 
+Banner1 -[hidden]- Banner2
+
+
+@enduml

@@ -5,29 +5,75 @@
 
 !procedure Load_Theme_OntarioHealth_Colors()
 
-    'Set OH Colours
-    !global $COLOR_PRIMARY = $COLOR_OH_PRIMARY
-    !global $COLOR_PRIMARY_LIGHT = $COLOR_OH_PRIMARY_LIGHT
-    !global $COLOR_PRIMARY_DARK = $COLOR_OH_PRIMARY_DARK
+    '---------------------------------------------------------
+    ' Apply OH Colour Aliases
+    '---------------------------------------------------------
+    Apply_If("COLOR_PRIMARY",         "COLOR_OH_PRIMARY")
+    Apply_If("COLOR_PRIMARY_LIGHT",   "COLOR_OH_PRIMARY_LIGHT")
+    Apply_If("COLOR_PRIMARY_DARK",    "COLOR_OH_PRIMARY_DARK")
 
-    !global $COLOR_WARNING = $COLOR_OH_WARNING
-    !global $COLOR_WARNING_LIGHT = $COLOR_OH_WARNING_LIGHT
-    !global $COLOR_WARNING_DARK = $COLOR_OH_WARNING_DARK
+    Apply_If("COLOR_WARNING",         "COLOR_OH_WARNING")
+    Apply_If("COLOR_WARNING_LIGHT",   "COLOR_OH_WARNING_LIGHT")
+    Apply_If("COLOR_WARNING_DARK",    "COLOR_OH_WARNING_DARK")
 
-    !global $COLOR_SUCCESS = $COLOR_OH_SUCCESS
-    !global $COLOR_SUCCESS_LIGHT = $COLOR_OH_SUCCESS_LIGHT
-    !global $COLOR_SUCCESS_DARK = $COLOR_OH_SUCCESS_DARK
+    Apply_If("COLOR_SUCCESS",         "COLOR_OH_SUCCESS")
+    Apply_If("COLOR_SUCCESS_LIGHT",   "COLOR_OH_SUCCESS_LIGHT")
+    Apply_If("COLOR_SUCCESS_DARK",    "COLOR_OH_SUCCESS_DARK")
 
-    !global $COLOR_ERROR = $COLOR_OH_ERROR
-    !global $COLOR_ERROR_LIGHT = $COLOR_OH_ERROR_LIGHT
-    !global $COLOR_ERROR_DARK = $COLOR_OH_ERROR_DARK
+    Apply_If("COLOR_ERROR",           "COLOR_OH_ERROR")
+    Apply_If("COLOR_ERROR_LIGHT",     "COLOR_OH_ERROR_LIGHT")
+    Apply_If("COLOR_ERROR_DARK",      "COLOR_OH_ERROR_DARK")
 
-    !global $COLOR_TEXT = $COLOR_OH_TEXT
-    !global $COLOR_BORDER = $COLOR_OH_BORDER
+    Apply_If("COLOR_TEXT",            "COLOR_OH_TEXT")
+    Apply_If("COLOR_BORDER",          "COLOR_OH_BORDER")
 
+    Apply_If("COLOR_DISABLED_DARK",   "COLOR_OH_LABEL")
+    Apply_If("COLOR_DISABLED",        "COLOR_OH_PLACEHOLDER")
 
-    !global $COLOR_DISABLED_DARK = $COLOR_OH_LABEL
-    !global $COLOR_DISABLED = $COLOR_OH_PLACEHOLDER
+    Apply_If("COLOR_LABEL",           "COLOR_OH_LABEL")
+    Apply_If("COLOR_PLACEHOLDER",     "COLOR_OH_PLACEHOLDER")
+
+    '---------------------------------------------------------
+    ' OH Chart Series Colour Aliases
+    '---------------------------------------------------------
+    Apply_If("COLOR_SERIES1",        "COLOR_OH_SERIES1")
+    Apply_If("COLOR_SERIES2",        "COLOR_OH_SERIES2")
+    Apply_If("COLOR_SERIES3",        "COLOR_OH_SERIES3")
+    Apply_If("COLOR_SERIES4",        "COLOR_OH_SERIES4")
+    Apply_If("COLOR_SERIES5",        "COLOR_OH_SERIES5")
+    Apply_If("COLOR_SERIES6",        "COLOR_OH_SERIES6")
+    Apply_If("COLOR_SERIES7",        "COLOR_OH_SERIES7")
+    Apply_If("COLOR_SERIES8",        "COLOR_OH_SERIES8")
+    Apply_If("COLOR_SERIES9",        "COLOR_OH_SERIES9")
+    Apply_If("COLOR_SERIES10",       "COLOR_OH_SERIES10")
+    Apply_If("COLOR_SERIES11",       "COLOR_OH_SERIES11")
+
+    '---------------------------------------------------------
+    ' OH Chart Series Light Colour Aliases
+    '---------------------------------------------------------
+    Apply_If("COLOR_SERIES1_LIGHT",  "COLOR_OH_SERIES1_LIGHT")
+    Apply_If("COLOR_SERIES2_LIGHT",  "COLOR_OH_SERIES2_LIGHT")
+    Apply_If("COLOR_SERIES3_LIGHT",  "COLOR_OH_SERIES3_LIGHT")
+    Apply_If("COLOR_SERIES4_LIGHT",  "COLOR_OH_SERIES4_LIGHT")
+    Apply_If("COLOR_SERIES5_LIGHT",  "COLOR_OH_SERIES5_LIGHT")
+    Apply_If("COLOR_SERIES6_LIGHT",  "COLOR_OH_SERIES6_LIGHT")
+    Apply_If("COLOR_SERIES7_LIGHT",  "COLOR_OH_SERIES7_LIGHT")
+    Apply_If("COLOR_SERIES8_LIGHT",  "COLOR_OH_SERIES8_LIGHT")
+    Apply_If("COLOR_SERIES9_LIGHT",  "COLOR_OH_SERIES9_LIGHT")
+    Apply_If("COLOR_SERIES10_LIGHT", "COLOR_OH_SERIES10_LIGHT")
+    Apply_If("COLOR_SERIES11_LIGHT", "COLOR_OH_SERIES11_LIGHT")
+
+    '---------------------------------------------------------
+    ' OH Chart Series Dark Colour Aliases
+    '---------------------------------------------------------
+    Apply_If("COLOR_SERIES1_DARK",   "COLOR_OH_SERIES1_DARK")
+    Apply_If("COLOR_SERIES3_DARK",   "COLOR_OH_SERIES3_DARK")
+    Apply_If("COLOR_SERIES4_DARK",   "COLOR_OH_SERIES4_DARK")
+    Apply_If("COLOR_SERIES7_DARK",   "COLOR_OH_SERIES7_DARK")
+    Apply_If("COLOR_SERIES8_DARK",   "COLOR_OH_SERIES8_DARK")
+    Apply_If("COLOR_SERIES9_DARK",   "COLOR_OH_SERIES9_DARK")
+    Apply_If("COLOR_SERIES10_DARK",  "COLOR_OH_SERIES10_DARK")
+
 
 !endprocedure
 
@@ -35,7 +81,6 @@
 !procedure Load_Theme_OntarioHealth_ArchimateColors()
     'If there are a lot of variables, this could be moved into a separate _archimate.puml file
     !if ($ARCHIMATE_LIB_ENABLED == %true() )
-
         Apply_If("COLOR_MOTIVATION",     "COLOR_OH_MOTIVATION")
         Apply_If("COLOR_BUSINESS",       "COLOR_OH_BUSINESS")
         Apply_If("COLOR_APPLICATION",    "COLOR_OH_APPLICATION")
@@ -72,10 +117,6 @@
 
         Apply_If("COLOR_NEW_LIGHT",            "COLOR_OH_NEW_LIGHT")
         Apply_If("COLOR_NEW_DARK",             "COLOR_OH_NEW_DARK")
-
-
-
     !endif
-
 !endprocedure
 

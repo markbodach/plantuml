@@ -1,6 +1,6 @@
 
 !include _colors.puml
-!include _fonts.puml
+!include _typography.puml
 
 !include _spacing.puml
 !include _borders.puml
@@ -21,7 +21,7 @@
 
 !procedure Load_Lib_Theme_Stdlib()
     Load_Lib_Theme_StdLib_Colors()
-    Load_Lib_Theme_StdLib_Fonts()
+    Load_Lib_Theme_StdLib_Typography()
 
     Load_Lib_Theme_StdLib_Spacing()
     Load_Lib_Theme_StdLib_Borders()

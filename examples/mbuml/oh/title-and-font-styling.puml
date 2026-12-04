@@ -1,0 +1,13 @@
+@startuml
+
+skinparam shadowing false
+skinparam roundcorner 0
+
+rectangle "<size:24><b>Three workstreams create one enterprise direction</b></size>\n\n<size:16><b>Process, platform and service design move forward together, with all work wrapping up by 31 March 2027</b></size>\n\n<back:#F2A900><color:#F2A900>          </color></back>" as Banner1 #F5F5F5
+
+
+rectangle "<size:24><b>Three workstreams create one enterprise direction</b></size>\n\n<size:16><b>Process, platform and service design move forward together, with all work wrapping up by 31 March 2027</b></size>\n<color:#F2A900><b>---------------------</b></color>" as Banner2 #F5F5F5
+
+Banner1 -[hidden]- Banner2
+
+@enduml

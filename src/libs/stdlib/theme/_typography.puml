@@ -1,4 +1,4 @@
-!procedure Load_Lib_Theme_StdLib_Fonts()
+!procedure Load_Lib_Theme_StdLib_Typography()
 
 '---------------------------------------------------------
 ' Font Constants
@@ -6,12 +6,18 @@
 ' !$variable_name ?= "variable_value"
 '---------------------------------------------------------
 
-!global $NAME_FONT ?= "Segoe UI"
+!global $NAME_FONT ?= "Calibri"
 !global $SIZE_FONT ?= 16
 !global $SIZE_FONT_TITLE ?= 18
 !global $SIZE_FONT_LEGEND ?= 11
 !global $SIZE_FONT_ARROW ?= 11
 
-!global $COLOR_FONT ?= $COLOR_TEXT
+!global $SIZE_FONT_H ?= $NAME_FONT
+!global $SIZE_FONT_H1 ?= 22
+!global $SIZE_FONT_H2 ?= 20
+!global $SIZE_FONT_H3 ?= 18
+!global $SIZE_FONT_H4 ?= 16
+!global $SIZE_FONT_H5 ?= 14
+!global $SIZE_FONT_H6 ?= 12
 
 !endprocedure

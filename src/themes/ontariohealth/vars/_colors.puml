@@ -1,4 +1,3 @@
-
 '---------------------------------------------------------
 ' Color Constants
 '---------------------------------------------------------
@@ -6,11 +5,10 @@
 !global $COLOR_OH_LABEL ?= "#4D4D4D"
 !global $COLOR_OH_PLACEHOLDER ?= "#737373"
 
-
 '$COLOR_OH_BRAND_HOVER ?= "#049A5"
 
 'FOCUS_COLOR ?= "#F2FBFF"
-'ACCENT_COLOR ?= "#00B2E3" 
+'ACCENT_COLOR ?= "#00B2E3"
 'BRIGHT BLUE
 
 
@@ -29,7 +27,7 @@
 
 !global $COLOR_OH_ERROR ?= "#CD0000"
 !global $COLOR_OH_ERROR_LIGHT ?= "#FCEFF0"
-!global $COLOR_OH_ERROR_DARK ?= "#8a0101"
+!global $COLOR_OH_ERROR_DARK ?= "#8A0101"
 
 '! $COLOR_OH_EMPHASIS ?= "#9333EA"
 '! $COLOR_OH_EMPHASIS_LIGHT ?= $POUND
@@ -70,3 +68,100 @@
 !global $COLOR_OH_NEW_LIGHT ?= "#DDEDC7"
 !global $COLOR_OH_NEW_DARK ?= "#005700"
 
+
+!global $COLOR_OH_ACCENT_TEAL ?= "#49A7A2"
+!global $COLOR_OH_ACCENT_PURPLE ?= "#92278F"
+!global $COLOR_OH_ACCENT_GREEN_LIGHT ?= "#8DC63F"
+!global $COLOR_OH_ACCENT_TAUPE ?= "#C1B28F"
+!global $COLOR_OH_ACCENT_GREEN ?= "#39B54A"
+!global $COLOR_OH_ACCENT_BLUE_DARK ?= "#047BC1"
+!global $COLOR_OH_ACCENT_MAGENTA ?= "#ED037C"
+!global $COLOR_OH_ACCENT_ORANGE ?= "#F15A22"
+!global $COLOR_OH_ACCENT_RED ?= "#ED1C24"
+!global $COLOR_OH_ACCENT_YELLOW_DARK ?= "#CBA52E"
+
+!global $COLOR_OH_ACCENT_TEAL_LIGHT ?= "#D1E9E7"
+!global $COLOR_OH_ACCENT_PURPLE_LIGHT ?= "#E8D1E5"
+!global $COLOR_OH_ACCENT_ORANGE_LIGHT ?= "#FCDCCA"
+!global $COLOR_OH_ACCENT_RED_LIGHT ?= "#FAC6C9"
+!global $COLOR_OH_ACCENT_MAGENTA_LIGHT ?= "#FAC2E2"
+
+!global $COLOR_OH_PATHWAY_BLUE_LIGHT ?= "#BFECF7"
+!global $COLOR_OH_PATHWAY_SKY_LIGHT ?= "#BFE4F4"
+!global $COLOR_OH_PATHWAY_GREEN_LIGHT ?= "#CBEAD2"
+!global $COLOR_OH_PATHWAY_LIME_LIGHT ?= "#E3F0D1"
+!global $COLOR_OH_PATHWAY_YELLOW_LIGHT ?= "#FEECCA"
+!global $COLOR_OH_PATHWAY_BEIGE ?= "#F2EACD"
+!global $COLOR_OH_PATHWAY_NEUTRAL ?= "#F0ECE2"
+
+
+'---------------------------------------------------------
+' OH Accent Colours
+'---------------------------------------------------------
+
+!global $COLOR_OH_ACCENT_BLUE ?= "#00B2E3"
+!global $COLOR_OH_ACCENT_BLUE_DARK ?= "#326295"
+!global $COLOR_OH_ACCENT_PURPLE ?= "#7B2B83"
+!global $COLOR_OH_ACCENT_TEAL ?= "#598787"
+!global $COLOR_OH_ACCENT_LIME ?= "#B7BF10"
+!global $COLOR_OH_ACCENT_TAUPE ?= "#B4A76C"
+!global $COLOR_OH_ACCENT_YELLOW ?= "#FFDD10"
+!global $COLOR_OH_ACCENT_GREEN_DARK ?= "#658D1B"
+
+'---------------------------------------------------------
+' OH Pathway Colours
+'---------------------------------------------------------
+
+!global $COLOR_OH_PATHWAY_GREY_LIGHT ?= "#CDCDCD"
+!global $COLOR_OH_PATHWAY_GREY ?= "#767676"
+!global $COLOR_OH_PATHWAY_GREY_DARK ?= "#3E3E3E"
+
+
+'---------------------------------------------------------
+' OH Chart Series Colours (Authoritative)
+'---------------------------------------------------------
+
+!global $COLOR_OH_SERIES1  ?= $COLOR_OH_ACCENT_BLUE
+!global $COLOR_OH_SERIES2  ?= "#326295"
+!global $COLOR_OH_SERIES3  ?= $COLOR_OH_ACCENT_PURPLE
+!global $COLOR_OH_SERIES4  ?= $COLOR_OH_ACCENT_TEAL
+!global $COLOR_OH_SERIES5  ?= $COLOR_OH_PATHWAY_GREY_LIGHT
+!global $COLOR_OH_SERIES6  ?= $COLOR_OH_PATHWAY_GREY
+!global $COLOR_OH_SERIES7  ?= $COLOR_OH_ACCENT_LIME
+!global $COLOR_OH_SERIES8  ?= $COLOR_OH_ACCENT_TAUPE
+!global $COLOR_OH_SERIES9  ?= $COLOR_OH_ACCENT_YELLOW
+!global $COLOR_OH_SERIES10 ?= $COLOR_OH_ACCENT_GREEN_DARK
+!global $COLOR_OH_SERIES11 ?= $COLOR_OH_PATHWAY_GREY_DARK
+
+'---------------------------------------------------------
+' OH Chart Series Light Colours
+'---------------------------------------------------------
+
+!global $COLOR_OH_SERIES1_LIGHT  ?= $COLOR_OH_PATHWAY_BLUE_LIGHT
+!global $COLOR_OH_SERIES2_LIGHT  ?= $COLOR_OH_PATHWAY_SKY_LIGHT
+!global $COLOR_OH_SERIES3_LIGHT  ?= $COLOR_OH_ACCENT_PURPLE_LIGHT
+!global $COLOR_OH_SERIES4_LIGHT  ?= $COLOR_OH_ACCENT_TEAL_LIGHT
+!global $COLOR_OH_SERIES5_LIGHT  ?= $COLOR_OH_PATHWAY_NEUTRAL
+
+!global $COLOR_OH_SERIES6_LIGHT  ?= "#F0F0F0"
+
+!global $COLOR_OH_SERIES7_LIGHT  ?= $COLOR_OH_PATHWAY_LIME_LIGHT
+!global $COLOR_OH_SERIES8_LIGHT  ?= $COLOR_OH_PATHWAY_BEIGE
+!global $COLOR_OH_SERIES9_LIGHT  ?= $COLOR_OH_PATHWAY_YELLOW_LIGHT
+!global $COLOR_OH_SERIES10_LIGHT ?= $COLOR_OH_PATHWAY_GREEN_LIGHT
+
+!global $COLOR_OH_SERIES11_LIGHT ?= "#CDCDCD"
+
+
+'---------------------------------------------------------
+' OH Chart Series Dark Colours
+'---------------------------------------------------------
+
+!global $COLOR_OH_SERIES1_DARK  ?= $COLOR_OH_ACCENT_BLUE_DARK
+!global $COLOR_OH_SERIES9_DARK  ?= $COLOR_OH_ACCENT_YELLOW_DARK
+
+!global $COLOR_OH_SERIES3_DARK  ?= "#5A2060"
+!global $COLOR_OH_SERIES4_DARK  ?= "#426666"
+!global $COLOR_OH_SERIES7_DARK  ?= "#8B920C"
+!global $COLOR_OH_SERIES8_DARK  ?= "#8F8556"
+!global $COLOR_OH_SERIES10_DARK ?= $COLOR_OH_ACCENT_GREEN

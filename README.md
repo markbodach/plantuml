@@ -26,9 +26,9 @@ theme-panelapp.puml
 
 ## Build Metadata
 
-* Generated on: **2026-12-02 16:23:42 EST**
-* Build Commit Hash: **629d5da7bb78ac5bf5c5c393105690f0700bdb9b**
-* Build Commit Comment: **BS Grid System v4**
+* Generated on: **2026-12-04 03:01:52 EST**
+* Build Commit Hash: **b964c092f8f036a37f4786c993c97eef2531e77a**
+* Build Commit Comment: **BS Grid System v5**
 
 ## Usage
 
@@ -338,7 +338,7 @@ This tree maps out exactly how the source code files were evaluated and sequence
         └── _new_page.puml
       └── stdlib/theme/index.puml
         └── _colors.puml
-        └── _fonts.puml
+        └── _typography.puml
         └── _spacing.puml
         └── _borders.puml
         └── _corners.puml
@@ -369,6 +369,7 @@ This tree maps out exactly how the source code files were evaluated and sequence
         └── _title.puml
         └── _element.puml
         └── _component.puml
+        └── _series.puml
       └── archimate/styles/index.puml
         └── _element.puml
         └── _composite.puml

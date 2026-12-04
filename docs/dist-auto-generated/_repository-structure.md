@@ -57,7 +57,7 @@ This tree maps out exactly how the source code files were evaluated and sequence
         └── _new_page.puml
       └── stdlib/theme/index.puml
         └── _colors.puml
-        └── _fonts.puml
+        └── _typography.puml
         └── _spacing.puml
         └── _borders.puml
         └── _corners.puml
@@ -88,6 +88,7 @@ This tree maps out exactly how the source code files were evaluated and sequence
         └── _title.puml
         └── _element.puml
         └── _component.puml
+        └── _series.puml
       └── archimate/styles/index.puml
         └── _element.puml
         └── _composite.puml

@@ -1,0 +1,30 @@
+@startuml
+
+skinparam shadowing false
+skinparam roundcorner 15
+skinparam shadowing false 
+skinparam roundcorner 15 
+skinparam rectangle { 
+BackgroundColor #F8F8F8 
+BorderColor #0C8F97 
+BorderThickness 2 
+}
+
+skinparam label { 
+BackgroundColor #F8F8F8 
+BorderColor #0C8F97 
+} 
+
+skinparam note { 
+BackgroundColor #F8F8F8 
+BorderColor #0C8F97 
+FontColor #333333 
+}
+
+note "<size:18><b>Manual and Variable</b></size>\n<size:3> </size>\n<size:10><back:#0C8F97><color:#0C8F97>▄▄▄▄▄▄▄▄▄</color></back></size>\n\nTeams rely heavily on manual testing, ad hoc validation and their own tools, which adds effort, risk of error and inconsistency.\n" as L1
+
+rectangle "<size:18><b>Manual and Variable</b></size>\n<font style=bold><size:6><color:#0C8F97>████████████████████</color></size></font>\nTeams rely heavily on manual testing, ad hoc validation and their own tools, which adds effort, risk of error and inconsistency. " as Manual #F8F8F8
+
+L1 -[hidden]- Manual
+
+@enduml

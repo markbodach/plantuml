@@ -12,6 +12,7 @@
 !include _title.puml
 !include _element.puml
 !include _component.puml
+!include _series.puml
 
 
 !procedure Load_Lib_Styles_Stdlib()
@@ -31,6 +32,7 @@
     Write_Lib_Style_Stdlib_Title()
     Write_Lib_Style_Stdlib_Element()
     Write_Lib_Style_Stdlib_Component()
-    
+
+    Write_Lib_Style_Stdlib_Series()    
 
 !endprocedure

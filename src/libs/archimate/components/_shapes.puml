@@ -82,7 +82,6 @@
     ArchElementGuard("ArchActor")
 
     !$label = $Element_Label($alias, $label)
-    ArchimateShowSprite
     !if ($archimate_show_sprite_for_shape("actor",$sprite))
         actor "$label" as $alias <<$sprite_arch_business_actor>> <<%lower($layer)>>
     !else

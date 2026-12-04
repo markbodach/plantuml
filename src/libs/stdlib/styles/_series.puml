@@ -1,0 +1,285 @@
+!procedure Write_Lib_Style_Stdlib_Series()
+
+'---------------------------------------------------------
+' Series Colours
+'---------------------------------------------------------
+
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES1)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series1 {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES2)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series2 {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES3)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series3 {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES4)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series4 {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES5)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series5 {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES6)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series6 {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES7)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series7 {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES8)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series8 {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES9)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series9 {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES10)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series10 {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES11)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series11 {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+
+'---------------------------------------------------------
+' Series Light Colours
+'---------------------------------------------------------
+
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES1_LIGHT)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series1-light {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES2_LIGHT)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series2-light {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES3_LIGHT)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series3-light {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES4_LIGHT)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series4-light {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES5_LIGHT)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series5-light {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES6_LIGHT)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series6-light {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES7_LIGHT)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series7-light {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES8_LIGHT)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series8-light {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES9_LIGHT)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series9-light {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES10_LIGHT)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series10-light {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES11_LIGHT)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series11-light {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+
+'---------------------------------------------------------
+' Series Dark Colours
+'---------------------------------------------------------
+
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES1_DARK)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series1-dark {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES3_DARK)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series3-dark {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES4_DARK)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series4-dark {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES7_DARK)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series7-dark {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES8_DARK)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series8-dark {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES9_DARK)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series9-dark {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES10_DARK)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series10-dark {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES11_DARK)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series11-dark {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+
+!endprocedure

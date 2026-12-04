@@ -50,4 +50,51 @@
 !global $COLOR_DISABLED ?= "#737373"
 !global $COLOR_DISABLED_LIGHT ?= "#737373"
 
+!global $COLOR_FONT ?= $COLOR_TEXT
+
+'---------------------------------------------------------
+' Core Chart Series Colours
+'---------------------------------------------------------
+
+!global $COLOR_SERIES1  ?= "#00B2E3"
+!global $COLOR_SERIES2  ?= "#326295"
+!global $COLOR_SERIES3  ?= "#7B2B83"
+!global $COLOR_SERIES4  ?= "#598787"
+!global $COLOR_SERIES5  ?= "#CDCDCD"
+!global $COLOR_SERIES6  ?= "#767676"
+!global $COLOR_SERIES7  ?= "#B7BF10"
+!global $COLOR_SERIES8  ?= "#B4A76C"
+!global $COLOR_SERIES9  ?= "#FFDD10"
+!global $COLOR_SERIES10 ?= "#658D1B"
+!global $COLOR_SERIES11 ?= "#3E3E3E"
+
+'---------------------------------------------------------
+' Core Chart Series Light Colours
+'---------------------------------------------------------
+
+!global $COLOR_SERIES1_LIGHT  ?= "#BFECF7"
+!global $COLOR_SERIES2_LIGHT  ?= "#BFE4F4"
+!global $COLOR_SERIES3_LIGHT  ?= "#E8D1E5"
+!global $COLOR_SERIES4_LIGHT  ?= "#D1E9E7"
+!global $COLOR_SERIES5_LIGHT  ?= "#F0ECE2"
+!global $COLOR_SERIES6_LIGHT  ?= "#F0F0F0"
+!global $COLOR_SERIES7_LIGHT  ?= "#E3F0D1"
+!global $COLOR_SERIES8_LIGHT  ?= "#F2EACD"
+!global $COLOR_SERIES9_LIGHT  ?= "#FEECCA"
+!global $COLOR_SERIES10_LIGHT ?= "#CBEAD2"
+!global $COLOR_SERIES11_LIGHT ?= "#CDCDCD"
+
+'---------------------------------------------------------
+' Core Chart Series Dark Colours
+'---------------------------------------------------------
+
+!global $COLOR_SERIES1_DARK  ?= "#326295"
+!global $COLOR_SERIES3_DARK  ?= "#5A2060"
+!global $COLOR_SERIES4_DARK  ?= "#426666"
+!global $COLOR_SERIES7_DARK  ?= "#8B920C"
+!global $COLOR_SERIES8_DARK  ?= "#8F8556"
+!global $COLOR_SERIES9_DARK  ?= "#CBA52E"
+!global $COLOR_SERIES10_DARK ?= "#39B54A"
+!global $COLOR_SERIES11_DARK ?= "#3E3E3E"
+
 !endprocedure
