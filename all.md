@@ -1,7 +1,7 @@
 ========================================================
 Bundle Documentation
 Bundle Name: Core Framework
-Generated on: 2026-12-04 03:01:52 EST
+Generated on: 2026-12-07 14:54:28 EST
 ========================================================
 
 ========================================================
@@ -1923,6 +1923,7 @@ FILE: /c/dev/plantuml/src/libs/archimate/components/_rectangle.puml
     ' =====================================================
     ' Other
     ' =====================================================
+    '<<$ARCH_CTX_STEREOTYPE1>> <<$ARCH_CTX_STEREOTYPE2>> <<$ARCH_CTX_STEREOTYPE3>> <<$ARCH_CTX_STEREOTYPE4>> <<$ARCH_CTX_STEREOTYPE5>> <<$ARCH_CTX_STEREOTYPE6>> <<$ARCH_CTX_STEREOTYPE7>> <<$ARCH_CTX_STEREOTYPE8>>
 ========================================================
 FILE: /c/dev/plantuml/src/libs/archimate/components/_component.puml
 ========================================================

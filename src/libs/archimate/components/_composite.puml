@@ -20,7 +20,6 @@
 
 
 !procedure ArchComposite( $alias, $label, $containerShape="package", $layer="")
-    
     Archimate_Composite_Open()
     ArchElement($alias, $label, $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE, $ARCHIMATE_DEFAULT_STEREOTYPE, $containerShape, $layer ) 
     Archimate_Composite_Close()

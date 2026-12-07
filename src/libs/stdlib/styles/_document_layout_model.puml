@@ -17,7 +17,7 @@
     MinimumWidth $DOC_WIDTH
 }
 
-.diagramAutoWidth {
+.autowidth {
     'No MinimumWidth set
 }
 

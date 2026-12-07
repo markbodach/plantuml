@@ -176,8 +176,8 @@
 !unquoted procedure ArchPackage( $alias, $label, $sprite, $layer )
     ArchElementGuard("ArchPackage")
     !$label = $Element_Label($alias, $label)
-    !if ($Archimate_Is_Composite())
 
+    !if ($Archimate_Is_Composite())
         !if ($sprite == "sprite_arch_implementation_workpackage")
             package "$label" as $alias <<$sprite_arch_implementation_workpackage>> <<%lower($layer)>> <<$ARCH_CTX_STYLE_LAYER>> <<composite>> <<$ARCH_CTX_STYLE_COMPOSITE>> {
         !elseif ($sprite == "sprite_arch_implementation_plateau")

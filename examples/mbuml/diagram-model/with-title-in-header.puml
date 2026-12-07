@@ -1,16 +1,19 @@
 @startuml 
 skinparam shadowing false 
-!global $DOC_DEBUG = %false()
 !global $DOC_WIDTH = 1350
+!global $DOC_DEBUG = %false()
+'!global $SHOW_ALIAS = %true()
+hide stereotype
 
 !global $NODE_SEP = 25
 !global $RANK_SEP = 2
 
-!global $SHOW_ALIAS = %true()
+
 !global $SKINPARAM_ENABLED = %true()
 !global $ARCHIMATE_LIB_ENABLED = %true()
 !global $ARCHIMATE_TYPE_IN_LABEL = %true()
-'hide stereotype
+
+
 
 !define MBpuml https://markbodach.github.io/plantuml
 !includeurl MBpuml/all.puml
@@ -21,14 +24,13 @@ Register_Lib_All("OntarioHealth")
 
 Load_Lib_All()
 
-Document_Header()
+DocumentHeader()
 
-    Document_Title "Using fullWidth, ariaHidden, label.anchor, size0"
-    Document_Title_Rel()
+    DocumentTitle(" 2Using DiagramWidth, ariaHidden, label.anchor, size0")
 
-Document_HeaderEnd()
+DocumentHeaderEnd()
 
-Document_Body()
+DocumentBody()
 
     ArchComposite(pi1, "ArchComposite Inner", "package", "application")
         ArchElement(s1, "Resource", "resource")
@@ -37,7 +39,7 @@ Document_Body()
     ArchElement(s2, "Capability", "capability")
 
     package "Package Outer" {
-        package "Package Inner" {
+        package "Package Inner"  <<col6>> {
             ArchElement(sp1, "Resource","technology-resource")
             ArchElement(sp2, "Capability","capability")
             ArchElement(sp3, "CourseOfAction","courseofaction")
@@ -54,11 +56,11 @@ Document_Body()
     RegionFirst(s1)
     RegionLast(sp4)
 
-Document_BodyEnd()
+DocumentBodyEnd()
 
-Document_Footer()
+DocumentFooter()
 
-    Document_LegendComposite("<b>Archimate Layers</b>")
+    DocumentLegendComposite("<b>Archimate Layers</b>")
 
         rectangle "Application Item" as legend_application <<application>><<legendItemRect>>
         rectangle "Business Item" as legend_business <<business>><<legendItemRect>>
@@ -67,13 +69,14 @@ Document_Footer()
         legend_business -[hidden]right-> legend_application
         legend_application -[hidden]right-> legend_technology
 
-    Document_LegendCompositeEnd()
+    DocumentLegendCompositeEnd()
 
     RegionFirst(DOC_LEGEND)
     RegionLast(DOC_LEGEND)
 
-Document_FooterEnd()
+DocumentFooterEnd()
 
 DocumentEnd()
 
 @enduml
+ 

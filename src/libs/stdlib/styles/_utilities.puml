@@ -134,22 +134,22 @@
 ' WIDTHS
 '=========================================================
 
-.wXs { MinimumWidth $WIDTH_XS }
-.wSm { MinimumWidth $WIDTH_SM }
-.wMd { MinimumWidth $WIDTH_MD }
-.wLg { MinimumWidth $WIDTH_LG }
-.wXl { MinimumWidth $WIDTH_XL }
-.wXxl { MinimumWidth $WIDTH_XXL }
+.widthXs { MinimumWidth $WIDTH_XS }
+.widthSm { MinimumWidth $WIDTH_SM }
+.widthMd { MinimumWidth $WIDTH_MD }
+.widthLg { MinimumWidth $WIDTH_LG }
+.widthXl { MinimumWidth $WIDTH_XL }
+.widthXxl { MinimumWidth $WIDTH_XXL }
 
 '=========================================================
 ' HEIGHTS
 '=========================================================
 
-.hXs { MinimumHeight $HEIGHT_XS }
-.hSm { MinimumHeight $HEIGHT_SM }
-.hMd { MinimumHeight $HEIGHT_MD }
-.hLg { MinimumHeight $HEIGHT_LG }
-.hXl { MinimumHeight $HEIGHT_XL }
+.heightXs { MinimumHeight $HEIGHT_XS }
+.heightSm { MinimumHeight $HEIGHT_SM }
+.heightMd { MinimumHeight $HEIGHT_MD }
+.heightLg { MinimumHeight $HEIGHT_LG }
+.heightXl { MinimumHeight $HEIGHT_XL }
 
 </style>
 

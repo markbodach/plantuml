@@ -156,6 +156,7 @@
         LineColor $defaultLc
     }
     
+    
     .composite {
         Shadowing true
     }

@@ -1,9 +1,9 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-02 11:44:16 EST
-' Build Commit Hash: fd9c5f0c33372b413cebc7c0e3b1c325473cc6e0
-' Build Commit Comment: refactoring ArchElement v1
+' Generated on: 2026-12-07 14:17:43 EST
+' Build Commit Hash: 4fb5dcf9a36752fcc57ca2a6e969c412b8abc7db
+' Build Commit Comment: Series colors v1
 ' ========================================================
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
@@ -343,11 +343,11 @@
         $top -[hidden]down-> $bottom
     !endif
 !endprocedure
-!function $Document_IsValidRegion($region)
+!function $DocumentIsValidRegion($region)
     !return ( %strpos( $DOC_VALID_REGION, $REGISTRY_DEL + $region + $REGISTRY_DEL ) >= 0 )
 !endfunction
 !procedure DocumentValidateCurrentRegion($caller="")
-    !if ($Document_IsValidRegion($DOC_CURRENT_REGION) == %false() )
+    !if ($DocumentIsValidRegion($DOC_CURRENT_REGION) == %false() )
         Trigger_Internal_Error( $caller + " :: Invalid DOC_CURRENT_REGION=[" + $DOC_CURRENT_REGION + "] Valid Regions=[" + $DOC_VALID_REGION + "]" )
     !endif
 !endprocedure
@@ -358,7 +358,7 @@
     !if ($DOC_CURRENT_REGION == "") 
         Trigger_Internal_Error( "RegionFirst(" + $element + ") called before a document region was activated" )
     !endif
-    Document_ValidateCurrentRegion("RegionFirst")
+    DocumentValidateCurrentRegion("RegionFirst")
     !$vn = "$DOC_" + $DOC_CURRENT_REGION + "_FIRST"
     %set_variable_value($vn, $element)
     !$vn = "$DOC_" + $DOC_CURRENT_REGION + "_HAS_FIRST" 
@@ -370,7 +370,7 @@
     !if ($DOC_CURRENT_REGION == "") 
         Trigger_Internal_Error( "RegionLast(" + $element + ") called before a document region was activated" )
     !endif
-    Document_ValidateCurrentRegion("RegionLast")
+    DocumentValidateCurrentRegion("RegionLast")
     !$vn = "$DOC_" + $DOC_CURRENT_REGION + "_LAST"
     %set_variable_value($vn, $element)
     !$vn = "$DOC_" + $DOC_CURRENT_REGION + "_HAS_LAST" 
@@ -391,7 +391,7 @@
 !endprocedure
 !procedure DocumentHeader($widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
 top to bottom direction
-    Document_SetCurrentRegion("HEADER")
+    DocumentSetCurrentRegion("HEADER")
     !$debug_header = " "
     !$debug_anchor = " "
     !$debug_stereotype = "documentRegionDebugOff"
@@ -401,25 +401,25 @@ top to bottom direction
         !$debug_stereotype = "documentRegionDebug"
     !endif
     rectangle "$debug_header" as DOC_HEADER <<documentRegion>> <<documentRegionHeader>> <<$debug_stereotype>> {
-    Document_CreateAnchor($debug_anchor, DOC_HEADER_TOP, layoutAnchorHeader, $widthStereo, $debug_tf)
+    DocumentCreateAnchor($debug_anchor, DOC_HEADER_TOP, layoutAnchorHeader, $widthStereo, $debug_tf)
 !endprocedure
 !procedure DocumentHeaderEnd($widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
     !$debug_anchor = " "
     !if ($debug_tf)
         !$debug_anchor = "Document_Header_Anchor_Bottom"
     !endif
-    Document_CreateAnchor($debug_anchor, DOC_HEADER_BOTTOM, layoutAnchorHeader, $widthStereo, $debug_tf) 
+    DocumentCreateAnchor($debug_anchor, DOC_HEADER_BOTTOM, layoutAnchorHeader, $widthStereo, $debug_tf) 
     }
-    Document_ValidateRegion("HEADER")
+    DocumentValidateRegion("HEADER")
     !if ($DOC_HEADER_EMPTY)
-        Document_CreateRel( DOC_HEADER_TOP,DOC_HEADER_BOTTOM)
+        DocumentCreateRel( DOC_HEADER_TOP,DOC_HEADER_BOTTOM)
     !else
-        Document_CreateRel(DOC_HEADER_TOP, $DOC_HEADER_FIRST)
-        Document_CreateRel($DOC_HEADER_LAST, DOC_HEADER_BOTTOM)
+        DocumentCreateRel(DOC_HEADER_TOP, $DOC_HEADER_FIRST)
+        DocumentCreateRel($DOC_HEADER_LAST, DOC_HEADER_BOTTOM)
     !endif
 !endprocedure
 !procedure DocumentBody($widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
-    Document_SetCurrentRegion("BODY")
+    DocumentSetCurrentRegion("BODY")
     !$debug_body = " "
     !$debug_anchor = " "
     !$debug_stereotype = "documentRegionDebugOff"
@@ -429,25 +429,25 @@ top to bottom direction
         !$debug_stereotype = "documentRegionDebug"
     !endif
     rectangle "$debug_body" as DOC_BODY <<documentRegion>> <<documentRegionBody>> <<$debug_stereotype>> {
-    Document_CreateAnchor($debug_anchor, DOC_BODY_TOP, layoutAnchorBody, $widthStereo,  $debug_tf) 
+    DocumentCreateAnchor($debug_anchor, DOC_BODY_TOP, layoutAnchorBody, $widthStereo,  $debug_tf) 
 !endprocedure
 !procedure DocumentBodyEnd($widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
     !$debug_anchor = " "
     !if ($debug_tf)
         !$debug_anchor = "Document_Body_Anchor_Bottom"
     !endif
-    Document_CreateAnchor($debug_anchor, DOC_BODY_BOTTOM, layoutAnchorBody, $widthStereo, $debug_tf) 
+    DocumentCreateAnchor($debug_anchor, DOC_BODY_BOTTOM, layoutAnchorBody, $widthStereo, $debug_tf) 
     }
-    Document_ValidateRegion("BODY")
+    DocumentValidateRegion("BODY")
     !if ($DOC_BODY_EMPTY) 
-        Document_CreateRel( DOC_BODY_TOP, DOC_BODY_BOTTOM ) 
+        DocumentCreateRel( DOC_BODY_TOP, DOC_BODY_BOTTOM ) 
     !else 
-        Document_CreateRel( DOC_BODY_TOP, $DOC_BODY_FIRST ) 
-        Document_CreateRel( $DOC_BODY_LAST, DOC_BODY_BOTTOM ) 
+        DocumentCreateRel( DOC_BODY_TOP, $DOC_BODY_FIRST ) 
+        DocumentCreateRel( $DOC_BODY_LAST, DOC_BODY_BOTTOM ) 
     !endif
 !endprocedure
 !procedure DocumentFooter($widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
-    Document_SetCurrentRegion("FOOTER")
+    DocumentSetCurrentRegion("FOOTER")
     !$debug_footer = " "
     !$debug_anchor = " "
     !$debug_stereotype = "documentRegionDebugOff"
@@ -457,26 +457,26 @@ top to bottom direction
         !$debug_stereotype = "documentRegionDebug"
     !endif
     rectangle "$debug_footer" as DOC_FOOTER <<documentRegion>> <<documentRegionFooter>> <<$debug_stereotype>> {
-    Document_CreateAnchor($debug_anchor, DOC_FOOTER_TOP, layoutAnchorFooter, $widthStereo, $debug_tf) 
+    DocumentCreateAnchor($debug_anchor, DOC_FOOTER_TOP, layoutAnchorFooter, $widthStereo, $debug_tf) 
 !endprocedure
 !procedure DocumentFooterEnd($widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
     !$debug_anchor = " "
     !if ($debug_tf)
         !$debug_anchor = "Document_Footer_Anchor_Bottom"
     !endif
-    Document_CreateAnchor($debug_anchor, DOC_FOOTER_BOTTOM, layoutAnchorFooter, $widthStereo, $debug_tf) 
+    DocumentCreateAnchor($debug_anchor, DOC_FOOTER_BOTTOM, layoutAnchorFooter, $widthStereo, $debug_tf) 
     }
-    Document_ValidateRegion("FOOTER")
+    DocumentValidateRegion("FOOTER")
     !if ($DOC_FOOTER_EMPTY) 
-        Document_CreateRel( DOC_FOOTER_TOP, DOC_FOOTER_BOTTOM ) 
+        DocumentCreateRel( DOC_FOOTER_TOP, DOC_FOOTER_BOTTOM ) 
     !else 
-        Document_CreateRel( DOC_FOOTER_TOP, $DOC_FOOTER_FIRST ) 
-        Document_CreateRel( $DOC_FOOTER_LAST, DOC_FOOTER_BOTTOM ) 
+        DocumentCreateRel( DOC_FOOTER_TOP, $DOC_FOOTER_FIRST ) 
+        DocumentCreateRel( $DOC_FOOTER_LAST, DOC_FOOTER_BOTTOM ) 
     !endif
 !endprocedure
 !procedure DocumentEnd()
-    Document_CreateRel( DOC_HEADER_BOTTOM, DOC_BODY_TOP ) 
-    Document_CreateRel( DOC_BODY_BOTTOM, DOC_FOOTER_TOP )
+    DocumentCreateRel( DOC_HEADER_BOTTOM, DOC_BODY_TOP ) 
+    DocumentCreateRel( DOC_BODY_BOTTOM, DOC_FOOTER_TOP )
 !endprocedure
 !global $SKINPARAM_ENABLED ?= %false()
 !global $UNSET ?= "__UML_UNSET__"
@@ -566,11 +566,15 @@ top to bottom direction
 !global $ARCH_CTX_SHAPE       = ""
 !global $ARCH_CTX_SPRITE      = ""
 !global $ARCH_CTX_ARCHIMATE_STEREOTYPE = ""
+!global $ARCH_CTX_STEREOTYPE_MAX = 8
 !global $ARCH_CTX_STEREOTYPE1 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
 !global $ARCH_CTX_STEREOTYPE2 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
 !global $ARCH_CTX_STEREOTYPE3 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
 !global $ARCH_CTX_STEREOTYPE4 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
 !global $ARCH_CTX_STEREOTYPE5 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+!global $ARCH_CTX_STEREOTYPE6 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+!global $ARCH_CTX_STEREOTYPE7 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+!global $ARCH_CTX_STEREOTYPE8 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
 !global $ARCH_CTX_LABEL       = ""
 !global $ARCH_CTX_COMPOSITE_MODE = %false()
 !global $ARCH_CTX_COUNT       = 0
@@ -1581,22 +1585,22 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     newpage
     New_Page_AFTER()
 !endprocedure
-!procedure DocumentTitle_Rel()
+!procedure DocumentTitleRel()
     RegionFirst(DOC_TITLE) 
     RegionLast(DOC_TITLE) 
 !endprocedure
 !procedure DocumentTitle($title)
     rectangle "$title" as DOC_TITLE <<title>><<fullWidth>>
-    Document_Title_Rel()
+    DocumentTitleRel()
 !endprocedure
 !procedure DocumentTitleComposite($title)
     rectangle "$title" as DOC_TITLE <<title>><<fullWidth>> {
 !endprocedure
 !procedure DocumentTitleCompositeEnd()
     }
-    Document_Title_Rel()
+    DocumentTitleRel()
 !endprocedure
-!procedure DocumentLegendComposite($title, )
+!procedure DocumentLegendComposite($title)
     card "$title" as DOC_LEGEND <<legend>> {
 !endprocedure
 !procedure DocumentLegendCompositeEnd()
@@ -1674,15 +1678,6 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
         !return ""
     !endif
     !return "sprite_arch_" + $replace(%lower($sprite),"-","_")
-!endfunction
-!function $archimate_show_sprite($shape,$sprite)
-    !if ($ARCHIMATE_HIDE_SPRITES)
-        !return %false()
-    !endif
-    !if ($sprite == "")
-        !return %false()
-    !endif
-    !return ($archimate_hide_sprite_for_shape($shape,$sprite) == %false())
 !endfunction
 !function $archimate_show_sprite_for_shape($shape,$sprite)
     !if ($ARCHIMATE_HIDE_SPRITES)
@@ -1846,18 +1841,6 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !$spriteShape = $archimate_shape_from_base_entity($entity)
     !return (%lower($shape) == %lower($spriteShape))
 !endfunction
-!function $archimate_show_sprite_for_shape($shape,$sprite)
-    !if ($sprite == "")
-        !return %false()
-    !endif
-    !return ($archimate_hide_sprite_for_shape($shape,$sprite) == %false())
-!endfunction
-!function $archimate_show_sprite($shape,$sprite)
-    !if ($sprite == "")
-        !return %false()
-    !endif
-    !return ($archimate_hide_sprite_for_shape($shape,$sprite) == %false())
-!endfunction
 !unquoted procedure ArchRectangle( $alias, $label, $sprite = "", $layer = "" )
     ArchElementGuard("ArchRectangle")
     !$label = $Element_Label($alias, $label)
@@ -1989,7 +1972,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !elseif ($sprite == "sprite_arch_other_location")
         !$stereotypeSprite = $sprite_arch_other_location
     !endif
-    rectangle "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> <<$ARCH_CTX_STEREOTYPE1>> <<$ARCH_CTX_STEREOTYPE2>> <<$ARCH_CTX_STEREOTYPE3>> <<$ARCH_CTX_STEREOTYPE4>> <<$ARCH_CTX_STEREOTYPE5>>
+    rectangle "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> <<$ARCH_CTX_STEREOTYPE1>> <<$ARCH_CTX_STEREOTYPE2>> <<$ARCH_CTX_STEREOTYPE3>> <<$ARCH_CTX_STEREOTYPE4>> <<$ARCH_CTX_STEREOTYPE5>> <<$ARCH_CTX_STEREOTYPE6>> <<$ARCH_CTX_STEREOTYPE7>> <<$ARCH_CTX_STEREOTYPE8>>
 !endprocedure
 !unquoted procedure ArchComponent($alias, $label, $sprite, $layer)
     !if ($sprite != "") && ($archimate_sprite_base_entity($sprite) != "component")
@@ -2250,7 +2233,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !endfunction
 !procedure Assert_Max_Stereotypes($remaining, $source)
     !if ($remaining != "")
-        Trigger_Internal_Error( "Maximum of 5 stereotypes supported. Remaining=[" + $remaining + "] Source=[" + $source + "]")
+        Trigger_Internal_Error( "Maximum of " + $ARCH_CTX_STEREOTYPE_MAX + " stereotypes supported. Remaining=[" + $remaining + "] Source=[" + $source + "]")
     !endif
 !endprocedure
 !procedure Archimate_Add_Styling_Stereotype($value, $source)
@@ -2271,9 +2254,18 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
         !elseif ($ARCH_CTX_STEREOTYPE5 == $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
             !$ARCH_CTX_STEREOTYPE5 = $value
             !$assigned = %true()
+        !elseif ($ARCH_CTX_STEREOTYPE6 == $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
+            !$ARCH_CTX_STEREOTYPE6 = $value
+            !$assigned = %true()
+        !elseif ($ARCH_CTX_STEREOTYPE7 == $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
+            !$ARCH_CTX_STEREOTYPE7 = $value
+            !$assigned = %true()
+        !elseif ($ARCH_CTX_STEREOTYPE8 == $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
+            !$ARCH_CTX_STEREOTYPE8 = $value
+            !$assigned = %true()
         !endif
         !if ($assigned == %false())
-            Trigger_Internal_Error( "Maximum of 5 styling stereotypes supported. " + "Overflow=[" + $value + "] " + "Source=[" + $source + "]" )
+            Trigger_Internal_Error( "Maximum of "+ $ARCH_CTX_STEREOTYPE_MAX + " styling stereotypes supported. " + "Overflow=[" + $value + "] " + "Source=[" + $source + "]" )
         !endif
     !endif
 !endprocedure
@@ -2283,6 +2275,9 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !$ARCH_CTX_STEREOTYPE3 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
     !$ARCH_CTX_STEREOTYPE4 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
     !$ARCH_CTX_STEREOTYPE5 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !$ARCH_CTX_STEREOTYPE6 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !$ARCH_CTX_STEREOTYPE7 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !$ARCH_CTX_STEREOTYPE8 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
     !if ($stylingStereotypes != $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
         !$remaining = $trim($stylingStereotypes)
         !while ($remaining != "")
@@ -2303,7 +2298,10 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
         !$ARCH_CTX_STEREOTYPE2 = $ARCH_CTX_STEREOTYPE3
         !$ARCH_CTX_STEREOTYPE3 = $ARCH_CTX_STEREOTYPE4
         !$ARCH_CTX_STEREOTYPE4 = $ARCH_CTX_STEREOTYPE5
-        !$ARCH_CTX_STEREOTYPE5 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+        !$ARCH_CTX_STEREOTYPE5 = $ARCH_CTX_STEREOTYPE6
+        !$ARCH_CTX_STEREOTYPE6 = $ARCH_CTX_STEREOTYPE7
+        !$ARCH_CTX_STEREOTYPE7 = $ARCH_CTX_STEREOTYPE8
+        !$ARCH_CTX_STEREOTYPE8 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
     !endif
     !$effectiveStereotype = $ARCH_CTX_ARCHIMATE_STEREOTYPE
     !if (($effectiveStereotype == "") && ($shape != ""))
@@ -2400,7 +2398,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !function $Archimate_In_Composite()
     !return $ARCH_CTX_COUNT > 0
 !endfunction
-!unquoted procedure ArchComposite( $alias, $label, $containerShape="package", $layer="")
+!procedure ArchComposite( $alias, $label, $containerShape="package", $layer="")
     Archimate_Composite_Open()
     ArchElement($alias, $label, $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE, $ARCHIMATE_DEFAULT_STEREOTYPE, $containerShape, $layer ) 
     Archimate_Composite_Close()
@@ -2472,14 +2470,51 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !global $COLOR_DISABLED_DARK ?= "#4D4D4D"
 !global $COLOR_DISABLED ?= "#737373"
 !global $COLOR_DISABLED_LIGHT ?= "#737373"
+!global $COLOR_FONT ?= $COLOR_TEXT
+!global $COLOR_SERIES1  ?= "#00B2E3"
+!global $COLOR_SERIES2  ?= "#326295"
+!global $COLOR_SERIES3  ?= "#7B2B83"
+!global $COLOR_SERIES4  ?= "#598787"
+!global $COLOR_SERIES5  ?= "#CDCDCD"
+!global $COLOR_SERIES6  ?= "#767676"
+!global $COLOR_SERIES7  ?= "#B7BF10"
+!global $COLOR_SERIES8  ?= "#B4A76C"
+!global $COLOR_SERIES9  ?= "#FFDD10"
+!global $COLOR_SERIES10 ?= "#658D1B"
+!global $COLOR_SERIES11 ?= "#3E3E3E"
+!global $COLOR_SERIES1_LIGHT  ?= "#BFECF7"
+!global $COLOR_SERIES2_LIGHT  ?= "#BFE4F4"
+!global $COLOR_SERIES3_LIGHT  ?= "#E8D1E5"
+!global $COLOR_SERIES4_LIGHT  ?= "#D1E9E7"
+!global $COLOR_SERIES5_LIGHT  ?= "#F0ECE2"
+!global $COLOR_SERIES6_LIGHT  ?= "#F0F0F0"
+!global $COLOR_SERIES7_LIGHT  ?= "#E3F0D1"
+!global $COLOR_SERIES8_LIGHT  ?= "#F2EACD"
+!global $COLOR_SERIES9_LIGHT  ?= "#FEECCA"
+!global $COLOR_SERIES10_LIGHT ?= "#CBEAD2"
+!global $COLOR_SERIES11_LIGHT ?= "#CDCDCD"
+!global $COLOR_SERIES1_DARK  ?= "#326295"
+!global $COLOR_SERIES3_DARK  ?= "#5A2060"
+!global $COLOR_SERIES4_DARK  ?= "#426666"
+!global $COLOR_SERIES7_DARK  ?= "#8B920C"
+!global $COLOR_SERIES8_DARK  ?= "#8F8556"
+!global $COLOR_SERIES9_DARK  ?= "#CBA52E"
+!global $COLOR_SERIES10_DARK ?= "#39B54A"
+!global $COLOR_SERIES11_DARK ?= "#3E3E3E"
 !endprocedure
-!procedure Load_Lib_Theme_StdLib_Fonts()
-!global $NAME_FONT ?= "Segoe UI"
+!procedure Load_Lib_Theme_StdLib_Typography()
+!global $NAME_FONT ?= "Calibri"
 !global $SIZE_FONT ?= 16
 !global $SIZE_FONT_TITLE ?= 18
 !global $SIZE_FONT_LEGEND ?= 11
 !global $SIZE_FONT_ARROW ?= 11
-!global $COLOR_FONT ?= $COLOR_TEXT
+!global $SIZE_FONT_H ?= $NAME_FONT
+!global $SIZE_FONT_H1 ?= 22
+!global $SIZE_FONT_H2 ?= 20
+!global $SIZE_FONT_H3 ?= 18
+!global $SIZE_FONT_H4 ?= 16
+!global $SIZE_FONT_H5 ?= 14
+!global $SIZE_FONT_H6 ?= 12
 !endprocedure
 !procedure Load_Lib_Theme_StdLib_Spacing()
 !global $SPACING_UNIT_ENABLED ?= %true()
@@ -2595,7 +2630,7 @@ Inherit_If("SIZE_LINE_TITLE", "SIZE_LINE")
 !endprocedure
 !procedure Load_Lib_Theme_Stdlib()
     Load_Lib_Theme_StdLib_Colors()
-    Load_Lib_Theme_StdLib_Fonts()
+    Load_Lib_Theme_StdLib_Typography()
     Load_Lib_Theme_StdLib_Spacing()
     Load_Lib_Theme_StdLib_Borders()
     Load_Lib_Theme_StdLib_Corners()
@@ -2807,17 +2842,17 @@ Inherit_If("SIZE_LINE_TITLE", "SIZE_LINE")
 .noShadow {
     Shadowing false
 }
-.wXs { MinimumWidth $WIDTH_XS }
-.wSm { MinimumWidth $WIDTH_SM }
-.wMd { MinimumWidth $WIDTH_MD }
-.wLg { MinimumWidth $WIDTH_LG }
-.wXl { MinimumWidth $WIDTH_XL }
-.wXxl { MinimumWidth $WIDTH_XXL }
-.hXs { MinimumHeight $HEIGHT_XS }
-.hSm { MinimumHeight $HEIGHT_SM }
-.hMd { MinimumHeight $HEIGHT_MD }
-.hLg { MinimumHeight $HEIGHT_LG }
-.hXl { MinimumHeight $HEIGHT_XL }
+.widthXs { MinimumWidth $WIDTH_XS }
+.widthSm { MinimumWidth $WIDTH_SM }
+.widthMd { MinimumWidth $WIDTH_MD }
+.widthLg { MinimumWidth $WIDTH_LG }
+.widthXl { MinimumWidth $WIDTH_XL }
+.widthXxl { MinimumWidth $WIDTH_XXL }
+.heightXs { MinimumHeight $HEIGHT_XS }
+.heightSm { MinimumHeight $HEIGHT_SM }
+.heightMd { MinimumHeight $HEIGHT_MD }
+.heightLg { MinimumHeight $HEIGHT_LG }
+.heightXl { MinimumHeight $HEIGHT_XL }
 </style>
 !endprocedure
 !procedure Write_Lib_Style_Stdlib_Transparent()
@@ -2869,7 +2904,7 @@ Inherit_If("SIZE_LINE_TITLE", "SIZE_LINE")
 .fullWidth {
     MinimumWidth $DOC_WIDTH
 }
-.diagramAutoWidth {
+.autowidth {
 }
 .documentRegion {
     RoundCorner 0
@@ -2923,6 +2958,64 @@ Inherit_If("SIZE_LINE_TITLE", "SIZE_LINE")
 }
 </style>
 !endprocedure 
+!procedure Write_Lib_Style_Stdlib_Grid()
+<style>
+.widthSM {
+    MinimumWidth %intval(($DOC_WIDTH * 3) / 12)
+}
+.widthMD {
+    MinimumWidth %intval(($DOC_WIDTH * 6) / 12)
+}
+.widthLG {
+    MinimumWidth %intval(($DOC_WIDTH * 9) / 12)
+}
+.widthXL {
+    MinimumWidth $DOC_WIDTH
+}
+.fullWidth {
+    MinimumWidth $DOC_WIDTH
+}
+.fullWidth {
+    MinimumWidth $DOC_WIDTH
+}
+.col1 {
+    MinimumWidth %intval(($DOC_WIDTH * 1) / 12)
+}
+.col2 {
+    MinimumWidth %intval(($DOC_WIDTH * 2) / 12)
+}
+.col3 {
+    MinimumWidth %intval(($DOC_WIDTH * 3) / 12)
+}
+.col4 {
+    MinimumWidth %intval(($DOC_WIDTH * 4) / 12)
+}
+.col5 {
+    MinimumWidth %intval(($DOC_WIDTH * 5) / 12)
+}
+.col6 {
+    MinimumWidth %intval(($DOC_WIDTH * 6) / 12)
+}
+.col7 {
+    MinimumWidth %intval(($DOC_WIDTH * 7) / 12)
+}
+.col8 {
+    MinimumWidth %intval(($DOC_WIDTH * 8) / 12)
+}
+.col9 {
+    MinimumWidth %intval(($DOC_WIDTH * 9) / 12)
+}
+.col10 {
+    MinimumWidth %intval(($DOC_WIDTH * 10) / 12)
+}
+.col11 {
+    MinimumWidth %intval(($DOC_WIDTH * 11) / 12)
+}
+.col12 {
+    MinimumWidth $DOC_WIDTH
+}
+</style>
+!endprocedure
 !procedure Write_Lib_Style_Stdlib_Card()
 <style>
 .card {
@@ -3042,17 +3135,261 @@ component {
 !endprocedure
 !procedure Write_Lib_Style_Stdlib_Component()
 !endprocedure
+!procedure Write_Lib_Style_Stdlib_Series()
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES1)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series1 {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES2)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series2 {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES3)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series3 {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES4)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series4 {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES5)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series5 {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES6)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series6 {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES7)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series7 {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES8)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series8 {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES9)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series9 {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES10)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series10 {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES11)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series11 {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES1_LIGHT)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series1-light {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES2_LIGHT)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series2-light {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES3_LIGHT)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series3-light {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES4_LIGHT)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series4-light {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES5_LIGHT)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series5-light {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES6_LIGHT)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series6-light {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES7_LIGHT)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series7-light {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES8_LIGHT)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series8-light {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES9_LIGHT)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series9-light {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES10_LIGHT)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series10-light {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES11_LIGHT)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series11-light {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES1_DARK)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series1-dark {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES3_DARK)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series3-dark {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES4_DARK)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series4-dark {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES7_DARK)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series7-dark {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES8_DARK)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series8-dark {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES9_DARK)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series9-dark {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES10_DARK)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series10-dark {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+!$cBackgroundColor = $resolve_style_color($COLOR_SERIES11_DARK)
+!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+<style>
+    .series11-dark {
+        BackgroundColor $cBackgroundColor
+        FontColor $cFontColor
+    }
+</style>
+!endprocedure
 !procedure Load_Lib_Styles_Stdlib()
     Write_Lib_Style_Stdlib_Utilities()
     Write_Lib_Style_Stdlib_Transparent()
     Write_Lib_Style_Stdlib_Aria()
     Write_Lib_Style_Stdlib_Document_Layout_Model()
+    Write_Lib_Style_Stdlib_Grid()
     Write_Lib_Style_Stdlib_Card()
     Write_Lib_Style_Stdlib_Panel()
     Write_Lib_Style_Stdlib_Containers()
     Write_Lib_Style_Stdlib_Title()
     Write_Lib_Style_Stdlib_Element()
     Write_Lib_Style_Stdlib_Component()
+    Write_Lib_Style_Stdlib_Series()    
 !endprocedure
 !procedure Write_Lib_Style_Archimate_Element()
     !$defaultBg = ""

@@ -23,9 +23,9 @@ theme-panelapp.puml
 
 ## Build Metadata
 
-* Generated on: **2026-12-04 03:01:52 EST**
-* Build Commit Hash: **b964c092f8f036a37f4786c993c97eef2531e77a**
-* Build Commit Comment: **BS Grid System v5**
+* Generated on: **2026-12-07 14:54:28 EST**
+* Build Commit Hash: **4fb5dcf9a36752fcc57ca2a6e969c412b8abc7db**
+* Build Commit Comment: **Series colors v1**
 
 ## Usage
 
