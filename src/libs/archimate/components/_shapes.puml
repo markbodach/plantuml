@@ -82,10 +82,17 @@
     ArchElementGuard("ArchActor")
 
     !$label = $Element_Label($alias, $label)
+    !$stereotypeSprite = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !$stereotypeLayer  = Archimate_Layer_Stereotype($layer)
+
     !if ($archimate_show_sprite_for_shape("actor",$sprite))
-        actor "$label" as $alias <<$sprite_arch_business_actor>> <<%lower($layer)>>
+        !$stereotypeSprite = $sprite_arch_business_actor
+    !endif
+    
+    !if ($Archimate_Is_Composite())
+        actor "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $Archimate_Styling_Stereotypes() {
     !else
-        actor "$label" as $alias <<%lower($layer)>>
+        actor "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $Archimate_Styling_Stereotypes() 
     !endif
 !endprocedure
 
@@ -96,50 +103,73 @@
     ArchElementGuard("ArchNode")
 
     !$label = $Element_Label($alias, $label)
-    !if ($sprite == "sprite_arch_technology_node")
-        node "$label" as $alias <<$sprite_arch_technology_node>> <<%lower($layer)>>
-    !else
-        node "$label" as $alias <<%lower($layer)>>
+    !$stereotypeSprite = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !$stereotypeLayer  = Archimate_Layer_Stereotype($layer)
 
+    !if ($sprite == "sprite_arch_technology_node")
+        !$stereotypeSprite = $sprite_arch_technology_node
     !endif
 
+    !if ($Archimate_Is_Composite())
+        node "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $Archimate_Styling_Stereotypes() {
+    !else
+        node "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $Archimate_Styling_Stereotypes() 
+    !endif
 !endprocedure
 
 
 !unquoted procedure ArchQueue( $alias, $label, $sprite, $layer )
     ArchElementGuard("ArchQueue")
     !$label = $Element_Label($alias, $label)
+    !$stereotypeSprite = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !$stereotypeLayer  = Archimate_Layer_Stereotype($layer)
+
     !if ($sprite == "sprite_arch_business_role")
-        queue "$label" as $alias <<$sprite_arch_business_role>> <<%lower($layer)>>
-    !else
-        queue "$label" as $alias <<%lower($layer)>>
+        !$stereotypeSprite = $sprite_arch_business_role
     !endif
 
+    !if ($Archimate_Is_Composite())
+        queue "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $Archimate_Styling_Stereotypes() {
+    !else
+        queue "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $Archimate_Styling_Stereotypes() 
+    !endif
 !endprocedure
 
 
 !unquoted procedure ArchFrame( $alias, $label, $sprite, $layer )
     ArchElementGuard("ArchFrame")
     !$label = $Element_Label($alias, $label)
-    !if ($sprite == "sprite_arch_business_product")
-        frame "$label" as $alias <<$sprite_arch_business_product>> <<%lower($layer)>>
-    !else
-        frame "$label" as $alias <<%lower($layer)>>
+    !$stereotypeSprite = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !$stereotypeLayer  = Archimate_Layer_Stereotype($layer)
 
+    !if ($sprite == "sprite_arch_business_product")
+        !$stereotypeSprite = $sprite_arch_business_product
     !endif
 
+    !if ($Archimate_Is_Composite())
+        frame "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $Archimate_Styling_Stereotypes() {
+    !else
+        frame "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $Archimate_Styling_Stereotypes() 
+    !endif
 !endprocedure
 
 
 !unquoted procedure ArchFile( $alias, $label, $sprite, $layer )
     ArchElementGuard("ArchFile")
     !$label = $Element_Label($alias, $label)
+    !$stereotypeSprite = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !$stereotypeLayer  = Archimate_Layer_Stereotype($layer)
+
     !if ($sprite == "sprite_arch_technology_artifact")
-        file "$label" as $alias <<$sprite_arch_technology_artifact>> <<%lower($layer)>>
+        !$stereotypeSprite = $sprite_arch_technology_artifact
     !elseif ($sprite == "sprite_arch_implementation_deliverable")
-        file "$label" as $alias <<$sprite_arch_implementation_deliverable>> <<%lower($layer)>>
+        !$stereotypeSprite = $sprite_arch_implementation_deliverable
+    !endif
+
+    !if ($Archimate_Is_Composite())
+        file "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $Archimate_Styling_Stereotypes() {
     !else
-        file "$label" as $alias <<%lower($layer)>>
+        file "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $Archimate_Styling_Stereotypes() 
     !endif
 
 !endprocedure
@@ -148,28 +178,40 @@
 !unquoted procedure ArchCloud( $alias, $label, $sprite, $layer )
     ArchElementGuard("ArchCloud")
     !$label = $Element_Label($alias, $label)
+    !$stereotypeSprite = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !$stereotypeLayer  = Archimate_Layer_Stereotype($layer)
+
     !if ($sprite == "sprite_arch_technology_communicationnetwork")
-        cloud "$label" as $alias <<$sprite_arch_technology_communicationnetwork>> <<%lower($layer)>>
+        !$stereotypeSprite = $sprite_arch_technology_communicationnetwork
     !elseif ($sprite == "sprite_arch_technology_distributionnetwork")
-        cloud "$label" as $alias <<$sprite_arch_technology_distributionnetwork>> <<%lower($layer)>>
+        !$stereotypeSprite = $sprite_arch_technology_distributionnetwork
     !elseif ($sprite == "sprite_arch_motivation_meaning")
-        cloud "$label" as $alias <<$sprite_arch_motivation_meaning>> <<%lower($layer)>>
-    !else
-        cloud "$label" as $alias <<%lower($layer)>>
+        !$stereotypeSprite = $sprite_arch_motivation_meaning
     !endif
 
+    !if ($Archimate_Is_Composite())
+        cloud "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $Archimate_Styling_Stereotypes() {
+    !else
+        cloud "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $Archimate_Styling_Stereotypes() 
+    !endif
 !endprocedure
 
 
 !unquoted procedure ArchUseCase( $alias, $label, $sprite, $layer )
     ArchElementGuard("ArchUseCase")
     !$label = $Element_Label($alias, $label)
+    !$stereotypeSprite = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !$stereotypeLayer  = Archimate_Layer_Stereotype($layer)
+
     !if ($sprite == "sprite_arch_motivation_value")
-        usecase "$label" as $alias <<$sprite_arch_motivation_value>> <<%lower($layer)>>
-    !else
-        usecase "$label" as $alias <<%lower($layer)>>
+        !$stereotypeSprite = $sprite_arch_motivation_value
     !endif
 
+    !if ($Archimate_Is_Composite())
+        usecase "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $Archimate_Styling_Stereotypes() {
+    !else
+        usecase "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $Archimate_Styling_Stereotypes() 
+    !endif
 !endprocedure
 
 
@@ -178,11 +220,7 @@
     !$label = $Element_Label($alias, $label)
 
     !$stereotypeSprite = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
-    !$stereotypeLayer  = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
-    !if ($layer != "")
-        !$stereotypeLayer = %lower($layer)
-    !endif
-
+    !$stereotypeLayer  = Archimate_Layer_Stereotype($layer)
 
     !if ($sprite == "sprite_arch_implementation_workpackage")
         !$stereotypeSprite = $sprite_arch_implementation_workpackage
@@ -190,9 +228,11 @@
         !$stereotypeSprite = $sprite_arch_implementation_plateau
     !endif
 
-    package "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> <<$ARCH_CTX_STEREOTYPE1>> <<$ARCH_CTX_STEREOTYPE2>> <<$ARCH_CTX_STEREOTYPE3>> <<$ARCH_CTX_STEREOTYPE4>> <<$ARCH_CTX_STEREOTYPE5>> <<$ARCH_CTX_STEREOTYPE6>> <<$ARCH_CTX_STEREOTYPE7>> <<$ARCH_CTX_STEREOTYPE8>>
-
-    
+    !if ($Archimate_Is_Composite())
+        package "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $Archimate_Styling_Stereotypes() {
+    !else
+        package "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $Archimate_Styling_Stereotypes() 
+    !endif
 !endprocedure
 
 
@@ -206,14 +246,27 @@
 !unquoted procedure ArchFolder( $alias, $label, $sprite, $layer )
     ArchElementGuard("ArchFolder")
     !$label = $Element_Label($alias, $label)
-    folder "$label" as $alias <<%lower($layer)>>
+    !$stereotypeSprite = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !$stereotypeLayer  = Archimate_Layer_Stereotype($layer)
 
+    !if ($Archimate_Is_Composite())
+        folder "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $Archimate_Styling_Stereotypes() {
+    !else
+        folder "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $Archimate_Styling_Stereotypes() 
+    !endif
 !endprocedure
 
 
 !unquoted procedure ArchCircle( $alias, $label, $sprite, $layer )
     ArchElementGuard("ArchCircle")
     !$label = $Element_Label($alias, $label)
-    circle "$label" as $alias <<%lower($layer)>>
+    !$stereotypeSprite = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !$stereotypeLayer  = Archimate_Layer_Stereotype($layer)
+
+    !if ($Archimate_Is_Composite())
+        circle "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $Archimate_Styling_Stereotypes() {
+    !else
+        circle "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $Archimate_Styling_Stereotypes() 
+    !endif
 
 !endprocedure

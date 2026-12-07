@@ -7,11 +7,8 @@
     !$label = $Element_Label($alias, $label)
 
     !$stereotypeSprite = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
-    !$stereotypeLayer  = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
-    !if ($layer != "")
-        !$stereotypeLayer = %lower($layer)
-    !endif
-
+    !$stereotypeLayer  = Archimate_Layer_Stereotype($layer)
+    
     ' =====================================================
     ' Strategy
     ' =====================================================
