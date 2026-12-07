@@ -225,7 +225,11 @@
 
     !endif
 
-    rectangle "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $Archimate_Styling_Stereotypes()
+    !if ($Archimate_Is_Composite())
+        rectangle "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $Archimate_Styling_Stereotypes() {
+    !else
+        rectangle "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $Archimate_Styling_Stereotypes() 
+    !endif
     '<<$ARCH_CTX_STEREOTYPE1>> <<$ARCH_CTX_STEREOTYPE2>> <<$ARCH_CTX_STEREOTYPE3>> <<$ARCH_CTX_STEREOTYPE4>> <<$ARCH_CTX_STEREOTYPE5>> <<$ARCH_CTX_STEREOTYPE6>> <<$ARCH_CTX_STEREOTYPE7>> <<$ARCH_CTX_STEREOTYPE8>>
 
 !endprocedure

@@ -287,7 +287,14 @@
     !if ($Archimate_Is_Composite())
         !$ARCH_CTX_STYLE_LAYER = %lower($ARCH_CTX_LAYER) + "-" + $ARCH_CTX_COUNT
         !$ARCH_CTX_STYLE_COMPOSITE = "composite-" + $ARCH_CTX_COUNT
-    !endif
+
+        Archimate_Add_Styling_Stereotype( "composite", "Generated Composite Marker" )
+        Archimate_Add_Styling_Stereotype( $ARCH_CTX_STYLE_LAYER, "Generated Composite Layer Style" )
+        Archimate_Add_Styling_Stereotype( $ARCH_CTX_STYLE_COMPOSITE, "Generated Composite Instance Style" )
+
+!endif
+
+
 
     !$ARCH_CTX_SHAPE = $archimate_resolve_shape( $ARCH_CTX_BASEENTITY, $shape )
 
@@ -327,3 +334,7 @@
     !$ARCH_CTX_STEREOTYPE8 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
 
 !endprocedure
+
+!function $Archimate_Styling_Stereotypes()
+    !return "<<" + $ARCH_CTX_STEREOTYPE1 + ">>" + "<<" + $ARCH_CTX_STEREOTYPE2 + ">>" + "<<" + $ARCH_CTX_STEREOTYPE3 + ">>" + "<<" + $ARCH_CTX_STEREOTYPE4 + ">>" + "<<" + $ARCH_CTX_STEREOTYPE5 + ">>" + "<<" + $ARCH_CTX_STEREOTYPE6 + ">>" + "<<" + $ARCH_CTX_STEREOTYPE7 + ">>" + "<<" + $ARCH_CTX_STEREOTYPE8 + ">>"
+!endfunction

@@ -177,25 +177,22 @@
     ArchElementGuard("ArchPackage")
     !$label = $Element_Label($alias, $label)
 
-    !if ($Archimate_Is_Composite())
-        !if ($sprite == "sprite_arch_implementation_workpackage")
-            package "$label" as $alias <<$sprite_arch_implementation_workpackage>> <<%lower($layer)>> <<$ARCH_CTX_STYLE_LAYER>> <<composite>> <<$ARCH_CTX_STYLE_COMPOSITE>> {
-        !elseif ($sprite == "sprite_arch_implementation_plateau")
-            package "$label" as $alias <<$sprite_arch_implementation_plateau>> <<%lower($layer)>> <<$ARCH_CTX_STYLE_LAYER>> <<composite>> <<$ARCH_CTX_STYLE_COMPOSITE>> {
-        !else
-            package "$label" as $alias <<%lower($layer)>> <<$ARCH_CTX_STYLE_LAYER>> <<composite>> <<$ARCH_CTX_STYLE_COMPOSITE>> {
-        !endif
-
-    !else
-        !if ($sprite == "sprite_arch_implementation_workpackage")
-            package "$label" as $alias <<$sprite_arch_implementation_workpackage>> <<%lower($layer)>>
-        !elseif ($sprite == "sprite_arch_implementation_plateau")
-            package "$label" as $alias <<$sprite_arch_implementation_plateau>> <<%lower($layer)>>
-        !else
-            package "$label" as $alias <<%lower($layer)>>
-        !endif
+    !$stereotypeSprite = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !$stereotypeLayer  = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !if ($layer != "")
+        !$stereotypeLayer = %lower($layer)
     !endif
 
+
+    !if ($sprite == "sprite_arch_implementation_workpackage")
+        !$stereotypeSprite = $sprite_arch_implementation_workpackage
+    !elseif ($sprite == "sprite_arch_implementation_plateau")
+        !$stereotypeSprite = $sprite_arch_implementation_plateau
+    !endif
+
+    package "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> <<$ARCH_CTX_STEREOTYPE1>> <<$ARCH_CTX_STEREOTYPE2>> <<$ARCH_CTX_STEREOTYPE3>> <<$ARCH_CTX_STEREOTYPE4>> <<$ARCH_CTX_STEREOTYPE5>> <<$ARCH_CTX_STEREOTYPE6>> <<$ARCH_CTX_STEREOTYPE7>> <<$ARCH_CTX_STEREOTYPE8>>
+
+    
 !endprocedure
 
 
