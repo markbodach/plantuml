@@ -66,6 +66,11 @@
     !return "ARCH_" + %upper($layer) + "_COMPOSITECOLOR"
 !endfunction
 
+!function $archimate_bordercolor_variable($layer)
+    !return "ARCH_" + %upper($layer) + "_BORDERCOLOR"
+!endfunction
+
+
 
 !procedure Validate_Archimate_Layer( $layer )
     !$fillColorVar = $archimate_fillcolor_variable($layer)

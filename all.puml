@@ -1,9 +1,9 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-08 17:29:47 EST
-' Build Commit Hash: 90f50c9ed43cc8b651bd599688c20db6783a06c1
-' Build Commit Comment: Stereotype 8 refactor v9
+' Generated on: 2026-12-08 17:33:25 EST
+' Build Commit Hash: 1a7c91e8afb5a8fde232c63d171f83d096318d9c
+' Build Commit Comment: Stereotype 8 refactor v10
 ' ========================================================
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
@@ -2227,6 +2227,9 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !endfunction
 !function $archimate_compositecolor_variable($layer)
     !return "ARCH_" + %upper($layer) + "_COMPOSITECOLOR"
+!endfunction
+!function $archimate_bordercolor_variable($layer)
+    !return "ARCH_" + %upper($layer) + "_BORDERCOLOR"
 !endfunction
 !procedure Validate_Archimate_Layer( $layer )
     !$fillColorVar = $archimate_fillcolor_variable($layer)

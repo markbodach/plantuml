@@ -26,9 +26,9 @@ theme-panelapp.puml
 
 ## Build Metadata
 
-* Generated on: **2026-12-08 17:29:47 EST**
-* Build Commit Hash: **90f50c9ed43cc8b651bd599688c20db6783a06c1**
-* Build Commit Comment: **Stereotype 8 refactor v9**
+* Generated on: **2026-12-08 17:33:25 EST**
+* Build Commit Hash: **1a7c91e8afb5a8fde232c63d171f83d096318d9c**
+* Build Commit Comment: **Stereotype 8 refactor v10**
 
 ## Usage
 
