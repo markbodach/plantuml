@@ -272,8 +272,6 @@
     !$ARCH_CTX_LABEL = $archimate_resolve_label( $label, $ARCH_CTX_BASEENTITY )
     !$ARCH_CTX_LAYER = $archimate_resolve_layer( $ARCH_CTX_ENTITY, $layer )
 
-    !$ARCH_CTX_LABEL = $Element_Label($ARCH_CTX_LABEL, $label)
-
     Validate_Archimate_Layer($ARCH_CTX_LAYER)
     Archimate_Register_Legend_Layer($ARCH_CTX_LAYER)
 
@@ -294,7 +292,7 @@
         Archimate_Add_Styling_Stereotype( $ARCH_CTX_STYLE_LAYER, "Generated Composite Layer Style" )
         Archimate_Add_Styling_Stereotype( $ARCH_CTX_STYLE_COMPOSITE, "Generated Composite Instance Style" )
 
-!endif
+    !endif
 
 
 

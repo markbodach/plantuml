@@ -6,7 +6,6 @@
 
 
 !unquoted procedure ArchElement( $alias, $label, $stylingStereotypes=$ARCHIMATE_DEFAULT_STYLING_STEREOTYPE, $archimateStereotype=$ARCHIMATE_DEFAULT_STEREOTYPE, $shape="", $layer="" )
-    !$label = $Element_Label($alias, $label)
     Archimate_Build_Context( $label, $stylingStereotypes, $archimateStereotype, $shape, $layer )
     
     !$previousAllowShapeRender = $ARCH_ALLOW_SHAPE_RENDER 
