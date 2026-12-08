@@ -1,9 +1,9 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-08 12:32:05 EST
-' Build Commit Hash: 13f51a47abe1c4fc5e6f89251614310770c0611a
-' Build Commit Comment: Stereotype 8 refactor v5
+' Generated on: 2026-12-08 15:12:47 EST
+' Build Commit Hash: 2abbf38ad2676b618d2dde9bff01f9b6392023be
+' Build Commit Comment: Stereotype 8 refactor v6
 ' ========================================================
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
@@ -3606,7 +3606,7 @@ $shape {
         !$shape = %substr($remaining, 0, $pos)
         !$remaining = $REGISTRY_DEL + %substr($remaining, $pos + 1)
         !if ($shape != "")
-            Assert_If($Archimate_Is_Supported_Shape($shape) == %false(), "Invalid Archimate shape=[" + $shape + "]")
+            Assert_If($archimate_is_supported_shape($shape) == %false(), "Invalid Archimate shape=[" + $shape + "]")
             Write_Style_Archimate_Composite_By_Shape($shape, $Bg, $Fg, $Lc)
         !endif
     !endwhile
@@ -3628,7 +3628,6 @@ $shape {
     Write_Style_Archimate_Composite_By_Layer("implementation")
     Write_Style_Archimate_Composite_By_Layer("other")
     </style>
-</style>
 <style>
     .composite {
         Shadowing true

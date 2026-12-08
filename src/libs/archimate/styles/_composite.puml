@@ -25,11 +25,8 @@ $shape {
         !$shape = %substr($remaining, 0, $pos)
         !$remaining = $REGISTRY_DEL + %substr($remaining, $pos + 1)
         !if ($shape != "")
-            Assert_If($Archimate_Is_Supported_Shape($shape) == %false(), "Invalid Archimate shape=[" + $shape + "]")
-
+            Assert_If($archimate_is_supported_shape($shape) == %false(), "Invalid Archimate shape=[" + $shape + "]")
             Write_Style_Archimate_Composite_By_Shape($shape, $Bg, $Fg, $Lc)
-
-
         !endif
     !endwhile
 !endprocedure
@@ -63,7 +60,7 @@ $shape {
     Write_Style_Archimate_Composite_By_Layer("other")
     </style>
  
-</style>
+
 
 
 '!if ($defaultBg != "") && ($defaultFg != "")
