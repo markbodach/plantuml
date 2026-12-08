@@ -34,7 +34,6 @@
 !global $I18N = "" + $REGISTRY_DEL + ""
 !global $I18N_WORDS = "" + $REGISTRY_DEL + ""
 
-
 !global $REGISTRY_THEMES = "THEMES"
 !global $REGISTRY_THEME_DERIVED = "THEME_DERIVED"
 

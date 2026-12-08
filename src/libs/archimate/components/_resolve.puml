@@ -345,3 +345,11 @@
     !endif
     !return %lower($layer)
 !endfunction
+
+!function $archimate_is_supported_shape($shape)
+
+    !$shape = %lower($trim($shape))
+
+    !return %strpos( $ARCH_SHAPES, $REGISTRY_DEL + $shape + $REGISTRY_DEL ) >= 0
+
+!endfunction
