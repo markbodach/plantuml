@@ -1,9 +1,9 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-08 15:12:47 EST
-' Build Commit Hash: 2abbf38ad2676b618d2dde9bff01f9b6392023be
-' Build Commit Comment: Stereotype 8 refactor v6
+' Generated on: 2026-12-08 15:36:55 EST
+' Build Commit Hash: 6241fbf7b01e794c86da4a993392b618a838a959
+' Build Commit Comment: Stereotype 8 refactor v7
 ' ========================================================
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
@@ -2355,6 +2355,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !$ARCH_CTX_BASEENTITY = $archimate_base_entity($ARCH_CTX_ENTITY)
     !$ARCH_CTX_LABEL = $archimate_resolve_label( $label, $ARCH_CTX_BASEENTITY )
     !$ARCH_CTX_LAYER = $archimate_resolve_layer( $ARCH_CTX_ENTITY, $layer )
+    !$ARCH_CTX_LABEL = $Element_Label($ARCH_CTX_LABEL, $label)
     Validate_Archimate_Layer($ARCH_CTX_LAYER)
     Archimate_Register_Legend_Layer($ARCH_CTX_LAYER)
     !if ($ARCH_CTX_DEFAULT_LAYER == "")
@@ -2415,6 +2416,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !endif
 !endprocedure
 !unquoted procedure ArchElement( $alias, $label, $stylingStereotypes=$ARCHIMATE_DEFAULT_STYLING_STEREOTYPE, $archimateStereotype=$ARCHIMATE_DEFAULT_STEREOTYPE, $shape="", $layer="" )
+    !$label = $Element_Label($alias, $label)
     Archimate_Build_Context( $label, $stylingStereotypes, $archimateStereotype, $shape, $layer )
     !$previousAllowShapeRender = $ARCH_ALLOW_SHAPE_RENDER 
     !$ARCH_ALLOW_SHAPE_RENDER = %true()
@@ -3614,7 +3616,9 @@ $shape {
 !procedure Write_Style_Archimate_Composite_By_Layer($layerName)
     !$layer = "." + %lower($layerName)
     $layer {
-        For_Each_Archimate_Shape_Style($layerName)
+        .composite {
+            For_Each_Archimate_Shape_Style($layerName)
+        }
     }
 !endprocedure
 !procedure Write_Lib_Style_Archimate_Composite()

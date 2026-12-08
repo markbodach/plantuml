@@ -36,9 +36,10 @@ $shape {
     !$layer = "." + %lower($layerName)
 
     $layer {
-        For_Each_Archimate_Shape_Style($layerName)
+        .composite {
+            For_Each_Archimate_Shape_Style($layerName)
+        }
     }
-
 !endprocedure
 
 '!if ($ARCHIMATE_DEFAULT_LAYER == "APPLICATION")
