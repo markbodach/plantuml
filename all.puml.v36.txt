@@ -1973,9 +1973,9 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
         !$stereotypeSprite = $sprite_arch_other_location
     !endif
     !if ($Archimate_Is_Composite())
-        rectangle "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $Archimate_Styling_Stereotypes() {
+        rectangle "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $archimate_styling_stereotypes() {
     !else
-        rectangle "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $Archimate_Styling_Stereotypes() 
+        rectangle "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $archimate_styling_stereotypes() 
     !endif
 !endprocedure
 !unquoted procedure ArchComponent($alias, $label, $sprite, $layer)
@@ -2350,7 +2350,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !$ARCH_CTX_STEREOTYPE7 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
     !$ARCH_CTX_STEREOTYPE8 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
 !endprocedure
-!function $Archimate_Styling_Stereotypes()
+!function $archimate_styling_stereotypes()
     !return "<<" + $ARCH_CTX_STEREOTYPE1 + ">>" + "<<" + $ARCH_CTX_STEREOTYPE2 + ">>" + "<<" + $ARCH_CTX_STEREOTYPE3 + ">>" + "<<" + $ARCH_CTX_STEREOTYPE4 + ">>" + "<<" + $ARCH_CTX_STEREOTYPE5 + ">>" + "<<" + $ARCH_CTX_STEREOTYPE6 + ">>" + "<<" + $ARCH_CTX_STEREOTYPE7 + ">>" + "<<" + $ARCH_CTX_STEREOTYPE8 + ">>"
 !endfunction
 !procedure ArchElementGuard($caller="")

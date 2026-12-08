@@ -7,7 +7,7 @@
     !$label = $Element_Label($alias, $label)
 
     !$stereotypeSprite = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
-    !$stereotypeLayer  = Archimate_Layer_Stereotype($layer)
+    !$stereotypeLayer  = $archimate_layer_stereotype($layer)
     
     ' =====================================================
     ' Strategy
@@ -223,9 +223,9 @@
     !endif
 
     !if ($Archimate_Is_Composite())
-        rectangle "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $Archimate_Styling_Stereotypes() {
+        rectangle "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $archimate_styling_stereotypes() {
     !else
-        rectangle "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $Archimate_Styling_Stereotypes() 
+        rectangle "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $archimate_styling_stereotypes() 
     !endif
     '<<$ARCH_CTX_STEREOTYPE1>> <<$ARCH_CTX_STEREOTYPE2>> <<$ARCH_CTX_STEREOTYPE3>> <<$ARCH_CTX_STEREOTYPE4>> <<$ARCH_CTX_STEREOTYPE5>> <<$ARCH_CTX_STEREOTYPE6>> <<$ARCH_CTX_STEREOTYPE7>> <<$ARCH_CTX_STEREOTYPE8>>
 

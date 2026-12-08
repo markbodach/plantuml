@@ -335,11 +335,11 @@
 
 !endprocedure
 
-!function $Archimate_Styling_Stereotypes()
+!function $archimate_styling_stereotypes()
     !return "<<" + $ARCH_CTX_STEREOTYPE1 + ">>" + "<<" + $ARCH_CTX_STEREOTYPE2 + ">>" + "<<" + $ARCH_CTX_STEREOTYPE3 + ">>" + "<<" + $ARCH_CTX_STEREOTYPE4 + ">>" + "<<" + $ARCH_CTX_STEREOTYPE5 + ">>" + "<<" + $ARCH_CTX_STEREOTYPE6 + ">>" + "<<" + $ARCH_CTX_STEREOTYPE7 + ">>" + "<<" + $ARCH_CTX_STEREOTYPE8 + ">>"
 !endfunction
 
-!function $Archimate_Layer_Stereotype($layer)
+!function $archimate_layer_stereotype($layer)
     !if ($layer == "")
         !return $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
     !endif
