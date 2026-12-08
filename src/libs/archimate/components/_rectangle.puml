@@ -4,7 +4,7 @@
 
     ArchElementGuard("ArchRectangle")
 
-    !$label = $Element_Label($alias, $label)
+    !$label = $add_alias_to_label($alias, $label)
 
     !$stereotypeSprite = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
     !$stereotypeLayer  = $archimate_layer_stereotype($layer)

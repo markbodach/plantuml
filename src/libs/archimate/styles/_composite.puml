@@ -7,16 +7,7 @@ $shape {
 }
 !endprocedure
 
-!procedure For_Each_Archimate_Shape_Style($layerName)
-
-    !$layer = %upper($layerName)
-    !$compositeColor = %get_variable_value( $to_var_name("ARCH_" + $layer +"_COMPOSITECOLOR") )
-    !$borderColor = %get_variable_value( $to_var_name("ARCH_" + $layer +"_BORDERCOLOR") )
-        
-
-    !$Bg = $resolve_style_color($compositeColor)
-    !$Fg = $resolve_style_color("AUTO", $Bg)
-    !$Lc = $first_defined($resolve_style_color($borderColor), $Fg )
+!procedure For_Each_Archimate_Shape_Style($Bg, $Fg, $Lc)
 
     !$remaining = $ARCH_SHAPES
     !while ($remaining != $REGISTRY_DEL)
@@ -33,24 +24,32 @@ $shape {
 
 
 !procedure Write_Style_Archimate_Composite_By_Layer($layerName)
+    !$layerName = %lower($layerName)
     !$layer = "." + %lower($layerName)
+
+    !$compositeColor = %get_variable_value( $to_var_name( $archimate_compositecolor_variable($layerName) ) )
+    !$borderColor = %get_variable_value( $to_var_name( $archimate_bordercolor_variable($layerName) ) )
+        
+    !$Bg = $resolve_style_color($compositeColor)
+    !$Fg = $resolve_style_color("AUTO", $Bg)
+    !$Lc = $first_defined($resolve_style_color($borderColor), $Fg )
 
     $layer {
         .composite {
-            For_Each_Archimate_Shape_Style($layerName)
+            For_Each_Archimate_Shape_Style($Bg, $Fg, $Lc)
         }
     }
+
+    
+    !if ( ($ARCHIMATE_DEFAULT_LAYER != "") && (%lower($ARCHIMATE_DEFAULT_LAYER) == $layerName) )
+        .composite {
+            For_Each_Archimate_Shape_Style($Bg, $Fg, $Lc)
+        }
+    !endif
 !endprocedure
 
-'!if ($ARCHIMATE_DEFAULT_LAYER == "APPLICATION")
-'        !$defaultBg = $applicationBg
-'        !$defaultFg = $applicationFg
-'        !$defaultLc = $applicationLc
-'    !endif
-
 !procedure Write_Lib_Style_Archimate_Composite()
-
-    <style>
+<style>
     Write_Style_Archimate_Composite_By_Layer("motivation")
     Write_Style_Archimate_Composite_By_Layer("strategy")
     Write_Style_Archimate_Composite_By_Layer("business")
@@ -59,19 +58,9 @@ $shape {
     Write_Style_Archimate_Composite_By_Layer("physical")
     Write_Style_Archimate_Composite_By_Layer("implementation")
     Write_Style_Archimate_Composite_By_Layer("other")
-    </style>
- 
+</style>
 
-
-
-'!if ($defaultBg != "") && ($defaultFg != "")
 <style>
-    'package {
-    '    BackgroundColor $defaultBg
-    '    FontColor $defaultFg
-    '    LineColor $defaultLc
-    '}
-    
     
     .composite {
         Shadowing true
@@ -86,8 +75,6 @@ $shape {
         LineThickness 2
     }
 </style>
-
-'!endif
 
 
 !endprocedure

@@ -1,7 +1,7 @@
 ' ========================================================
 ' Bundle Documentation
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-08 15:53:47 EST
+' Generated on: 2026-12-08 17:29:47 EST
 ' ========================================================
 
 ' ========================================================
@@ -2313,18 +2313,6 @@
 ' FILE: /c/dev/plantuml/src/libs/archimate/styles/_composite.puml
 ' ========================================================
 
-'!if ($ARCHIMATE_DEFAULT_LAYER == "APPLICATION")
-'        !$defaultBg = $applicationBg
-'        !$defaultFg = $applicationFg
-'        !$defaultLc = $applicationLc
-'    !endif
-'!if ($defaultBg != "") && ($defaultFg != "")
-    'package {
-    '    BackgroundColor $defaultBg
-    '    FontColor $defaultFg
-    '    LineColor $defaultLc
-    '}
-'!endif
 'STEP 6 :: I18n includes
 ' ========================================================
 ' FILE: /c/dev/plantuml/src/libs/stdlib/i18n/index.puml

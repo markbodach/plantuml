@@ -897,7 +897,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !$centered = $center_text( $text, $width )
     !return $surround( $centered, $horizontal, $vertical )
 !endfunction
-!function $Element_Label($alias, $label)
+!function $add_alias_to_label($alias, $label)
     !if ($SHOW_ALIAS == %true())
         !if (%strpos($label, "" + $alias + " :: ") < 0)
             !if (($label == "") || ($label == " ")) 
@@ -1843,7 +1843,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !endfunction
 !unquoted procedure ArchRectangle( $alias, $label, $sprite = "", $layer = "" )
     ArchElementGuard("ArchRectangle")
-    !$label = $Element_Label($alias, $label)
+    !$label = $add_alias_to_label($alias, $label)
     !$stereotypeSprite = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
     !$stereotypeLayer  = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
     !if ($layer != "")
@@ -2034,7 +2034,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !endfunction
 !unquoted procedure ArchActor($alias, $label, $sprite, $layer)
     ArchElementGuard("ArchActor")
-    !$label = $Element_Label($alias, $label)
+    !$label = $add_alias_to_label($alias, $label)
     !if ($archimate_show_sprite_for_shape("actor",$sprite))
         actor "$label" as $alias <<$sprite_arch_business_actor>> <<%lower($layer)>>
     !else
@@ -2043,7 +2043,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !endprocedure
 !unquoted procedure ArchNode( $alias, $label, $sprite, $layer )
     ArchElementGuard("ArchNode")
-    !$label = $Element_Label($alias, $label)
+    !$label = $add_alias_to_label($alias, $label)
     !if ($sprite == "sprite_arch_technology_node")
         node "$label" as $alias <<$sprite_arch_technology_node>> <<%lower($layer)>>
     !else
@@ -2052,7 +2052,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !endprocedure
 !unquoted procedure ArchQueue( $alias, $label, $sprite, $layer )
     ArchElementGuard("ArchQueue")
-    !$label = $Element_Label($alias, $label)
+    !$label = $add_alias_to_label($alias, $label)
     !if ($sprite == "sprite_arch_business_role")
         queue "$label" as $alias <<$sprite_arch_business_role>> <<%lower($layer)>>
     !else
@@ -2061,7 +2061,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !endprocedure
 !unquoted procedure ArchFrame( $alias, $label, $sprite, $layer )
     ArchElementGuard("ArchFrame")
-    !$label = $Element_Label($alias, $label)
+    !$label = $add_alias_to_label($alias, $label)
     !if ($sprite == "sprite_arch_business_product")
         frame "$label" as $alias <<$sprite_arch_business_product>> <<%lower($layer)>>
     !else
@@ -2070,7 +2070,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !endprocedure
 !unquoted procedure ArchFile( $alias, $label, $sprite, $layer )
     ArchElementGuard("ArchFile")
-    !$label = $Element_Label($alias, $label)
+    !$label = $add_alias_to_label($alias, $label)
     !if ($sprite == "sprite_arch_technology_artifact")
         file "$label" as $alias <<$sprite_arch_technology_artifact>> <<%lower($layer)>>
     !elseif ($sprite == "sprite_arch_implementation_deliverable")
@@ -2081,7 +2081,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !endprocedure
 !unquoted procedure ArchCloud( $alias, $label, $sprite, $layer )
     ArchElementGuard("ArchCloud")
-    !$label = $Element_Label($alias, $label)
+    !$label = $add_alias_to_label($alias, $label)
     !if ($sprite == "sprite_arch_technology_communicationnetwork")
         cloud "$label" as $alias <<$sprite_arch_technology_communicationnetwork>> <<%lower($layer)>>
     !elseif ($sprite == "sprite_arch_technology_distributionnetwork")
@@ -2094,7 +2094,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !endprocedure
 !unquoted procedure ArchUseCase( $alias, $label, $sprite, $layer )
     ArchElementGuard("ArchUseCase")
-    !$label = $Element_Label($alias, $label)
+    !$label = $add_alias_to_label($alias, $label)
     !if ($sprite == "sprite_arch_motivation_value")
         usecase "$label" as $alias <<$sprite_arch_motivation_value>> <<%lower($layer)>>
     !else
@@ -2103,7 +2103,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !endprocedure
 !unquoted procedure ArchPackage( $alias, $label, $sprite, $layer )
     ArchElementGuard("ArchPackage")
-    !$label = $Element_Label($alias, $label)
+    !$label = $add_alias_to_label($alias, $label)
     !if ($Archimate_Is_Composite())
         !if ($sprite == "sprite_arch_implementation_workpackage")
             package "$label" as $alias <<$sprite_arch_implementation_workpackage>> <<%lower($layer)>> <<$ARCH_CTX_STYLE_LAYER>> <<composite>> <<$ARCH_CTX_STYLE_COMPOSITE>> {
@@ -2128,12 +2128,12 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !endprocedure
 !unquoted procedure ArchFolder( $alias, $label, $sprite, $layer )
     ArchElementGuard("ArchFolder")
-    !$label = $Element_Label($alias, $label)
+    !$label = $add_alias_to_label($alias, $label)
     folder "$label" as $alias <<%lower($layer)>>
 !endprocedure
 !unquoted procedure ArchCircle( $alias, $label, $sprite, $layer )
     ArchElementGuard("ArchCircle")
-    !$label = $Element_Label($alias, $label)
+    !$label = $add_alias_to_label($alias, $label)
     circle "$label" as $alias <<%lower($layer)>>
 !endprocedure
 !function $archimate_label( $label, $entity)

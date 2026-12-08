@@ -355,7 +355,7 @@
 !endfunction
 
 
-!function $Element_Label($alias, $label)
+!function $add_alias_to_label($alias, $label)
     !if ($SHOW_ALIAS == %true())
         !if (%strpos($label, "" + $alias + " :: ") < 0)
             !if (($label == "") || ($label == " ")) 

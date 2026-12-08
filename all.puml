@@ -1,9 +1,9 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-08 15:53:47 EST
-' Build Commit Hash: e80c6cd4655f8be56bdc2e4f07c59ed9762963a1
-' Build Commit Comment: Stereotype 8 refactor v8
+' Generated on: 2026-12-08 17:29:47 EST
+' Build Commit Hash: 90f50c9ed43cc8b651bd599688c20db6783a06c1
+' Build Commit Comment: Stereotype 8 refactor v9
 ' ========================================================
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
@@ -898,7 +898,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !$centered = $center_text( $text, $width )
     !return $surround( $centered, $horizontal, $vertical )
 !endfunction
-!function $Element_Label($alias, $label)
+!function $add_alias_to_label($alias, $label)
     !if ($SHOW_ALIAS == %true())
         !if (%strpos($label, "" + $alias + " :: ") < 0)
             !if (($label == "") || ($label == " ")) 
@@ -1844,7 +1844,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !endfunction
 !unquoted procedure ArchRectangle( $alias, $label, $sprite = "", $layer = "" )
     ArchElementGuard("ArchRectangle")
-    !$label = $Element_Label($alias, $label)
+    !$label = $add_alias_to_label($alias, $label)
     !$stereotypeSprite = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
     !$stereotypeLayer  = $archimate_layer_stereotype($layer)
     !if ($sprite == "sprite_arch_strategy_resource")
@@ -2036,7 +2036,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !endfunction
 !unquoted procedure ArchActor($alias, $label, $sprite, $layer)
     ArchElementGuard("ArchActor")
-    !$label = $Element_Label($alias, $label)
+    !$label = $add_alias_to_label($alias, $label)
     !$stereotypeSprite = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
     !$stereotypeLayer  = $archimate_layer_stereotype($layer)
     !if ($archimate_show_sprite_for_shape("actor",$sprite))
@@ -2050,7 +2050,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !endprocedure
 !unquoted procedure ArchNode( $alias, $label, $sprite, $layer )
     ArchElementGuard("ArchNode")
-    !$label = $Element_Label($alias, $label)
+    !$label = $add_alias_to_label($alias, $label)
     !$stereotypeSprite = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
     !$stereotypeLayer  = $archimate_layer_stereotype($layer)
     !if ($sprite == "sprite_arch_technology_node")
@@ -2064,7 +2064,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !endprocedure
 !unquoted procedure ArchQueue( $alias, $label, $sprite, $layer )
     ArchElementGuard("ArchQueue")
-    !$label = $Element_Label($alias, $label)
+    !$label = $add_alias_to_label($alias, $label)
     !$stereotypeSprite = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
     !$stereotypeLayer  = $archimate_layer_stereotype($layer)
     !if ($sprite == "sprite_arch_business_role")
@@ -2078,7 +2078,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !endprocedure
 !unquoted procedure ArchFrame( $alias, $label, $sprite, $layer )
     ArchElementGuard("ArchFrame")
-    !$label = $Element_Label($alias, $label)
+    !$label = $add_alias_to_label($alias, $label)
     !$stereotypeSprite = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
     !$stereotypeLayer  = $archimate_layer_stereotype($layer)
     !if ($sprite == "sprite_arch_business_product")
@@ -2092,7 +2092,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !endprocedure
 !unquoted procedure ArchFile( $alias, $label, $sprite, $layer )
     ArchElementGuard("ArchFile")
-    !$label = $Element_Label($alias, $label)
+    !$label = $add_alias_to_label($alias, $label)
     !$stereotypeSprite = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
     !$stereotypeLayer  = $archimate_layer_stereotype($layer)
     !if ($sprite == "sprite_arch_technology_artifact")
@@ -2108,7 +2108,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !endprocedure
 !unquoted procedure ArchCloud( $alias, $label, $sprite, $layer )
     ArchElementGuard("ArchCloud")
-    !$label = $Element_Label($alias, $label)
+    !$label = $add_alias_to_label($alias, $label)
     !$stereotypeSprite = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
     !$stereotypeLayer  = $archimate_layer_stereotype($layer)
     !if ($sprite == "sprite_arch_technology_communicationnetwork")
@@ -2126,7 +2126,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !endprocedure
 !unquoted procedure ArchUseCase( $alias, $label, $sprite, $layer )
     ArchElementGuard("ArchUseCase")
-    !$label = $Element_Label($alias, $label)
+    !$label = $add_alias_to_label($alias, $label)
     !$stereotypeSprite = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
     !$stereotypeLayer  = $archimate_layer_stereotype($layer)
     !if ($sprite == "sprite_arch_motivation_value")
@@ -2140,7 +2140,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !endprocedure
 !unquoted procedure ArchPackage( $alias, $label, $sprite, $layer )
     ArchElementGuard("ArchPackage")
-    !$label = $Element_Label($alias, $label)
+    !$label = $add_alias_to_label($alias, $label)
     !$stereotypeSprite = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
     !$stereotypeLayer  = $archimate_layer_stereotype($layer)
     !if ($sprite == "sprite_arch_implementation_workpackage")
@@ -2160,7 +2160,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !endprocedure
 !unquoted procedure ArchFolder( $alias, $label, $sprite, $layer )
     ArchElementGuard("ArchFolder")
-    !$label = $Element_Label($alias, $label)
+    !$label = $add_alias_to_label($alias, $label)
     !$stereotypeSprite = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
     !$stereotypeLayer  = $archimate_layer_stereotype($layer)
     !if ($Archimate_Is_Composite())
@@ -2171,7 +2171,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !endprocedure
 !unquoted procedure ArchCircle( $alias, $label, $sprite, $layer )
     ArchElementGuard("ArchCircle")
-    !$label = $Element_Label($alias, $label)
+    !$label = $add_alias_to_label($alias, $label)
     !$stereotypeSprite = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
     !$stereotypeLayer  = $archimate_layer_stereotype($layer)
     !if ($Archimate_Is_Composite())
@@ -3454,136 +3454,48 @@ component {
     Write_Lib_Style_Stdlib_Component()
     Write_Lib_Style_Stdlib_Series()    
 !endprocedure
-!procedure Write_Lib_Style_Archimate_Element()
-    !$defaultBg = ""
-    !$defaultFg = ""
-    !$ARCHIMATE_DEFAULT_LAYER = %upper("" + $ARCHIMATE_DEFAULT_LAYER + "")
-    !$motivationBg = $resolve_style_color($ARCH_MOTIVATION_FILLCOLOR)
-    !$motivationFg = $resolve_style_color("AUTO", $motivationBg)
-    !$motivationLc = $first_defined($resolve_style_color($ARCH_MOTIVATION_BORDERCOLOR), $motivationFg )
-    !if ($ARCHIMATE_DEFAULT_LAYER == "MOTIVATION")
-        !$defaultBg = $motivationBg
-        !$defaultFg = $motivationFg
-        !$defaultLc = $motivationLc
-    !endif
-    !$strategyBg = $resolve_style_color($ARCH_STRATEGY_FILLCOLOR)
-    !$strategyFg = $resolve_style_color("AUTO", $strategyBg)
-    !$strategyLc = $first_defined($resolve_style_color($ARCH_STRATEGY_BORDERCOLOR ), $strategyFg)
-    !if ($ARCHIMATE_DEFAULT_LAYER == "STRATEGY")
-        !$defaultBg = $strategyBg
-        !$defaultFg = $strategyFg
-        !$defaultLc = $strategyLc
-    !endif
-    !$businessBg = $resolve_style_color($ARCH_BUSINESS_FILLCOLOR)
-    !$businessFg = $resolve_style_color("AUTO", $businessBg)
-    !$businessLc = $first_defined($darken_color($resolve_style_color($ARCH_BUSINESS_BORDERCOLOR ), "DARKEN_10"), $businessFg)
-    !if ($ARCHIMATE_DEFAULT_LAYER == "BUSINESS")
-        !$defaultBg = $businessBg
-        !$defaultFg = $businessFg
-        !$defaultLc = $businessLc
-    !endif
-    !$applicationBg = $resolve_style_color($ARCH_APPLICATION_FILLCOLOR)
-    !$applicationFg = $resolve_style_color("AUTO", $applicationBg)
-    !$applicationLc = $first_defined($resolve_style_color($ARCH_APPLICATION_BORDERCOLOR ), $applicationFg)
-    !if ($ARCHIMATE_DEFAULT_LAYER == "APPLICATION")
-        !$defaultBg = $applicationBg
-        !$defaultFg = $applicationFg
-        !$defaultLc = $applicationLc
-    !endif
-    !$technologyBg = $resolve_style_color($ARCH_TECHNOLOGY_FILLCOLOR)
-    !$technologyFg = $resolve_style_color("AUTO", $technologyBg)
-    !$technologyLc = $first_defined($resolve_style_color( $ARCH_TECHNOLOGY_BORDERCOLOR ), $technologyFg)
-    !if ($ARCHIMATE_DEFAULT_LAYER == "TECHNOLOGY")
-        !$defaultBg = $technologyBg
-        !$defaultFg = $technologyFg
-        !$defaultLc = $technologyLc
-    !endif
-    !$physicalBg = $resolve_style_color($ARCH_PHYSICAL_FILLCOLOR)
-    !$physicalFg = $resolve_style_color("AUTO", $physicalBg)
-    !$physicalLc = $first_defined($resolve_style_color( $ARCH_PHYSICAL_BORDERCOLOR ), $physicalFg)
-    !if ($ARCHIMATE_DEFAULT_LAYER == "PHYSICAL")
-        !$defaultBg = $physicalBg
-        !$defaultFg = $physicalFg
-        !$defaultLc = $physicalLc
-    !endif
-    !$implementationBg = $resolve_style_color($ARCH_IMPLEMENTATION_FILLCOLOR)
-    !$implementationFg = $resolve_style_color("AUTO", $implementationBg)
-    !$implementationLc = $first_defined($resolve_style_color( $ARCH_IMPLEMENTATION_BORDERCOLOR ), $implementationFg)
-    !if ($ARCHIMATE_DEFAULT_LAYER == "IMPLEMENTATION")
-        !$defaultBg = $implementationBg
-        !$defaultFg = $implementationFg
-        !$defaultLc = $implementationLc
-    !endif
-    !$otherBg = $resolve_style_color($ARCH_OTHER_FILLCOLOR)
-    !$otherFg = $resolve_style_color("AUTO", $otherBg)
-    !$otherLc = $first_defined($resolve_style_color( $ARCH_OTHER_BORDERCOLOR ), $otherFg)
-    !if ($ARCHIMATE_DEFAULT_LAYER == "OTHER")
-        !$defaultBg = $otherBg
-        !$defaultFg = $otherFg
-        !$defaultLc = $otherLc
-    !endif
-    <style>
-    .motivation {
-        BackgroundColor $motivationBg
-        FontColor $motivationFg
-        LineColor $motivationLc
+!procedure Write_Style_Archimate_Element_By_Layer($layerName)
+    !$layerName = %lower($layerName)
+    !$layer = "." + %lower($layerName)
+    !$fillColor = %get_variable_value( $to_var_name( $archimate_fillcolor_variable($layerName) ) )
+    !$borderColor = %get_variable_value( $to_var_name( $archimate_bordercolor_variable($layerName) ) )
+    !$Bg = $resolve_style_color($fillColor)
+    !$Fg = $resolve_style_color("AUTO", $Bg)
+    !$Lc = $first_defined($resolve_style_color($borderColor), $Fg )
+    $layer {
+        BackgroundColor $Bg
+        FontColor $Fg
+        LineColor $Lc
     }
-    .strategy {
-        BackgroundColor $strategyBg
-        FontColor $strategyFg
-        LineColor $strategyLc
-    }
-    .business {
-        BackgroundColor $businessBg
-        FontColor $businessFg
-        LineColor $businessLc
-    }
-    .application {
-        BackgroundColor $applicationBg
-        FontColor $applicationFg
-        LineColor $applicationLc
-    }
-    .technology {
-        BackgroundColor $technologyBg
-        FontColor $technologyFg
-        LineColor $technologyLc
-    }
-    .physical {
-        BackgroundColor $physicalBg
-        FontColor $physicalFg
-        LineColor $physicalLc
-    }
-    .implementation {
-        BackgroundColor $implementationBg
-        FontColor $implementationFg
-        LineColor $implementationLc
-    }
-    .other {
-        BackgroundColor $otherBg
-        FontColor $otherFg
-        LineColor $otherLc
-    }
-</style>
-!if ($defaultBg != "")
-    !$defaultFg = $resolve_style_color("AUTO", $defaultBg)
-    <style>
+    !if ( ($ARCHIMATE_DEFAULT_LAYER != "") && (%lower($ARCHIMATE_DEFAULT_LAYER) == $layerName) )
         element {
-            BackgroundColor $defaultBg
-            FontColor $defaultFg
-            LineColor $defaultLc
+            BackgroundColor $Bg
+            FontColor $Fg
+            LineColor $Lc
         }
         rectangle {
-            BackgroundColor $defaultBg
-            FontColor $defaultFg
-            LineColor $defaultLc
+            BackgroundColor $Bg
+            FontColor $Fg
+            LineColor $Lc
         }
         .default {
-            BackgroundColor $defaultBg
-            FontColor $defaultFg
-            LineColor $defaultLc
+            BackgroundColor $Bg
+            FontColor $Fg
+            LineColor $Lc
         }
-    </style>
-!endif
+    !endif
+!endprocedure
+!procedure Write_Lib_Style_Archimate_Element()
+<style>
+    Write_Style_Archimate_Element_By_Layer("motivation")
+    Write_Style_Archimate_Element_By_Layer("strategy")
+    Write_Style_Archimate_Element_By_Layer("business")
+    Write_Style_Archimate_Element_By_Layer("application")
+    Write_Style_Archimate_Element_By_Layer("technology")
+    Write_Style_Archimate_Element_By_Layer("physical")
+    Write_Style_Archimate_Element_By_Layer("implementation")
+    Write_Style_Archimate_Element_By_Layer("other")
+</style>
 !endprocedure
 !procedure Write_Style_Archimate_Composite_By_Shape($shape, $Bg, $Fg, $Lc)
 $shape {
@@ -3592,13 +3504,7 @@ $shape {
     LineColor $Lc
 }
 !endprocedure
-!procedure For_Each_Archimate_Shape_Style($layerName)
-    !$layer = %upper($layerName)
-    !$compositeColor = %get_variable_value( $to_var_name("ARCH_" + $layer +"_COMPOSITECOLOR") )
-    !$borderColor = %get_variable_value( $to_var_name("ARCH_" + $layer +"_BORDERCOLOR") )
-    !$Bg = $resolve_style_color($compositeColor)
-    !$Fg = $resolve_style_color("AUTO", $Bg)
-    !$Lc = $first_defined($resolve_style_color($borderColor), $Fg )
+!procedure For_Each_Archimate_Shape_Style($Bg, $Fg, $Lc)
     !$remaining = $ARCH_SHAPES
     !while ($remaining != $REGISTRY_DEL)
         !$remaining = %substr($remaining, 1)
@@ -3612,15 +3518,26 @@ $shape {
     !endwhile
 !endprocedure
 !procedure Write_Style_Archimate_Composite_By_Layer($layerName)
+    !$layerName = %lower($layerName)
     !$layer = "." + %lower($layerName)
+    !$compositeColor = %get_variable_value( $to_var_name( $archimate_compositecolor_variable($layerName) ) )
+    !$borderColor = %get_variable_value( $to_var_name( $archimate_bordercolor_variable($layerName) ) )
+    !$Bg = $resolve_style_color($compositeColor)
+    !$Fg = $resolve_style_color("AUTO", $Bg)
+    !$Lc = $first_defined($resolve_style_color($borderColor), $Fg )
     $layer {
         .composite {
-            For_Each_Archimate_Shape_Style($layerName)
+            For_Each_Archimate_Shape_Style($Bg, $Fg, $Lc)
         }
     }
+    !if ( ($ARCHIMATE_DEFAULT_LAYER != "") && (%lower($ARCHIMATE_DEFAULT_LAYER) == $layerName) )
+        .composite {
+            For_Each_Archimate_Shape_Style($Bg, $Fg, $Lc)
+        }
+    !endif
 !endprocedure
 !procedure Write_Lib_Style_Archimate_Composite()
-    <style>
+<style>
     Write_Style_Archimate_Composite_By_Layer("motivation")
     Write_Style_Archimate_Composite_By_Layer("strategy")
     Write_Style_Archimate_Composite_By_Layer("business")
@@ -3629,7 +3546,7 @@ $shape {
     Write_Style_Archimate_Composite_By_Layer("physical")
     Write_Style_Archimate_Composite_By_Layer("implementation")
     Write_Style_Archimate_Composite_By_Layer("other")
-    </style>
+</style>
 <style>
     .composite {
         Shadowing true
