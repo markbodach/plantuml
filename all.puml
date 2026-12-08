@@ -1,9 +1,9 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-07 16:48:31 EST
-' Build Commit Hash: 2b6c3f722710ed11fe025d191cd9403c57e64f8c
-' Build Commit Comment: Stereotype 8 refactor v2
+' Generated on: 2026-12-08 10:03:51 EST
+' Build Commit Hash: 2fa140cdc87aada5e5eb3f79f7d589db325d489e
+' Build Commit Comment: Stereotype 8 refactor v3
 ' ========================================================
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
