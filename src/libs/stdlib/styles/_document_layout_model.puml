@@ -3,15 +3,12 @@
 
 
 <style>
-
-.noStylingStereoType {
+.noSprite {
     'EMPTY
 }
-
-.noArchimateStereoType {
+.noStereotype {
     'EMPTY
 }
-
 
 .fullWidth {
     MinimumWidth $DOC_WIDTH

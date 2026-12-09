@@ -84,7 +84,7 @@
     ArchElementGuard("ArchActor")
 
     !$label = $add_alias_to_label($alias, $label)
-    !$stereotypeSprite = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !$stereotypeSprite = $ARCHIMATE_NO_SPRITE
     !$stereotypeLayer  = $archimate_layer_stereotype($layer)
 
     !if ($archimate_show_sprite_for_shape("actor",$sprite))
@@ -105,7 +105,7 @@
     ArchElementGuard("ArchNode")
 
     !$label = $add_alias_to_label($alias, $label)
-    !$stereotypeSprite = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !$stereotypeSprite = $ARCHIMATE_NO_SPRITE
     !$stereotypeLayer  = $archimate_layer_stereotype($layer)
 
     !if ($sprite == "sprite_arch_technology_node")
@@ -123,7 +123,7 @@
 !unquoted procedure ArchQueue( $alias, $label, $sprite, $layer )
     ArchElementGuard("ArchQueue")
     !$label = $add_alias_to_label($alias, $label)
-    !$stereotypeSprite = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !$stereotypeSprite = $ARCHIMATE_NO_SPRITE
     !$stereotypeLayer  = $archimate_layer_stereotype($layer)
 
     !if ($sprite == "sprite_arch_business_role")
@@ -141,7 +141,7 @@
 !unquoted procedure ArchFrame( $alias, $label, $sprite, $layer )
     ArchElementGuard("ArchFrame")
     !$label = $add_alias_to_label($alias, $label)
-    !$stereotypeSprite = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !$stereotypeSprite = $ARCHIMATE_NO_SPRITE
     !$stereotypeLayer  = $archimate_layer_stereotype($layer)
 
     !if ($sprite == "sprite_arch_business_product")
@@ -159,7 +159,7 @@
 !unquoted procedure ArchFile( $alias, $label, $sprite, $layer )
     ArchElementGuard("ArchFile")
     !$label = $add_alias_to_label($alias, $label)
-    !$stereotypeSprite = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !$stereotypeSprite = $ARCHIMATE_NO_SPRITE
     !$stereotypeLayer  = $archimate_layer_stereotype($layer)
 
     !if ($sprite == "sprite_arch_technology_artifact")
@@ -180,7 +180,7 @@
 !unquoted procedure ArchCloud( $alias, $label, $sprite, $layer )
     ArchElementGuard("ArchCloud")
     !$label = $add_alias_to_label($alias, $label)
-    !$stereotypeSprite = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !$stereotypeSprite = $ARCHIMATE_NO_SPRITE
     !$stereotypeLayer  = $archimate_layer_stereotype($layer)
 
     !if ($sprite == "sprite_arch_technology_communicationnetwork")
@@ -202,7 +202,7 @@
 !unquoted procedure ArchUseCase( $alias, $label, $sprite, $layer )
     ArchElementGuard("ArchUseCase")
     !$label = $add_alias_to_label($alias, $label)
-    !$stereotypeSprite = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !$stereotypeSprite = $ARCHIMATE_NO_SPRITE
     !$stereotypeLayer  = $archimate_layer_stereotype($layer)
 
     !if ($sprite == "sprite_arch_motivation_value")
@@ -221,7 +221,7 @@
     ArchElementGuard("ArchPackage")
     !$label = $add_alias_to_label($alias, $label)
 
-    !$stereotypeSprite = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !$stereotypeSprite = $ARCHIMATE_NO_SPRITE
     !$stereotypeLayer  = $archimate_layer_stereotype($layer)
 
     !if ($sprite == "sprite_arch_implementation_workpackage")
@@ -248,7 +248,7 @@
 !unquoted procedure ArchFolder( $alias, $label, $sprite, $layer )
     ArchElementGuard("ArchFolder")
     !$label = $add_alias_to_label($alias, $label)
-    !$stereotypeSprite = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !$stereotypeSprite = $ARCHIMATE_NO_SPRITE
     !$stereotypeLayer  = $archimate_layer_stereotype($layer)
 
     !if ($Archimate_Is_Composite())
@@ -262,7 +262,7 @@
 !unquoted procedure ArchCircle( $alias, $label, $sprite, $layer )
     ArchElementGuard("ArchCircle")
     !$label = $add_alias_to_label($alias, $label)
-    !$stereotypeSprite = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !$stereotypeSprite = $ARCHIMATE_NO_SPRITE
     !$stereotypeLayer  = $archimate_layer_stereotype($layer)
 
     !if ($Archimate_Is_Composite())

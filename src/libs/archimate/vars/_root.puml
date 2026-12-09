@@ -9,7 +9,8 @@
 !global $ARCHIMATE_TYPE_IN_LABEL ?= %false()
 !global $ARCH_ALLOW_SHAPE_RENDER = %false()
 
-!global $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE = "noStylingStereoType"
+!global $ARCHIMATE_NO_SPRITE = "noSprite"
+!global $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE = "noStereotype"
 !global $ARCHIMATE_DEFAULT_COMPOSITE_SHAPE = "package"
 
 

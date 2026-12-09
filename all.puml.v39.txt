@@ -534,7 +534,7 @@ top to bottom direction
 !global $ARCHIMATE_TYPE_IN_LABEL ?= %false()
 !global $ARCH_ALLOW_SHAPE_RENDER = %false()
 !global $ARCHIMATE_DEFAULT_STEREOTYPE = "noArchimateStereoType"
-!global $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE = "noStylingStereoType"
+!global $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE = "noStereotype"
 !global $ARCH_SHAPES = $REGISTRY_DEL + "actor" + $REGISTRY_DEL + "queue" + $REGISTRY_DEL + "frame" + $REGISTRY_DEL + "component" + $REGISTRY_DEL + "node" + $REGISTRY_DEL + "file" + $REGISTRY_DEL + "cloud" + $REGISTRY_DEL + "usecase" + $REGISTRY_DEL + "package" + $REGISTRY_DEL + "process" + $REGISTRY_DEL + "folder" + $REGISTRY_DEL + "circle" + $REGISTRY_DEL + "rectangle" + $REGISTRY_DEL
 !procedure Register_Archimate_Corruption_Variables()
     Register_Corruption_Variable("ARCH_NONE_FILLCOLOR")
@@ -1845,7 +1845,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !unquoted procedure ArchRectangle( $alias, $label, $sprite = "", $layer = "" )
     ArchElementGuard("ArchRectangle")
     !$label = $add_alias_to_label($alias, $label)
-    !$stereotypeSprite = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !$stereotypeSprite = $ARCHIMATE_NO_SPRITE
     !$stereotypeLayer  = $archimate_layer_stereotype($layer)
     !if ($sprite == "sprite_arch_strategy_resource")
         !$stereotypeSprite = $sprite_arch_strategy_resource
@@ -2037,7 +2037,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !unquoted procedure ArchActor($alias, $label, $sprite, $layer)
     ArchElementGuard("ArchActor")
     !$label = $add_alias_to_label($alias, $label)
-    !$stereotypeSprite = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !$stereotypeSprite = $ARCHIMATE_NO_SPRITE
     !$stereotypeLayer  = $archimate_layer_stereotype($layer)
     !if ($archimate_show_sprite_for_shape("actor",$sprite))
         !$stereotypeSprite = $sprite_arch_business_actor
@@ -2051,7 +2051,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !unquoted procedure ArchNode( $alias, $label, $sprite, $layer )
     ArchElementGuard("ArchNode")
     !$label = $add_alias_to_label($alias, $label)
-    !$stereotypeSprite = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !$stereotypeSprite = $ARCHIMATE_NO_SPRITE
     !$stereotypeLayer  = $archimate_layer_stereotype($layer)
     !if ($sprite == "sprite_arch_technology_node")
         !$stereotypeSprite = $sprite_arch_technology_node
@@ -2065,7 +2065,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !unquoted procedure ArchQueue( $alias, $label, $sprite, $layer )
     ArchElementGuard("ArchQueue")
     !$label = $add_alias_to_label($alias, $label)
-    !$stereotypeSprite = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !$stereotypeSprite = $ARCHIMATE_NO_SPRITE
     !$stereotypeLayer  = $archimate_layer_stereotype($layer)
     !if ($sprite == "sprite_arch_business_role")
         !$stereotypeSprite = $sprite_arch_business_role
@@ -2079,7 +2079,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !unquoted procedure ArchFrame( $alias, $label, $sprite, $layer )
     ArchElementGuard("ArchFrame")
     !$label = $add_alias_to_label($alias, $label)
-    !$stereotypeSprite = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !$stereotypeSprite = $ARCHIMATE_NO_SPRITE
     !$stereotypeLayer  = $archimate_layer_stereotype($layer)
     !if ($sprite == "sprite_arch_business_product")
         !$stereotypeSprite = $sprite_arch_business_product
@@ -2093,7 +2093,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !unquoted procedure ArchFile( $alias, $label, $sprite, $layer )
     ArchElementGuard("ArchFile")
     !$label = $add_alias_to_label($alias, $label)
-    !$stereotypeSprite = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !$stereotypeSprite = $ARCHIMATE_NO_SPRITE
     !$stereotypeLayer  = $archimate_layer_stereotype($layer)
     !if ($sprite == "sprite_arch_technology_artifact")
         !$stereotypeSprite = $sprite_arch_technology_artifact
@@ -2109,7 +2109,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !unquoted procedure ArchCloud( $alias, $label, $sprite, $layer )
     ArchElementGuard("ArchCloud")
     !$label = $add_alias_to_label($alias, $label)
-    !$stereotypeSprite = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !$stereotypeSprite = $ARCHIMATE_NO_SPRITE
     !$stereotypeLayer  = $archimate_layer_stereotype($layer)
     !if ($sprite == "sprite_arch_technology_communicationnetwork")
         !$stereotypeSprite = $sprite_arch_technology_communicationnetwork
@@ -2127,7 +2127,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !unquoted procedure ArchUseCase( $alias, $label, $sprite, $layer )
     ArchElementGuard("ArchUseCase")
     !$label = $add_alias_to_label($alias, $label)
-    !$stereotypeSprite = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !$stereotypeSprite = $ARCHIMATE_NO_SPRITE
     !$stereotypeLayer  = $archimate_layer_stereotype($layer)
     !if ($sprite == "sprite_arch_motivation_value")
         !$stereotypeSprite = $sprite_arch_motivation_value
@@ -2141,7 +2141,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !unquoted procedure ArchPackage( $alias, $label, $sprite, $layer )
     ArchElementGuard("ArchPackage")
     !$label = $add_alias_to_label($alias, $label)
-    !$stereotypeSprite = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !$stereotypeSprite = $ARCHIMATE_NO_SPRITE
     !$stereotypeLayer  = $archimate_layer_stereotype($layer)
     !if ($sprite == "sprite_arch_implementation_workpackage")
         !$stereotypeSprite = $sprite_arch_implementation_workpackage
@@ -2161,7 +2161,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !unquoted procedure ArchFolder( $alias, $label, $sprite, $layer )
     ArchElementGuard("ArchFolder")
     !$label = $add_alias_to_label($alias, $label)
-    !$stereotypeSprite = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !$stereotypeSprite = $ARCHIMATE_NO_SPRITE
     !$stereotypeLayer  = $archimate_layer_stereotype($layer)
     !if ($Archimate_Is_Composite())
         folder "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $archimate_styling_stereotypes() {
@@ -2172,7 +2172,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !unquoted procedure ArchCircle( $alias, $label, $sprite, $layer )
     ArchElementGuard("ArchCircle")
     !$label = $add_alias_to_label($alias, $label)
-    !$stereotypeSprite = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !$stereotypeSprite = $ARCHIMATE_NO_SPRITE
     !$stereotypeLayer  = $archimate_layer_stereotype($layer)
     !if ($Archimate_Is_Composite())
         circle "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $archimate_styling_stereotypes() {
@@ -2988,7 +2988,7 @@ Inherit_If("SIZE_LINE_TITLE", "SIZE_LINE")
 !endprocedure 
 !procedure Write_Lib_Style_Stdlib_Document_Layout_Model()
 <style>
-.noStylingStereoType {
+.noStereotype {
 }
 .noArchimateStereoType {
 }
