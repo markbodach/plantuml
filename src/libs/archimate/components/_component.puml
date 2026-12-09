@@ -1,7 +1,7 @@
-!unquoted procedure ArchComponent($alias, $label, $sprite, $layer)
+!unquoted procedure ArchComponent($alias, $label, $sprite="", $layer="", $stylingStereotypes=$ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
 
     !if ($sprite != "") && ($archimate_sprite_base_entity($sprite) != "component")
-        ArchElement($alias, $label, $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE, $ARCHIMATE_DEFAULT_STEREOTYPE, $sprite, $layer)
+        _ArchElement($alias, $label, $sprite, $layer, $stylingStereotypes)
         'ArchRectangle($alias, $label, $sprite, $layer)
 
     !else
@@ -12,6 +12,10 @@
 
 !endprocedure
 
+
+!unquoted procedure ArchElementOfEntity($alias, $label, $entity, $shape="", $layer="", $stylingStereotypes=$ARCHIMATE_DEFAULT_STYLING_STEREOTYPE )
+    _ArchElement($alias, $label, $shape, $layer, $stylingStereotypes, $entity )
+!endprocedure
 
 
 

@@ -5,8 +5,15 @@
 !endprocedure
 
 
-!unquoted procedure ArchElement( $alias, $label, $stylingStereotypes=$ARCHIMATE_DEFAULT_STYLING_STEREOTYPE, $archimateStereotype=$ARCHIMATE_DEFAULT_STEREOTYPE, $shape="", $layer="" )
-    Archimate_Build_Context( $label, $stylingStereotypes, $archimateStereotype, $shape, $layer )
+
+!unquoted procedure ArchElement( $alias, $label, $shape="", $layer="", $stylingStereotypes=$ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
+    _ArchElement( $alias, $label, $shape, $layer, $stylingStereotypes)
+!endprocedure
+
+'PRIVATE PROCEDURE
+!unquoted procedure _ArchElement( $alias, $label, $shape="", $layer="", $stylingStereotypes=$ARCHIMATE_DEFAULT_STYLING_STEREOTYPE, $entity="")
+
+    Archimate_Build_Context( $label, $shape, $layer, $stylingStereotypes, $entity)
     
     !$previousAllowShapeRender = $ARCH_ALLOW_SHAPE_RENDER 
     !$ARCH_ALLOW_SHAPE_RENDER = %true()

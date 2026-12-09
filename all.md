@@ -1,7 +1,7 @@
 ========================================================
 Bundle Documentation
 Bundle Name: Core Framework
-Generated on: 2026-12-08 17:33:25 EST
+Generated on: 2026-12-09 14:49:16 EST
 ========================================================
 
 ========================================================
@@ -1948,15 +1948,11 @@ FILE: /c/dev/plantuml/src/libs/archimate/components/_resolve.puml
     ' =====================================================
     ' Semantic stereotype resolution
     ' =====================================================
-        ' -------------------------------------------------
-        ' Backward compatibility
-        ' ArchElement( alias, label, "capability fullWidth rounded")
-        ' -------------------------------------------------
-        ' Shift styling stereotypes left
 ========================================================
 FILE: /c/dev/plantuml/src/libs/archimate/components/_element.puml
 ========================================================
 
+PRIVATE PROCEDURE
 ========================================================
 FILE: /c/dev/plantuml/src/libs/archimate/components/_composite.puml
 ========================================================

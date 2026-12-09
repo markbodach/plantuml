@@ -231,7 +231,7 @@
     !endif
 !endprocedure
 
-!procedure Archimate_Build_Context( $label, $stylingStereotypes = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE, $archimateStereotype = $ARCHIMATE_DEFAULT_STEREOTYPE, $shape = "", $layer = "")
+!procedure Archimate_Build_Context( $label, $shape="", $layer="", $stylingStereotypes=$ARCHIMATE_DEFAULT_STYLING_STEREOTYPE, $entity="" )
 
     Archimate_Parse_StylingStereotypes($stylingStereotypes)
 
@@ -241,29 +241,8 @@
 
     !$ARCH_CTX_ARCHIMATE_STEREOTYPE = ""
 
-    !if ($archimateStereotype != $ARCHIMATE_DEFAULT_STEREOTYPE)
-
-        !$ARCH_CTX_ARCHIMATE_STEREOTYPE = $archimate_normalize_entity($archimateStereotype)
-
-    !elseif ($ARCH_CTX_STEREOTYPE1 != $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
-
-        ' -------------------------------------------------
-        ' Backward compatibility
-        ' ArchElement( alias, label, "capability fullWidth rounded")
-        ' -------------------------------------------------
-
-        !$ARCH_CTX_ARCHIMATE_STEREOTYPE = $archimate_normalize_entity( $ARCH_CTX_STEREOTYPE1 )
-
-        ' Shift styling stereotypes left
-        !$ARCH_CTX_STEREOTYPE1 = $ARCH_CTX_STEREOTYPE2
-        !$ARCH_CTX_STEREOTYPE2 = $ARCH_CTX_STEREOTYPE3
-        !$ARCH_CTX_STEREOTYPE3 = $ARCH_CTX_STEREOTYPE4
-        !$ARCH_CTX_STEREOTYPE4 = $ARCH_CTX_STEREOTYPE5
-        !$ARCH_CTX_STEREOTYPE5 = $ARCH_CTX_STEREOTYPE6
-        !$ARCH_CTX_STEREOTYPE6 = $ARCH_CTX_STEREOTYPE7
-        !$ARCH_CTX_STEREOTYPE7 = $ARCH_CTX_STEREOTYPE8
-        !$ARCH_CTX_STEREOTYPE8 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
-
+    !if ($entity != "")
+        !$ARCH_CTX_ARCHIMATE_STEREOTYPE = $archimate_normalize_entity($entity)
     !endif
 
     !$effectiveStereotype = $ARCH_CTX_ARCHIMATE_STEREOTYPE
@@ -341,7 +320,43 @@
 !endprocedure
 
 !function $archimate_styling_stereotypes()
-    !return "<<" + $ARCH_CTX_STEREOTYPE1 + ">>" + "<<" + $ARCH_CTX_STEREOTYPE2 + ">>" + "<<" + $ARCH_CTX_STEREOTYPE3 + ">>" + "<<" + $ARCH_CTX_STEREOTYPE4 + ">>" + "<<" + $ARCH_CTX_STEREOTYPE5 + ">>" + "<<" + $ARCH_CTX_STEREOTYPE6 + ">>" + "<<" + $ARCH_CTX_STEREOTYPE7 + ">>" + "<<" + $ARCH_CTX_STEREOTYPE8 + ">>"
+
+    !$result = ""
+
+    !if ($ARCH_CTX_STEREOTYPE1 != $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
+        !$result = $result + "<<" + $ARCH_CTX_STEREOTYPE1 + ">> "
+    !endif
+
+    !if ($ARCH_CTX_STEREOTYPE2 != $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
+        !$result = $result + "<<" + $ARCH_CTX_STEREOTYPE2 + ">> "
+    !endif
+
+    !if ($ARCH_CTX_STEREOTYPE3 != $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
+        !$result = $result + "<<" + $ARCH_CTX_STEREOTYPE3 + ">> "
+    !endif
+
+    !if ($ARCH_CTX_STEREOTYPE4 != $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
+        !$result = $result + "<<" + $ARCH_CTX_STEREOTYPE4 + ">> "
+    !endif
+
+    !if ($ARCH_CTX_STEREOTYPE5 != $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
+        !$result = $result + "<<" + $ARCH_CTX_STEREOTYPE5 + ">> "
+    !endif
+
+    !if ($ARCH_CTX_STEREOTYPE6 != $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
+        !$result = $result + "<<" + $ARCH_CTX_STEREOTYPE6 + ">> "
+    !endif
+
+    !if ($ARCH_CTX_STEREOTYPE7 != $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
+        !$result = $result + "<<" + $ARCH_CTX_STEREOTYPE7 + ">> "
+    !endif
+
+    !if ($ARCH_CTX_STEREOTYPE8 != $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
+        !$result = $result + "<<" + $ARCH_CTX_STEREOTYPE8 + ">> "
+    !endif
+
+    !return $result
+
 !endfunction
 
 !function $archimate_layer_stereotype($layer)

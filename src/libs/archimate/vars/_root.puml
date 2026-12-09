@@ -9,8 +9,8 @@
 !global $ARCHIMATE_TYPE_IN_LABEL ?= %false()
 !global $ARCH_ALLOW_SHAPE_RENDER = %false()
 
-!global $ARCHIMATE_DEFAULT_STEREOTYPE = "noArchimateStereoType"
 !global $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE = "noStylingStereoType"
+!global $ARCHIMATE_DEFAULT_COMPOSITE_SHAPE = "package"
 
 
 !global $ARCH_SHAPES = $REGISTRY_DEL + "actor" + $REGISTRY_DEL + "queue" + $REGISTRY_DEL + "frame" + $REGISTRY_DEL + "component" + $REGISTRY_DEL + "node" + $REGISTRY_DEL + "file" + $REGISTRY_DEL + "cloud" + $REGISTRY_DEL + "usecase" + $REGISTRY_DEL + "package" + $REGISTRY_DEL + "process" + $REGISTRY_DEL + "folder" + $REGISTRY_DEL + "circle" + $REGISTRY_DEL + "rectangle" + $REGISTRY_DEL

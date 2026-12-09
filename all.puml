@@ -1,9 +1,9 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-08 17:33:25 EST
-' Build Commit Hash: 1a7c91e8afb5a8fde232c63d171f83d096318d9c
-' Build Commit Comment: Stereotype 8 refactor v10
+' Generated on: 2026-12-09 14:49:16 EST
+' Build Commit Hash: 06d33ae2f8250532988a1a26638b0b3f04211f5d
+' Build Commit Comment: Stereotype 8 refactor v11
 ' ========================================================
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
@@ -535,6 +535,7 @@ top to bottom direction
 !global $ARCH_ALLOW_SHAPE_RENDER = %false()
 !global $ARCHIMATE_DEFAULT_STEREOTYPE = "noArchimateStereoType"
 !global $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE = "noStylingStereoType"
+!global $ARCHIMATE_DEFAULT_COMPOSITE_SHAPE = "package"
 !global $ARCH_SHAPES = $REGISTRY_DEL + "actor" + $REGISTRY_DEL + "queue" + $REGISTRY_DEL + "frame" + $REGISTRY_DEL + "component" + $REGISTRY_DEL + "node" + $REGISTRY_DEL + "file" + $REGISTRY_DEL + "cloud" + $REGISTRY_DEL + "usecase" + $REGISTRY_DEL + "package" + $REGISTRY_DEL + "process" + $REGISTRY_DEL + "folder" + $REGISTRY_DEL + "circle" + $REGISTRY_DEL + "rectangle" + $REGISTRY_DEL
 !procedure Register_Archimate_Corruption_Variables()
     Register_Corruption_Variable("ARCH_NONE_FILLCOLOR")
@@ -1976,12 +1977,15 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
         rectangle "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $archimate_styling_stereotypes() 
     !endif
 !endprocedure
-!unquoted procedure ArchComponent($alias, $label, $sprite, $layer)
+!unquoted procedure ArchComponent($alias, $label, $sprite="", $layer="", $stylingStereotypes=$ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
     !if ($sprite != "") && ($archimate_sprite_base_entity($sprite) != "component")
-        ArchElement($alias, $label, $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE, $ARCHIMATE_DEFAULT_STEREOTYPE, $sprite, $layer)
+        _ArchElement($alias, $label, $sprite, $layer, $stylingStereotypes)
     !else
         component "$label" as $alias <<%lower($layer)>>
     !endif
+!endprocedure
+!unquoted procedure ArchElementOfEntity($alias, $label, $entity, $shape="", $layer="", $stylingStereotypes=$ARCHIMATE_DEFAULT_STYLING_STEREOTYPE )
+    _ArchElement($alias, $label, $shape, $layer, $stylingStereotypes, $entity )
 !endprocedure
 !function $archimate_shape_from_base_entity($entity)
     !$s = $archimate_normalize_entity($entity)
@@ -2334,21 +2338,11 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
         !endwhile
     !endif
 !endprocedure
-!procedure Archimate_Build_Context( $label, $stylingStereotypes = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE, $archimateStereotype = $ARCHIMATE_DEFAULT_STEREOTYPE, $shape = "", $layer = "")
+!procedure Archimate_Build_Context( $label, $shape="", $layer="", $stylingStereotypes=$ARCHIMATE_DEFAULT_STYLING_STEREOTYPE, $entity="" )
     Archimate_Parse_StylingStereotypes($stylingStereotypes)
     !$ARCH_CTX_ARCHIMATE_STEREOTYPE = ""
-    !if ($archimateStereotype != $ARCHIMATE_DEFAULT_STEREOTYPE)
-        !$ARCH_CTX_ARCHIMATE_STEREOTYPE = $archimate_normalize_entity($archimateStereotype)
-    !elseif ($ARCH_CTX_STEREOTYPE1 != $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
-        !$ARCH_CTX_ARCHIMATE_STEREOTYPE = $archimate_normalize_entity( $ARCH_CTX_STEREOTYPE1 )
-        !$ARCH_CTX_STEREOTYPE1 = $ARCH_CTX_STEREOTYPE2
-        !$ARCH_CTX_STEREOTYPE2 = $ARCH_CTX_STEREOTYPE3
-        !$ARCH_CTX_STEREOTYPE3 = $ARCH_CTX_STEREOTYPE4
-        !$ARCH_CTX_STEREOTYPE4 = $ARCH_CTX_STEREOTYPE5
-        !$ARCH_CTX_STEREOTYPE5 = $ARCH_CTX_STEREOTYPE6
-        !$ARCH_CTX_STEREOTYPE6 = $ARCH_CTX_STEREOTYPE7
-        !$ARCH_CTX_STEREOTYPE7 = $ARCH_CTX_STEREOTYPE8
-        !$ARCH_CTX_STEREOTYPE8 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !if ($entity != "")
+        !$ARCH_CTX_ARCHIMATE_STEREOTYPE = $archimate_normalize_entity($entity)
     !endif
     !$effectiveStereotype = $ARCH_CTX_ARCHIMATE_STEREOTYPE
     !if (($effectiveStereotype == "") && ($shape != ""))
@@ -2400,7 +2394,32 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !$ARCH_CTX_STEREOTYPE8 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
 !endprocedure
 !function $archimate_styling_stereotypes()
-    !return "<<" + $ARCH_CTX_STEREOTYPE1 + ">>" + "<<" + $ARCH_CTX_STEREOTYPE2 + ">>" + "<<" + $ARCH_CTX_STEREOTYPE3 + ">>" + "<<" + $ARCH_CTX_STEREOTYPE4 + ">>" + "<<" + $ARCH_CTX_STEREOTYPE5 + ">>" + "<<" + $ARCH_CTX_STEREOTYPE6 + ">>" + "<<" + $ARCH_CTX_STEREOTYPE7 + ">>" + "<<" + $ARCH_CTX_STEREOTYPE8 + ">>"
+    !$result = ""
+    !if ($ARCH_CTX_STEREOTYPE1 != $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
+        !$result = $result + "<<" + $ARCH_CTX_STEREOTYPE1 + ">> "
+    !endif
+    !if ($ARCH_CTX_STEREOTYPE2 != $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
+        !$result = $result + "<<" + $ARCH_CTX_STEREOTYPE2 + ">> "
+    !endif
+    !if ($ARCH_CTX_STEREOTYPE3 != $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
+        !$result = $result + "<<" + $ARCH_CTX_STEREOTYPE3 + ">> "
+    !endif
+    !if ($ARCH_CTX_STEREOTYPE4 != $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
+        !$result = $result + "<<" + $ARCH_CTX_STEREOTYPE4 + ">> "
+    !endif
+    !if ($ARCH_CTX_STEREOTYPE5 != $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
+        !$result = $result + "<<" + $ARCH_CTX_STEREOTYPE5 + ">> "
+    !endif
+    !if ($ARCH_CTX_STEREOTYPE6 != $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
+        !$result = $result + "<<" + $ARCH_CTX_STEREOTYPE6 + ">> "
+    !endif
+    !if ($ARCH_CTX_STEREOTYPE7 != $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
+        !$result = $result + "<<" + $ARCH_CTX_STEREOTYPE7 + ">> "
+    !endif
+    !if ($ARCH_CTX_STEREOTYPE8 != $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
+        !$result = $result + "<<" + $ARCH_CTX_STEREOTYPE8 + ">> "
+    !endif
+    !return $result
 !endfunction
 !function $archimate_layer_stereotype($layer)
     !if ($layer == "")
@@ -2417,8 +2436,11 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
         Trigger_Internal_Error( $caller + " is an internal shape. Use ArchElement() with the required 'shape'" ) 
     !endif
 !endprocedure
-!unquoted procedure ArchElement( $alias, $label, $stylingStereotypes=$ARCHIMATE_DEFAULT_STYLING_STEREOTYPE, $archimateStereotype=$ARCHIMATE_DEFAULT_STEREOTYPE, $shape="", $layer="" )
-    Archimate_Build_Context( $label, $stylingStereotypes, $archimateStereotype, $shape, $layer )
+!unquoted procedure ArchElement( $alias, $label, $shape="", $layer="", $stylingStereotypes=$ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
+    _ArchElement( $alias, $label, $shape, $layer, $stylingStereotypes)
+!endprocedure
+!unquoted procedure _ArchElement( $alias, $label, $shape="", $layer="", $stylingStereotypes=$ARCHIMATE_DEFAULT_STYLING_STEREOTYPE, $entity="")
+    Archimate_Build_Context( $label, $shape, $layer, $stylingStereotypes, $entity)
     !$previousAllowShapeRender = $ARCH_ALLOW_SHAPE_RENDER 
     !$ARCH_ALLOW_SHAPE_RENDER = %true()
     !if ($ARCH_CTX_SHAPE == "actor")
@@ -2464,9 +2486,9 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !function $Archimate_In_Composite()
     !return $ARCH_CTX_COUNT > 0
 !endfunction
-!procedure ArchComposite( $alias, $label, $containerShape="package", $layer="")
+!procedure ArchComposite( $alias, $label, $containerShape=$ARCHIMATE_DEFAULT_COMPOSITE_SHAPE, $layer="", $stylingStereotypes=$ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
     Archimate_Composite_Open()
-    ArchElement($alias, $label, $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE, $ARCHIMATE_DEFAULT_STEREOTYPE, $containerShape, $layer ) 
+    _ArchElement($alias, $label, $containerShape, $layer, $stylingStereotypes, "")
     Archimate_Composite_Close()
 !endprocedure
 !procedure EndArchComposite() 
