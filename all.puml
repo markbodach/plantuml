@@ -1,9 +1,9 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-09 15:49:49 EST
-' Build Commit Hash: 16f1ce4fc00d1a50d33a3ffaec4793f01cdbef87
-' Build Commit Comment: Stereotype 8 refactor v12
+' Generated on: 2026-12-10 10:49:34 EST
+' Build Commit Hash: 5e16c9ab25f941f29a8ef8f19bef2cfe08163e97
+' Build Commit Comment: title refactor v1
 ' ========================================================
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
@@ -2633,6 +2633,26 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !global $BORDER_3 ?= 3
 !global $BORDER_4 ?= 4
 !global $BORDER_5 ?= 5
+!global $BORDER_LINE_MICRO_XS ?= "1-5"
+!global $BORDER_LINE_MICRO_SM ?= "1-4"
+!global $BORDER_LINE_MICRO_MD ?= "1-3"
+!global $BORDER_LINE_MICRO_LG ?= "2-3"
+!global $BORDER_LINE_MICRO_XL ?= "3-2"
+!global $BORDER_LINE_DASH_XS ?= "2"
+!global $BORDER_LINE_DASH_SM ?= "4"
+!global $BORDER_LINE_DASH_MD ?= "6"
+!global $BORDER_LINE_DASH_LG ?= "8"
+!global $BORDER_LINE_DASH_XL ?= "10"
+!global $BORDER_LINE_SPACED_XS ?= "4-2"
+!global $BORDER_LINE_SPACED_SM ?= "6-2"
+!global $BORDER_LINE_SPACED_MD ?= "8-3"
+!global $BORDER_LINE_SPACED_LG ?= "10-3"
+!global $BORDER_LINE_SPACED_XL ?= "12-4"
+!global $BORDER_LINE_DOT_XS ?= "2-8"
+!global $BORDER_LINE_DOT_SM ?= "4-8"
+!global $BORDER_LINE_DOT_MD ?= "6-8"
+!global $BORDER_LINE_DOT_LG ?= "8-6"
+!global $BORDER_LINE_DOT_XL ?= "10-5"
 !endprocedure
 !procedure Load_Lib_Theme_StdLib_Corners()
 !global $ROUND_SHARP ?= 1
@@ -2924,6 +2944,26 @@ Inherit_If("SIZE_LINE_TITLE", "SIZE_LINE")
 .roundedCircle {
     RoundCorner $ROUND_CIRCLE
 }
+.lineMicroXS { LineStyle $BORDER_LINE_MICRO_XS }
+.lineMicroSM { LineStyle $BORDER_LINE_MICRO_SM }
+.lineMicroMD { LineStyle $BORDER_LINE_MICRO_MD }
+.lineMicroLG { LineStyle $BORDER_LINE_MICRO_LG }
+.lineMicroXL { LineStyle $BORDER_LINE_MICRO_XL }
+.lineDashXS  { LineStyle $BORDER_LINE_DASH_XS }
+.lineDashSM  { LineStyle $BORDER_LINE_DASH_SM }
+.lineDashMD  { LineStyle $BORDER_LINE_DASH_MD }
+.lineDashLG  { LineStyle $BORDER_LINE_DASH_LG }
+.lineDashXL  { LineStyle $BORDER_LINE_DASH_XL } 
+.lineSpacedXS { LineStyle $BORDER_LINE_SPACED_XS }
+.lineSpacedSM { LineStyle $BORDER_LINE_SPACED_SM }
+.lineSpacedMD { LineStyle $BORDER_LINE_SPACED_MD }
+.lineSpacedLG { LineStyle $BORDER_LINE_SPACED_LG }
+.lineSpacedXL { LineStyle $BORDER_LINE_SPACED_XL }
+.lineDotXS { LineStyle $BORDER_LINE_DOT_XS }
+.lineDotSM { LineStyle $BORDER_LINE_DOT_SM }
+.lineDotMD { LineStyle $BORDER_LINE_DOT_MD }
+.lineDotLG { LineStyle $BORDER_LINE_DOT_LG }
+.lineDotXL { LineStyle $BORDER_LINE_DOT_XL }
 .shadow {
     Shadowing true
 }

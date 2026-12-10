@@ -118,6 +118,42 @@
     RoundCorner $ROUND_CIRCLE
 }
 
+' ============================================================================
+' Border Line Styles - Micro
+' ============================================================================
+.lineMicroXS { LineStyle $BORDER_LINE_MICRO_XS }
+.lineMicroSM { LineStyle $BORDER_LINE_MICRO_SM }
+.lineMicroMD { LineStyle $BORDER_LINE_MICRO_MD }
+.lineMicroLG { LineStyle $BORDER_LINE_MICRO_LG }
+.lineMicroXL { LineStyle $BORDER_LINE_MICRO_XL }
+
+' ============================================================================
+' Border Line Styles - Dash
+' ============================================================================
+.lineDashXS  { LineStyle $BORDER_LINE_DASH_XS }
+.lineDashSM  { LineStyle $BORDER_LINE_DASH_SM }
+.lineDashMD  { LineStyle $BORDER_LINE_DASH_MD }
+.lineDashLG  { LineStyle $BORDER_LINE_DASH_LG }
+.lineDashXL  { LineStyle $BORDER_LINE_DASH_XL } 
+
+' ============================================================================
+' Border Line Styles - Spaced
+' ============================================================================
+.lineSpacedXS { LineStyle $BORDER_LINE_SPACED_XS }
+.lineSpacedSM { LineStyle $BORDER_LINE_SPACED_SM }
+.lineSpacedMD { LineStyle $BORDER_LINE_SPACED_MD }
+.lineSpacedLG { LineStyle $BORDER_LINE_SPACED_LG }
+.lineSpacedXL { LineStyle $BORDER_LINE_SPACED_XL }
+
+' ============================================================================
+' Border Line Styles - Dot
+' ============================================================================
+.lineDotXS { LineStyle $BORDER_LINE_DOT_XS }
+.lineDotSM { LineStyle $BORDER_LINE_DOT_SM }
+.lineDotMD { LineStyle $BORDER_LINE_DOT_MD }
+.lineDotLG { LineStyle $BORDER_LINE_DOT_LG }
+.lineDotXL { LineStyle $BORDER_LINE_DOT_XL }
+
 '=========================================================
 ' SHADOWS
 '=========================================================
