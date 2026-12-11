@@ -6,18 +6,84 @@
 ' !$variable_name ?= "variable_value"
 '---------------------------------------------------------
 
-!global $NAME_FONT ?= "Calibri"
-!global $SIZE_FONT ?= 16
-!global $SIZE_FONT_TITLE ?= 18
-!global $SIZE_FONT_LEGEND ?= 11
-!global $SIZE_FONT_ARROW ?= 11
+!global $FONT_NAME ?= "Calibri"
+!global $FONT_SIZE ?= 16
+!global $FONT_SIZE_TITLE ?= 18
+!global $FONT_SIZE_LEGEND ?= 11
+!global $FONT_SIZE_ARROW ?= 11
 
-!global $SIZE_FONT_H ?= $NAME_FONT
-!global $SIZE_FONT_H1 ?= 22
-!global $SIZE_FONT_H2 ?= 20
-!global $SIZE_FONT_H3 ?= 18
-!global $SIZE_FONT_H4 ?= 16
-!global $SIZE_FONT_H5 ?= 14
-!global $SIZE_FONT_H6 ?= 12
+!global $FONT_SIZE_H ?= $FONT_NAME
+!global $FONT_SIZE_H1 ?= 22
+!global $FONT_SIZE_H2 ?= 20
+!global $FONT_SIZE_H3 ?= 18
+!global $FONT_SIZE_H4 ?= 16
+!global $FONT_SIZE_H5 ?= 14
+!global $FONT_SIZE_H6 ?= 12
+
+' ============================================================================
+' Font Defaults
+' ============================================================================
+
+!global $FONT_NAME ?= "Calibri"
+
+!global $FONT_SIZE ?= 16
+
+' ============================================================================
+' Headings - Defaults
+' ============================================================================
+
+!global $HEADING_FONT      ?= $NAME_FONT
+!global $HEADING_FONTSTYLE ?= "bold"
+
+' ============================================================================
+' Heading 1
+' ============================================================================
+
+!global $HEADING_1_FONTSIZE  ?= 22
+!global $HEADING_1_FONT      ?= $HEADING_FONT
+!global $HEADING_1_FONTSTYLE ?= $HEADING_FONTSTYLE
+
+' ============================================================================
+' Heading 2
+' ============================================================================
+
+!global $HEADING_2_FONTSIZE  ?= 20
+!global $HEADING_2_FONT      ?= $HEADING_FONT
+!global $HEADING_2_FONTSTYLE ?= $HEADING_FONTSTYLE
+
+' ============================================================================
+' Heading 3
+' ============================================================================
+
+!global $HEADING_3_FONTSIZE  ?= 18
+!global $HEADING_3_FONT      ?= $HEADING_FONT
+!global $HEADING_3_FONTSTYLE ?= $HEADING_FONTSTYLE
+
+' ============================================================================
+' Heading 4
+' ============================================================================
+
+!global $HEADING_4_FONTSIZE  ?= 16
+!global $HEADING_4_FONT      ?= $HEADING_FONT
+!global $HEADING_4_FONTSTYLE ?= $HEADING_FONTSTYLE
+
+' ============================================================================
+' Heading 5
+' ============================================================================
+
+!global $HEADING_5_FONTSIZE  ?= 14
+!global $HEADING_5_FONT      ?= $HEADING_FONT
+!global $HEADING_5_FONTSTYLE ?= $HEADING_FONTSTYLE
+
+' ============================================================================
+' Heading 6
+' ============================================================================
+
+!global $HEADING_6_FONTSIZE  ?= 12
+!global $HEADING_6_FONT      ?= $HEADING_FONT
+!global $HEADING_6_FONTSTYLE ?= $HEADING_FONTSTYLE
+
+
+
 
 !endprocedure

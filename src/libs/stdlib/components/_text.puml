@@ -368,3 +368,85 @@
     !return $label
 !endfunction
 
+
+!function $has_tag($label, $tagName)
+    !return (%strpos(%lower($label), "<" + %lower($tagName) + ">") >= 0) || (%strpos(%lower($label), "<" + %lower($tagName) + " ") >= 0)
+!endfunction
+
+!endfunction
+
+!function $has_font_tag($label)
+    !return $has_tag($label, "font")
+!endfunction
+
+!function $add_tag_lines($label, $tagName, $tagParams="")
+
+    !$tagParams = $trim($tagParams)
+
+    !if ($tagParams != "")
+        !$tagParams = " " + $tagParams
+    !endif
+
+    !$openTag  = "<" + $tagName + $tagParams + ">"
+    !$closeTag = "</" + $tagName + ">"
+
+    !$result = ""
+
+    !while (%strpos($label, "\n") >= 0)
+        !$pos = %strpos($label, "\n")
+        !$line = %substr($label, 0, $pos)
+        !$result = $result + $openTag + $line + $closeTag + "\n"
+
+        ' Remove everything through the newline character
+        !$label = %substr($label, $pos + 1)
+
+    !endwhile
+
+    ' Always process the remaining text, even if empty
+    !$result = $result + $openTag + $label + $closeTag
+    !return $result
+!endfunction
+
+
+!function $add_bold_tag($label)
+    !return $add_tag_lines($label, "b")
+!endfunction
+
+!function $add_italic_tag($label)
+    !return $add_tag_lines($label, "i")
+!endfunction
+
+!function $add_underline_tag($label)
+    !return $add_tag_lines($label, "u")
+!endfunction
+
+!function $add_size_tag($label, $size)
+    !return $add_tag_lines($label, "size", ":" + $size)
+!endfunction
+
+!function $add_back_tag($label, $color)
+    !$color = $resolve_style_color($color)
+    !return $add_tag_lines($label, "back", ":" + $color)
+!endfunction
+
+!function $add_color_tag($label, $color)
+    !$color = $resolve_style_color($color)
+    !return $add_tag_lines($label, "color", ":" + $color)
+!endfunction
+
+
+!function $add_font_size($label, $size)
+    !return $add_tag_lines($label, "font", " size=" + $size)
+!endfunction
+
+!function $add_font_style($label, $fontStyle)
+    !if (%lower($fontStyle) == "bold")
+        !$label = $add_bold_tag($label)
+    !elseif (%lower($fontStyle) == "italic")
+        !$label = $add_italic_tag($label)
+    !elseif (%lower($fontStyle) == "underline")
+        !$label = $add_underline_tag($label)
+    !endif
+    !return $label
+
+!endfunction

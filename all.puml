@@ -1,9 +1,9 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-10 10:49:34 EST
-' Build Commit Hash: 5e16c9ab25f941f29a8ef8f19bef2cfe08163e97
-' Build Commit Comment: title refactor v1
+' Generated on: 2026-12-11 17:51:21 EST
+' Build Commit Hash: 00080d643ac656659b6ac3449202a877fefd31ec
+' Build Commit Comment: borderline refactor v1
 ' ========================================================
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
@@ -911,6 +911,63 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !endif
     !return $label
 !endfunction
+!function $has_tag($label, $tagName)
+    !return (%strpos(%lower($label), "<" + %lower($tagName) + ">") >= 0) || (%strpos(%lower($label), "<" + %lower($tagName) + " ") >= 0)
+!endfunction
+!endfunction
+!function $has_font_tag($label)
+    !return $has_tag($label, "font")
+!endfunction
+!function $add_tag_lines($label, $tagName, $tagParams="")
+    !$tagParams = $trim($tagParams)
+    !if ($tagParams != "")
+        !$tagParams = " " + $tagParams
+    !endif
+    !$openTag  = "<" + $tagName + $tagParams + ">"
+    !$closeTag = "</" + $tagName + ">"
+    !$result = ""
+    !while (%strpos($label, "\n") >= 0)
+        !$pos = %strpos($label, "\n")
+        !$line = %substr($label, 0, $pos)
+        !$result = $result + $openTag + $line + $closeTag + "\n"
+        !$label = %substr($label, $pos + 1)
+    !endwhile
+    !$result = $result + $openTag + $label + $closeTag
+    !return $result
+!endfunction
+!function $add_bold_tag($label)
+    !return $add_tag_lines($label, "b")
+!endfunction
+!function $add_italic_tag($label)
+    !return $add_tag_lines($label, "i")
+!endfunction
+!function $add_underline_tag($label)
+    !return $add_tag_lines($label, "u")
+!endfunction
+!function $add_size_tag($label, $size)
+    !return $add_tag_lines($label, "size", ":" + $size)
+!endfunction
+!function $add_back_tag($label, $color)
+    !$color = $resolve_style_color($color)
+    !return $add_tag_lines($label, "back", ":" + $color)
+!endfunction
+!function $add_color_tag($label, $color)
+    !$color = $resolve_style_color($color)
+    !return $add_tag_lines($label, "color", ":" + $color)
+!endfunction
+!function $add_font_size($label, $size)
+    !return $add_tag_lines($label, "font", " size=" + $size)
+!endfunction
+!function $add_font_style($label, $fontStyle)
+    !if (%lower($fontStyle) == "bold")
+        !$label = $add_bold_tag($label)
+    !elseif (%lower($fontStyle) == "italic")
+        !$label = $add_italic_tag($label)
+    !elseif (%lower($fontStyle) == "underline")
+        !$label = $add_underline_tag($label)
+    !endif
+    !return $label
+!endfunction
 !function $is_hex_digit($c)
   !$c = %upper($c)
   !if %strpos("0123456789ABCDEF", $c) != -1
@@ -1602,6 +1659,61 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     }
     DocumentTitleRel()
 !endprocedure
+!function $heading_underline($color, $length = 6, $size = 10, $character = "▄", $gapSize = 3, $preNL = %true(), $postNL = %true() )
+    !if ($length == 0)
+        !return = ""
+    !endif
+    !$underline = $repeat($character, $length)
+    !$underline = $add_color_tag($underline, $color)
+    !$underline = $add_back_tag($underline, $color)
+    !$underline = $add_size_tag($underline, $size)
+    !if ($gapSize > 0)
+        !$underline = $underline + $add_size_tag(" ", $gapSize) + "\n"
+    !endif
+    !if ( $preNL == %true() )
+        !$underline = "\n" + $underline
+    !endif
+    !if ( $postNL == %true() )
+        !$underline = $underline + "\n"
+    !endif
+    !return $underline
+!endfunction
+!function $add_heading($label, $level)
+    !$fontSize = $resolve_variable_safe("$HEADING_" + $level + "_FONTSIZE")
+    !$font = $resolve_variable_safe( "$HEADING_" + $level + "_FONT", $HEADING_FONT )
+    !$fontStyle = $resolve_variable_safe( "$HEADING_" + $level + "_FONTSTYLE", $HEADING_FONTSTYLE )
+    !$label = $add_font_tag($label, $font)
+    !$label = $add_font_size($label, $fontSize)
+    !$label = $add_font_style($label, $fontStyle)
+    !return $label
+!endfunction
+!function $add_heading($label, $font, $fontSize, $fontStyle)
+    !$label = $add_font_tag($label, $font)
+    !$label = $add_font_size($label, $fontSize)
+    !$label = $add_font_style($label, $fontStyle)
+    !return $label
+!endfunction
+!function $add_heading_index($label, $index)
+    !return $add_heading( $label, %get_variable_value("HEADING_" + $index +"_FONT"), %get_variable_value("HEADING_" + $index +"_FONTSIZE"), %get_variable_value("HEADING_" + $index +"_FONTSTYLE") )
+!endfunction
+!function $h1($label)
+    !return $add_heading_index($label, 1)
+!endfunction
+!function $h2($label)
+    !return $add_heading_index($label, 2)
+!endfunction
+!function $h3($label)
+    !return $add_heading_index($label, 3)
+!endfunction
+!function $h4($label)
+    !return $add_heading_index($label, 4)
+!endfunction
+!function $h5($label)
+    !return $add_heading_index($label, 5)
+!endfunction
+!function $h6($label)
+    !return $add_heading_index($label, 6)
+!endfunction
 !procedure DocumentLegendComposite($title)
     card "$title" as DOC_LEGEND <<legend>> {
 !endprocedure
@@ -2185,15 +2297,22 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !endif
 !endprocedure
 !function $archimate_label( $label, $entity)
+    !$style = $ARCH_LABEL_FONTSIZE
+    !$size =  $ARCH_LABEL_FONTSIZE
+    !if ($Archimate_Is_Composite()) 
+        !$style = $ARCH_COMPOSITE_FONTSIZE
+        !$size =  $ARCH_COMPOSITE_FONTSIZE
+    !endif
+    AddFontSize
     !if (%strpos(%lower($label), "<font") < 0)
-        !if ($ARCH_LABEL_FONTSTYLE == "bold")
+        !if ($style == "bold")
             !$label = "<b>" + $label + "</b>"
-        !elseif ($ARCH_LABEL_FONTSTYLE == "italic")
+        !elseif ($style == "italic")
             !$label = "<i>" + $label + "</i>"
-        !elseif ($ARCH_LABEL_FONTSTYLE == "underline")
+        !elseif ($style == "underline")
             !$label = "<u>" + $label + "</u>"
         !endif
-        !$label = "<font size=" + $ARCH_LABEL_FONTSIZE + ">" + $label + "</font>"
+        !$label = "<font size=" + $size + ">" + $label + "</font>"
     !endif
     !if ($Archimate_Is_Composite()) 
         !$label = $pad_left($pad_right($label, 6),2)
@@ -2591,18 +2710,40 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !global $COLOR_SERIES11_DARK ?= "#3E3E3E"
 !endprocedure
 !procedure Load_Lib_Theme_StdLib_Typography()
-!global $NAME_FONT ?= "Calibri"
-!global $SIZE_FONT ?= 16
-!global $SIZE_FONT_TITLE ?= 18
-!global $SIZE_FONT_LEGEND ?= 11
-!global $SIZE_FONT_ARROW ?= 11
-!global $SIZE_FONT_H ?= $NAME_FONT
-!global $SIZE_FONT_H1 ?= 22
-!global $SIZE_FONT_H2 ?= 20
-!global $SIZE_FONT_H3 ?= 18
-!global $SIZE_FONT_H4 ?= 16
-!global $SIZE_FONT_H5 ?= 14
-!global $SIZE_FONT_H6 ?= 12
+!global $FONT_NAME ?= "Calibri"
+!global $FONT_SIZE ?= 16
+!global $FONT_SIZE_TITLE ?= 18
+!global $FONT_SIZE_LEGEND ?= 11
+!global $FONT_SIZE_ARROW ?= 11
+!global $FONT_SIZE_H ?= $FONT_NAME
+!global $FONT_SIZE_H1 ?= 22
+!global $FONT_SIZE_H2 ?= 20
+!global $FONT_SIZE_H3 ?= 18
+!global $FONT_SIZE_H4 ?= 16
+!global $FONT_SIZE_H5 ?= 14
+!global $FONT_SIZE_H6 ?= 12
+!global $FONT_NAME ?= "Calibri"
+!global $FONT_SIZE ?= 16
+!global $HEADING_FONT      ?= $NAME_FONT
+!global $HEADING_FONTSTYLE ?= "bold"
+!global $HEADING_1_FONTSIZE  ?= 22
+!global $HEADING_1_FONT      ?= $HEADING_FONT
+!global $HEADING_1_FONTSTYLE ?= $HEADING_FONTSTYLE
+!global $HEADING_2_FONTSIZE  ?= 20
+!global $HEADING_2_FONT      ?= $HEADING_FONT
+!global $HEADING_2_FONTSTYLE ?= $HEADING_FONTSTYLE
+!global $HEADING_3_FONTSIZE  ?= 18
+!global $HEADING_3_FONT      ?= $HEADING_FONT
+!global $HEADING_3_FONTSTYLE ?= $HEADING_FONTSTYLE
+!global $HEADING_4_FONTSIZE  ?= 16
+!global $HEADING_4_FONT      ?= $HEADING_FONT
+!global $HEADING_4_FONTSTYLE ?= $HEADING_FONTSTYLE
+!global $HEADING_5_FONTSIZE  ?= 14
+!global $HEADING_5_FONT      ?= $HEADING_FONT
+!global $HEADING_5_FONTSTYLE ?= $HEADING_FONTSTYLE
+!global $HEADING_6_FONTSIZE  ?= 12
+!global $HEADING_6_FONT      ?= $HEADING_FONT
+!global $HEADING_6_FONTSTYLE ?= $HEADING_FONTSTYLE
 !endprocedure
 !procedure Load_Lib_Theme_StdLib_Spacing()
 !global $SPACING_UNIT_ENABLED ?= %true()
@@ -2643,11 +2784,11 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !global $BORDER_LINE_DASH_MD ?= "6"
 !global $BORDER_LINE_DASH_LG ?= "8"
 !global $BORDER_LINE_DASH_XL ?= "10"
-!global $BORDER_LINE_SPACED_XS ?= "4-2"
-!global $BORDER_LINE_SPACED_SM ?= "6-2"
-!global $BORDER_LINE_SPACED_MD ?= "8-3"
-!global $BORDER_LINE_SPACED_LG ?= "10-3"
-!global $BORDER_LINE_SPACED_XL ?= "12-4"
+!global $BORDER_LINE_SPACED_XS ?= "4-3"
+!global $BORDER_LINE_SPACED_SM ?= "6-5"
+!global $BORDER_LINE_SPACED_MD ?= "8-6"
+!global $BORDER_LINE_SPACED_LG ?= "11-8"
+!global $BORDER_LINE_SPACED_XL ?= "13-10"
 !global $BORDER_LINE_DOT_XS ?= "2-8"
 !global $BORDER_LINE_DOT_SM ?= "4-8"
 !global $BORDER_LINE_DOT_MD ?= "6-8"
@@ -2752,14 +2893,16 @@ Inherit_If("SIZE_LINE_TITLE", "SIZE_LINE")
 !endprocedure
 !procedure Load_Lib_Theme_Archimate_Fonts()
     !global $ARCH_DEFAULT_BACKGROUND = $COLOR_BACKGROUND
-    !global $ARCH_DEFAULT_FONT ?= $NAME_FONT
-    !global $ARCH_DEFAULT_FONTSIZE ?= $SIZE_FONT
-    !global $ARCH_TYPE_FONTSIZE ?= $SIZE_FONT - 3
+    !global $ARCH_DEFAULT_FONT ?= $FONT_NAME
+    !global $ARCH_DEFAULT_FONTSIZE ?= $FONT_SIZE
+    !global $ARCH_TYPE_FONTSIZE ?= $FONT_SIZE - 3
     !global $ARCH_TYPE_FONTSTYLE ?= "italic"
     !global $ARCH_LABEL_FONTSTYLE ?= "bold"
     !global $ARCH_LABEL_FONTSIZE ?= $ARCH_DEFAULT_FONTSIZE
-    !global $ARCH_RELATIONSHIP_FONTSIZE ?= $SIZE_FONT_ARROW
-    !global $ARCH_TECHNOLOGY_TYPE_FONTSIZE ?= $SIZE_FONT_LEGEND
+    !global $ARCH_COMPOSITE_LABEL_FONTSTYLE ?= "bold"
+    !global $ARCH_COMPOSITE_FONTSIZE ?= $ARCH_DEFAULT_FONTSIZE + 2
+    !global $ARCH_RELATIONSHIP_FONTSIZE ?= $FONT_SIZE_ARROW
+    !global $ARCH_TECHNOLOGY_TYPE_FONTSIZE ?= $FONT_SIZE_LEGEND
     !global $ARCHIMATE_TYPE_IN_LABEL_PREFIX ?= "("
     !global $ARCHIMATE_TYPE_IN_LABEL_SUFFIX ?= ")"
 !endprocedure
@@ -3207,6 +3350,40 @@ Inherit_If("SIZE_LINE_TITLE", "SIZE_LINE")
 }
 </style>
 !endprocedure
+!procedure Write_Lib_Style_Stdlib_Typography()
+<style>
+.h1 {
+    FontName $HEADING_1_FONT
+    FontSize $HEADING_1_FONTSIZE
+    FontStyle $HEADING_1_FONTSTYLE
+}
+.h2 {
+    FontName $HEADING_2_FONT
+    FontSize $HEADING_2_FONTSIZE
+    FontStyle $HEADING_2_FONTSTYLE
+}
+.h3 {
+    FontName $HEADING_3_FONT
+    FontSize $HEADING_3_FONTSIZE
+    FontStyle $HEADING_3_FONTSTYLE
+}
+.h4 {
+    FontName $HEADING_4_FONT
+    FontSize $HEADING_4_FONTSIZE
+    FontStyle $HEADING_4_FONTSTYLE
+}
+.h5 {
+    FontName $HEADING_5_FONT
+    FontSize $HEADING_5_FONTSIZE
+    FontStyle $HEADING_5_FONTSTYLE
+}
+.h6 {
+    FontName $HEADING_6_FONT
+    FontSize $HEADING_6_FONTSIZE
+    FontStyle $HEADING_6_FONTSTYLE
+}
+</style>
+!endprocedure
 !procedure Write_Lib_Style_Stdlib_Title()
 !$tBackgroundColor = $resolve_style_color($COLOR_BACKGROUND_TITLE)
 !$tFontColor = $resolve_style_color($COLOR_FONT_TITLE, $COLOR_BACKGROUND_TITLE, $COLOR_BACKGROUND, $COLOR_BODY )
@@ -3214,7 +3391,7 @@ Inherit_If("SIZE_LINE_TITLE", "SIZE_LINE")
 title {
     BackgroundColor $tBackgroundColor
     HorizontalAlignment $ALIGNMENT_HORIZONTAL_TITLE
-    FontSize $SIZE_FONT_TITLE
+    FontSize $FONT_SIZE_TITLE
     FontColor $tFontColor
     FontStyle $STYLE_FONT_TITLE
     LineColor $tBackgroundColor
@@ -3226,7 +3403,7 @@ title {
 .title {
     BackgroundColor $tBackgroundColor
     HorizontalAlignment $ALIGNMENT_HORIZONTAL_TITLE
-    FontSize $SIZE_FONT_TITLE
+    FontSize $FONT_SIZE_TITLE
     FontColor $tFontColor
     FontStyle $STYLE_FONT_TITLE
     LineColor $tBackgroundColor
@@ -3514,6 +3691,7 @@ component {
     Write_Lib_Style_Stdlib_Card()
     Write_Lib_Style_Stdlib_Panel()
     Write_Lib_Style_Stdlib_Containers()
+    Write_Lib_Style_Stdlib_Typography()
     Write_Lib_Style_Stdlib_Title()
     Write_Lib_Style_Stdlib_Element()
     Write_Lib_Style_Stdlib_Component()

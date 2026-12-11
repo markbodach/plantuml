@@ -9,6 +9,7 @@
 !include _panel.puml
 !include _containers.puml
 
+!include _typography.puml
 !include _title.puml
 !include _element.puml
 !include _component.puml
@@ -29,6 +30,7 @@
     Write_Lib_Style_Stdlib_Panel()
     Write_Lib_Style_Stdlib_Containers()
 
+    Write_Lib_Style_Stdlib_Typography()
     Write_Lib_Style_Stdlib_Title()
     Write_Lib_Style_Stdlib_Element()
     Write_Lib_Style_Stdlib_Component()

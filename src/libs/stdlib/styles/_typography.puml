@@ -1,0 +1,42 @@
+
+!procedure Write_Lib_Style_Stdlib_Typography()
+
+<style>
+.h1 {
+    FontName $HEADING_1_FONT
+    FontSize $HEADING_1_FONTSIZE
+    FontStyle $HEADING_1_FONTSTYLE
+}
+
+.h2 {
+    FontName $HEADING_2_FONT
+    FontSize $HEADING_2_FONTSIZE
+    FontStyle $HEADING_2_FONTSTYLE
+}
+
+.h3 {
+    FontName $HEADING_3_FONT
+    FontSize $HEADING_3_FONTSIZE
+    FontStyle $HEADING_3_FONTSTYLE
+}
+
+.h4 {
+    FontName $HEADING_4_FONT
+    FontSize $HEADING_4_FONTSIZE
+    FontStyle $HEADING_4_FONTSTYLE
+}
+
+.h5 {
+    FontName $HEADING_5_FONT
+    FontSize $HEADING_5_FONTSIZE
+    FontStyle $HEADING_5_FONTSTYLE
+}
+
+.h6 {
+    FontName $HEADING_6_FONT
+    FontSize $HEADING_6_FONTSIZE
+    FontStyle $HEADING_6_FONTSTYLE
+}
+</style>
+
+!endprocedure

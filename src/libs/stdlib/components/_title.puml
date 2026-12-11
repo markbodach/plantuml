@@ -22,5 +22,82 @@
 !endprocedure
 
 
+!function $heading_underline($color, $length = 6, $size = 10, $character = "▄", $gapSize = 3, $preNL = %true(), $postNL = %true() )
+    !if ($length == 0)
+        !return = ""
+    !endif
+    !$underline = $repeat($character, $length)
+
+    !$underline = $add_color_tag($underline, $color)
+    !$underline = $add_back_tag($underline, $color)
+    !$underline = $add_size_tag($underline, $size)
+
+    !if ($gapSize > 0)
+        !$underline = $underline + $add_size_tag(" ", $gapSize) + "\n"
+    !endif
+
+    !if ( $preNL == %true() )
+        !$underline = "\n" + $underline
+    !endif
+
+    !if ( $postNL == %true() )
+        !$underline = $underline + "\n"
+    !endif
+    !return $underline
+
+!endfunction
 
 
+!function $add_heading($label, $level)
+
+    !$fontSize = $resolve_variable_safe("$HEADING_" + $level + "_FONTSIZE")
+    !$font = $resolve_variable_safe( "$HEADING_" + $level + "_FONT", $HEADING_FONT )
+    !$fontStyle = $resolve_variable_safe( "$HEADING_" + $level + "_FONTSTYLE", $HEADING_FONTSTYLE )
+
+    !$label = $add_font_tag($label, $font)
+    !$label = $add_font_size($label, $fontSize)
+
+    !$label = $add_font_style($label, $fontStyle)
+    
+    !return $label
+
+!endfunction
+
+!function $add_heading($label, $font, $fontSize, $fontStyle)
+
+    !$label = $add_font_tag($label, $font)
+    !$label = $add_font_size($label, $fontSize)
+    !$label = $add_font_style($label, $fontStyle)
+
+    !return $label
+
+!endfunction
+
+!function $add_heading_index($label, $index)
+    !return $add_heading( $label, %get_variable_value("HEADING_" + $index +"_FONT"), %get_variable_value("HEADING_" + $index +"_FONTSIZE"), %get_variable_value("HEADING_" + $index +"_FONTSTYLE") )
+!endfunction
+
+
+!function $h1($label)
+    !return $add_heading_index($label, 1)
+!endfunction
+
+!function $h2($label)
+    !return $add_heading_index($label, 2)
+!endfunction
+
+!function $h3($label)
+    !return $add_heading_index($label, 3)
+!endfunction
+
+!function $h4($label)
+    !return $add_heading_index($label, 4)
+!endfunction
+
+!function $h5($label)
+    !return $add_heading_index($label, 5)
+!endfunction
+
+!function $h6($label)
+    !return $add_heading_index($label, 6)
+!endfunction

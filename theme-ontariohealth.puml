@@ -1,9 +1,9 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Theme: ontariohealth
-' Generated on: 2026-12-10 10:49:34 EST
-' Build Commit Hash: 5e16c9ab25f941f29a8ef8f19bef2cfe08163e97
-' Build Commit Comment: title refactor v1
+' Generated on: 2026-12-11 17:51:21 EST
+' Build Commit Hash: 00080d643ac656659b6ac3449202a877fefd31ec
+' Build Commit Comment: borderline refactor v1
 ' ========================================================
 !global $OH_THEME_NAME = "OntarioHealth"
 !global $COLOR_OH_LABEL ?= "#4D4D4D"
@@ -13,7 +13,7 @@
 !global $COLOR_OH_PRIMARY_DARK ?= "#023451"
 !global $COLOR_OH_WARNING ?= "#FCAF17"
 !global $COLOR_OH_WARNING_LIGHT ?= "#EFB243"
-!$COLOR_OH_WARNING_DARK ?= "#FFFAEB"
+!global $COLOR_OH_WARNING_DARK ?= "#FFFAEB"
 !global $COLOR_OH_SUCCESS ?= "#118847"
 !global $COLOR_OH_SUCCESS_LIGHT ?= "#EAF5EA"
 !global $COLOR_OH_SUCCESS_DARK ?= "#0F7C41"
@@ -117,6 +117,24 @@
 !global $COLOR_OH_BACKGROUND_TITLE ?= "PRIMARY_DARK"
 !global $COLOR_OH_FONT_TITLE ?= "AUTO"
 !global $COLOR_OH_LINE_TITLE ?= "CURRENT" 
+!function $h1($label, $underlineColor = "COLOR_OH_ACCENT_YELLOW")
+    !return $add_heading_index($label, 1) + $heading_underline($underlineColor)
+!endfunction
+!function $h2($label, $underlineColor = "COLOR_OH_ACCENT_TEAL")
+    !return $add_heading_index($label, 2) + $heading_underline($underlineColor)
+!endfunction
+!function $h3($label, $underlineColor = "COLOR_OH_ACCENT_TEAL")
+    !return $add_heading_index($label, 3) + $heading_underline($underlineColor)
+!endfunction
+!function $h4($label, $underlineColor = "COLOR_OH_ACCENT_GREEN")
+    !return $add_heading_index($label, 4) + $heading_underline($underlineColor)
+!endfunction
+!function $h5($label, $underlineColor = "COLOR_OH_ACCENT_BLUE_DARK")
+    !return $add_heading_index($label, 5) + $heading_underline($underlineColor)
+!endfunction
+!function $h6($label, $underlineColor = "COLOR_OH_ACCENT_BLUE_DARK")
+    !return $add_heading_index($label, 6) + $heading_underline($underlineColor)
+!endfunction
 !procedure Load_Theme_OntarioHealth_Colors()
     Apply_If("COLOR_PRIMARY",         "COLOR_OH_PRIMARY")
     Apply_If("COLOR_PRIMARY_LIGHT",   "COLOR_OH_PRIMARY_LIGHT")

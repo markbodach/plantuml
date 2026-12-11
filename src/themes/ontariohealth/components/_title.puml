@@ -1,3 +1,26 @@
 
 
 
+!function $h1($label, $underlineColor = "COLOR_OH_ACCENT_YELLOW")
+    !return $add_heading_index($label, 1) + $heading_underline($underlineColor)
+!endfunction
+
+!function $h2($label, $underlineColor = "COLOR_OH_ACCENT_TEAL")
+    !return $add_heading_index($label, 2) + $heading_underline($underlineColor)
+!endfunction
+
+!function $h3($label, $underlineColor = "COLOR_OH_ACCENT_TEAL")
+    !return $add_heading_index($label, 3) + $heading_underline($underlineColor)
+!endfunction
+
+!function $h4($label, $underlineColor = "COLOR_OH_ACCENT_GREEN")
+    !return $add_heading_index($label, 4) + $heading_underline($underlineColor)
+!endfunction
+
+!function $h5($label, $underlineColor = "COLOR_OH_ACCENT_BLUE_DARK")
+    !return $add_heading_index($label, 5) + $heading_underline($underlineColor)
+!endfunction
+
+!function $h6($label, $underlineColor = "COLOR_OH_ACCENT_BLUE_DARK")
+    !return $add_heading_index($label, 6) + $heading_underline($underlineColor)
+!endfunction

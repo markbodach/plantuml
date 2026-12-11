@@ -1,6 +1,3 @@
-'---------------------------------------------------------
-' Title Styles
-'---------------------------------------------------------
 
 !procedure Write_Lib_Style_Stdlib_Title()
 
@@ -11,7 +8,7 @@
 title {
     BackgroundColor $tBackgroundColor
     HorizontalAlignment $ALIGNMENT_HORIZONTAL_TITLE
-    FontSize $SIZE_FONT_TITLE
+    FontSize $FONT_SIZE_TITLE
     FontColor $tFontColor
     FontStyle $STYLE_FONT_TITLE
     LineColor $tBackgroundColor
@@ -26,7 +23,7 @@ title {
 .title {
     BackgroundColor $tBackgroundColor
     HorizontalAlignment $ALIGNMENT_HORIZONTAL_TITLE
-    FontSize $SIZE_FONT_TITLE
+    FontSize $FONT_SIZE_TITLE
     FontColor $tFontColor
     FontStyle $STYLE_FONT_TITLE
     LineColor $tBackgroundColor

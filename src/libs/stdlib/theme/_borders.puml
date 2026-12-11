@@ -41,11 +41,11 @@
 ' Border Line Styles - Spaced
 ' ============================================================================
 
-!global $BORDER_LINE_SPACED_XS ?= "4-2"
-!global $BORDER_LINE_SPACED_SM ?= "6-2"
-!global $BORDER_LINE_SPACED_MD ?= "8-3"
-!global $BORDER_LINE_SPACED_LG ?= "10-3"
-!global $BORDER_LINE_SPACED_XL ?= "12-4"
+!global $BORDER_LINE_SPACED_XS ?= "4-3"
+!global $BORDER_LINE_SPACED_SM ?= "6-5"
+!global $BORDER_LINE_SPACED_MD ?= "8-6"
+!global $BORDER_LINE_SPACED_LG ?= "11-8"
+!global $BORDER_LINE_SPACED_XL ?= "13-10"
 
 ' ============================================================================
 ' Border Line Styles - Dot

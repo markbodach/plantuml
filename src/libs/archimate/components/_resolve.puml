@@ -1,15 +1,22 @@
 !function $archimate_label( $label, $entity)
 
-    
+    !$style = $ARCH_LABEL_FONTSIZE
+    !$size =  $ARCH_LABEL_FONTSIZE
+    !if ($Archimate_Is_Composite()) 
+        !$style = $ARCH_COMPOSITE_FONTSIZE
+        !$size =  $ARCH_COMPOSITE_FONTSIZE
+    !endif
+    AddFontSize
     !if (%strpos(%lower($label), "<font") < 0)
-        !if ($ARCH_LABEL_FONTSTYLE == "bold")
+        !if ($style == "bold")
             !$label = "<b>" + $label + "</b>"
-        !elseif ($ARCH_LABEL_FONTSTYLE == "italic")
+        !elseif ($style == "italic")
             !$label = "<i>" + $label + "</i>"
-        !elseif ($ARCH_LABEL_FONTSTYLE == "underline")
+        !elseif ($style == "underline")
             !$label = "<u>" + $label + "</u>"
         !endif
-        !$label = "<font size=" + $ARCH_LABEL_FONTSIZE + ">" + $label + "</font>"
+
+        !$label = "<font size=" + $size + ">" + $label + "</font>"
     !endif
 
     !if ($Archimate_Is_Composite()) 

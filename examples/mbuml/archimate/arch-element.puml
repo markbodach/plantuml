@@ -3,7 +3,7 @@ skinparam shadowing false
 skinparam linetype ortho
 skinparam defaultTextAlignment center
 
-!$SIZE_FONT_TITLE = 18
+!$FONT_SIZE_TITLE = 18
 !$ARCH_DEFAULT_FONTSIZE = 16
    
 !$SKINPARAM_ENABLED = %false()
@@ -27,7 +27,7 @@ Load_Lib_All()
 
 left to right direction
 
-title "It finally works 2 [" + $ARCH_DEFAULT_FONTSIZE + ", " + $SIZE_FONT + "]"
+title "It finally works 2 [" + $ARCH_DEFAULT_FONTSIZE + ", " + $FONT_SIZE + "]"
 
 'rectangle "<$business-role-svg>" 
 'rectangle "<$business-role>" 

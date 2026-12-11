@@ -7,7 +7,7 @@ skinparam defaultTextAlignment center
 !$RANK_SEP = 2
 
 !global $DOC_WIDTH ?= 1350
-!$SIZE_FONT_TITLE = 18
+!$FONT_SIZE_TITLE = 18
 !$ARCH_DEFAULT_FONTSIZE = 20
    
 !$SKINPARAM_ENABLED = %true()

@@ -2591,18 +2591,18 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !global $COLOR_SERIES11_DARK ?= "#3E3E3E"
 !endprocedure
 !procedure Load_Lib_Theme_StdLib_Typography()
-!global $NAME_FONT ?= "Calibri"
-!global $SIZE_FONT ?= 16
-!global $SIZE_FONT_TITLE ?= 18
-!global $SIZE_FONT_LEGEND ?= 11
-!global $SIZE_FONT_ARROW ?= 11
-!global $SIZE_FONT_H ?= $NAME_FONT
-!global $SIZE_FONT_H1 ?= 22
-!global $SIZE_FONT_H2 ?= 20
-!global $SIZE_FONT_H3 ?= 18
-!global $SIZE_FONT_H4 ?= 16
-!global $SIZE_FONT_H5 ?= 14
-!global $SIZE_FONT_H6 ?= 12
+!global $FONT_NAME ?= "Calibri"
+!global $FONT_SIZE ?= 16
+!global $FONT_SIZE_TITLE ?= 18
+!global $FONT_SIZE_LEGEND ?= 11
+!global $FONT_SIZE_ARROW ?= 11
+!global $FONT_SIZE_H ?= $FONT_NAME
+!global $FONT_SIZE_H1 ?= 22
+!global $FONT_SIZE_H2 ?= 20
+!global $FONT_SIZE_H3 ?= 18
+!global $FONT_SIZE_H4 ?= 16
+!global $FONT_SIZE_H5 ?= 14
+!global $FONT_SIZE_H6 ?= 12
 !endprocedure
 !procedure Load_Lib_Theme_StdLib_Spacing()
 !global $SPACING_UNIT_ENABLED ?= %true()
@@ -2732,14 +2732,14 @@ Inherit_If("SIZE_LINE_TITLE", "SIZE_LINE")
 !endprocedure
 !procedure Load_Lib_Theme_Archimate_Fonts()
     !global $ARCH_DEFAULT_BACKGROUND = $COLOR_BACKGROUND
-    !global $ARCH_DEFAULT_FONT ?= $NAME_FONT
-    !global $ARCH_DEFAULT_FONTSIZE ?= $SIZE_FONT
-    !global $ARCH_TYPE_FONTSIZE ?= $SIZE_FONT - 3
+    !global $ARCH_DEFAULT_FONT ?= $FONT_NAME
+    !global $ARCH_DEFAULT_FONTSIZE ?= $FONT_SIZE
+    !global $ARCH_TYPE_FONTSIZE ?= $FONT_SIZE - 3
     !global $ARCH_TYPE_FONTSTYLE ?= "italic"
     !global $ARCH_LABEL_FONTSTYLE ?= "bold"
     !global $ARCH_LABEL_FONTSIZE ?= $ARCH_DEFAULT_FONTSIZE
-    !global $ARCH_RELATIONSHIP_FONTSIZE ?= $SIZE_FONT_ARROW
-    !global $ARCH_TECHNOLOGY_TYPE_FONTSIZE ?= $SIZE_FONT_LEGEND
+    !global $ARCH_RELATIONSHIP_FONTSIZE ?= $FONT_SIZE_ARROW
+    !global $ARCH_TECHNOLOGY_TYPE_FONTSIZE ?= $FONT_SIZE_LEGEND
     !global $ARCHIMATE_TYPE_IN_LABEL_PREFIX ?= "("
     !global $ARCHIMATE_TYPE_IN_LABEL_SUFFIX ?= ")"
 !endprocedure
@@ -3174,7 +3174,7 @@ Inherit_If("SIZE_LINE_TITLE", "SIZE_LINE")
 title {
     BackgroundColor $tBackgroundColor
     HorizontalAlignment $ALIGNMENT_HORIZONTAL_TITLE
-    FontSize $SIZE_FONT_TITLE
+    FontSize $FONT_SIZE_TITLE
     FontColor $tFontColor
     FontStyle $STYLE_FONT_TITLE
     LineColor $tBackgroundColor
@@ -3186,7 +3186,7 @@ title {
 .title {
     BackgroundColor $tBackgroundColor
     HorizontalAlignment $ALIGNMENT_HORIZONTAL_TITLE
-    FontSize $SIZE_FONT_TITLE
+    FontSize $FONT_SIZE_TITLE
     FontColor $tFontColor
     FontStyle $STYLE_FONT_TITLE
     LineColor $tBackgroundColor

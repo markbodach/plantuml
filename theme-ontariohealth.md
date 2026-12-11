@@ -1,7 +1,7 @@
 ========================================================
 Bundle Documentation
 Bundle Name: Theme: ontariohealth
-Generated on: 2026-12-10 10:49:34 EST
+Generated on: 2026-12-11 17:51:21 EST
 ========================================================
 
 ========================================================
@@ -26,11 +26,6 @@ FILE: /c/dev/plantuml/src/themes/ontariohealth/vars/_colors.puml
 ---------------------------------------------------------
 Color Constants
 ---------------------------------------------------------
-$COLOR_OH_BRAND_HOVER ?= "#049A5"
-FOCUS_COLOR ?= "#F2FBFF"
-ACCENT_COLOR ?= "#00B2E3"
-BRIGHT BLUE
-FFFAEB
 ! $COLOR_OH_EMPHASIS ?= "#9333EA"
 ! $COLOR_OH_EMPHASIS_LIGHT ?= $POUND
 ! $COLOR_OH_EMPHASIS_DARK ?= $POUND
