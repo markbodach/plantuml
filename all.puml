@@ -1,9 +1,9 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-11 17:51:21 EST
-' Build Commit Hash: 00080d643ac656659b6ac3449202a877fefd31ec
-' Build Commit Comment: borderline refactor v1
+' Generated on: 2026-12-11 18:58:45 EST
+' Build Commit Hash: dd9815e2048932d76f40a3ce4ad0e0d7c059a141
+' Build Commit Comment: borderline refactor v2
 ' ========================================================
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
@@ -2482,10 +2482,10 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !$ARCH_CTX_STYLE_COMPOSITE = ""
     !if ($Archimate_Is_Composite())
         !$ARCH_CTX_STYLE_LAYER = %lower($ARCH_CTX_LAYER) + "-" + $ARCH_CTX_COUNT
-        !$ARCH_CTX_STYLE_COMPOSITE = "composite-" + $ARCH_CTX_COUNT
-        Archimate_Add_Styling_Stereotype( "composite", "Generated Composite Marker" )
-        Archimate_Add_Styling_Stereotype( $ARCH_CTX_STYLE_LAYER, "Generated Composite Layer Style" )
-        Archimate_Add_Styling_Stereotype( $ARCH_CTX_STYLE_COMPOSITE, "Generated Composite Instance Style" )
+        !$ARCH_CTX_STYLE_COMPOSITE = "container-" + $ARCH_CTX_COUNT
+        Archimate_Add_Styling_Stereotype( "container", "Generated Container Marker" )
+        Archimate_Add_Styling_Stereotype( $ARCH_CTX_STYLE_LAYER, "Generated Container Layer Style" )
+        Archimate_Add_Styling_Stereotype( $ARCH_CTX_STYLE_COMPOSITE, "Generated Container Instance Style" )
     !endif
     !$ARCH_CTX_SHAPE = $archimate_resolve_shape( $ARCH_CTX_BASEENTITY, $shape )
     !$ARCH_CTX_SPRITE = $archimate_resolve_sprite( $ARCH_CTX_ENTITY )
@@ -3769,12 +3769,12 @@ $shape {
     !$Fg = $resolve_style_color("AUTO", $Bg)
     !$Lc = $first_defined($resolve_style_color($borderColor), $Fg )
     $layer {
-        .composite {
+        .container {
             For_Each_Archimate_Shape_Style($Bg, $Fg, $Lc)
         }
     }
     !if ( ($ARCHIMATE_DEFAULT_LAYER != "") && (%lower($ARCHIMATE_DEFAULT_LAYER) == $layerName) )
-        .composite {
+        .container {
             For_Each_Archimate_Shape_Style($Bg, $Fg, $Lc)
         }
     !endif
@@ -3791,16 +3791,16 @@ $shape {
     Write_Style_Archimate_Composite_By_Layer("other")
 </style>
 <style>
-    .composite {
+    .container {
         Shadowing true
     }
-    .composite-1 {
+    .container-1 {
         LineThickness 5
     }
-    .composite-2 {
+    .container-2 {
         LineThickness 3
     }
-    .composite-3 {
+    .container-3 {
         LineThickness 2
     }
 </style>
