@@ -3,8 +3,11 @@
 !function $archimate_shape_from_base_entity($entity)
 
     !$s = $archimate_normalize_entity($entity)
+    
+    !if ($archimate_is_supported_shape($s) == %true)
+        !return $s
 
-    !if ($s == "actor")
+    !elseif ($s == "actor")
         !return "actor"
 
     !elseif ($s == "role")
@@ -74,6 +77,7 @@
         !return "process"
 
     !endif
+
 
     !return "rectangle"
 
@@ -269,6 +273,36 @@
         circle "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $archimate_styling_stereotypes() {
     !else
         circle "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $archimate_styling_stereotypes() 
+    !endif
+
+!endprocedure
+
+
+!unquoted procedure ArchDatabase( $alias, $label, $sprite, $layer )
+    ArchElementGuard("ArchDatabase")
+    !$label = $add_alias_to_label($alias, $label)
+    !$stereotypeSprite = $ARCHIMATE_NO_SPRITE
+    !$stereotypeLayer  = $archimate_layer_stereotype($layer)
+
+    !if ($Archimate_Is_Composite())
+        database "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $archimate_styling_stereotypes() {
+    !else
+        database "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $archimate_styling_stereotypes() 
+    !endif
+
+!endprocedure
+
+
+!unquoted procedure ArchCard( $alias, $label, $sprite, $layer )
+    ArchElementGuard("ArchCard")
+    !$label = $add_alias_to_label($alias, $label)
+    !$stereotypeSprite = $ARCHIMATE_NO_SPRITE
+    !$stereotypeLayer  = $archimate_layer_stereotype($layer)
+
+    !if ($Archimate_Is_Composite())
+        card "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $archimate_styling_stereotypes() {
+    !else
+        card "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $archimate_styling_stereotypes() 
     !endif
 
 !endprocedure

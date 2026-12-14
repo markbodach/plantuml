@@ -35,14 +35,14 @@ $shape {
     !$Lc = $first_defined($resolve_style_color($borderColor), $Fg )
 
     $layer {
-        .container {
+        .composite {
             For_Each_Archimate_Shape_Style($Bg, $Fg, $Lc)
         }
     }
 
     
     !if ( ($ARCHIMATE_DEFAULT_LAYER != "") && (%lower($ARCHIMATE_DEFAULT_LAYER) == $layerName) )
-        .container {
+        .composite {
             For_Each_Archimate_Shape_Style($Bg, $Fg, $Lc)
         }
     !endif
@@ -62,16 +62,16 @@ $shape {
 
 <style>
     
-    .container {
+    .composite {
         Shadowing true
     }
-    .container-1 {
+    .composite-1 {
         LineThickness 5
     }
-    .container-2 {
+    .composite-2 {
         LineThickness 3
     }
-    .container-3 {
+    .composite-3 {
         LineThickness 2
     }
 </style>

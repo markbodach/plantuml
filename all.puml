@@ -1,9 +1,9 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-11 18:58:45 EST
-' Build Commit Hash: dd9815e2048932d76f40a3ce4ad0e0d7c059a141
-' Build Commit Comment: borderline refactor v2
+' Generated on: 2026-12-14 10:27:31 EST
+' Build Commit Hash: 8fbb1975d18993417ad6d149f74707e67b3b5c8e
+' Build Commit Comment: composite shapes refactor v1
 ' ========================================================
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
@@ -536,7 +536,8 @@ top to bottom direction
 !global $ARCHIMATE_NO_SPRITE = "noSprite"
 !global $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE = "noStereotype"
 !global $ARCHIMATE_DEFAULT_COMPOSITE_SHAPE = "package"
-!global $ARCH_SHAPES = $REGISTRY_DEL + "actor" + $REGISTRY_DEL + "queue" + $REGISTRY_DEL + "frame" + $REGISTRY_DEL + "component" + $REGISTRY_DEL + "node" + $REGISTRY_DEL + "file" + $REGISTRY_DEL + "cloud" + $REGISTRY_DEL + "usecase" + $REGISTRY_DEL + "package" + $REGISTRY_DEL + "process" + $REGISTRY_DEL + "folder" + $REGISTRY_DEL + "circle" + $REGISTRY_DEL + "rectangle" + $REGISTRY_DEL
+!global $ARCH_SHAPES = $REGISTRY_DEL + "actor" + $REGISTRY_DEL + "queue" + $REGISTRY_DEL + "frame" + $REGISTRY_DEL + "component" + $REGISTRY_DEL + "node" + $REGISTRY_DEL + "file" + $REGISTRY_DEL + "cloud" + $REGISTRY_DEL + "usecase" + $REGISTRY_DEL + "package" + $REGISTRY_DEL + "process" + $REGISTRY_DEL + "folder" + $REGISTRY_DEL + "circle" + $REGISTRY_DEL + "rectangle" + $REGISTRY_DEL + "database" + $REGISTRY_DEL + "card" + $REGISTRY_DEL + "note" + $REGISTRY_DEL
+!global $ARCH_SHAPES_COMPOSITE = $REGISTRY_DEL + "actor" + $REGISTRY_DEL + "queue" + $REGISTRY_DEL + "frame" + $REGISTRY_DEL + "component" + $REGISTRY_DEL + "node" + $REGISTRY_DEL + "file" + $REGISTRY_DEL + "cloud" + $REGISTRY_DEL + "usecase" + $REGISTRY_DEL + "package" + $REGISTRY_DEL + "process" + $REGISTRY_DEL + "folder" + $REGISTRY_DEL + "circle" + $REGISTRY_DEL + "rectangle" + $REGISTRY_DEL + "database" + $REGISTRY_DEL + "card" + $REGISTRY_DEL
 !procedure Register_Archimate_Corruption_Variables()
     Register_Corruption_Variable("ARCH_NONE_FILLCOLOR")
     Register_Corruption_Variable("ARCH_NONE_BORDERCOLOR")
@@ -2101,7 +2102,9 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !endprocedure
 !function $archimate_shape_from_base_entity($entity)
     !$s = $archimate_normalize_entity($entity)
-    !if ($s == "actor")
+    !if ($archimate_is_supported_shape($s) == %true)
+        !return $s
+    !elseif ($s == "actor")
         !return "actor"
     !elseif ($s == "role")
         !return "queue"
@@ -2296,6 +2299,28 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
         circle "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $archimate_styling_stereotypes() 
     !endif
 !endprocedure
+!unquoted procedure ArchDatabase( $alias, $label, $sprite, $layer )
+    ArchElementGuard("ArchDatabase")
+    !$label = $add_alias_to_label($alias, $label)
+    !$stereotypeSprite = $ARCHIMATE_NO_SPRITE
+    !$stereotypeLayer  = $archimate_layer_stereotype($layer)
+    !if ($Archimate_Is_Composite())
+        database "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $archimate_styling_stereotypes() {
+    !else
+        database "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $archimate_styling_stereotypes() 
+    !endif
+!endprocedure
+!unquoted procedure ArchCard( $alias, $label, $sprite, $layer )
+    ArchElementGuard("ArchCard")
+    !$label = $add_alias_to_label($alias, $label)
+    !$stereotypeSprite = $ARCHIMATE_NO_SPRITE
+    !$stereotypeLayer  = $archimate_layer_stereotype($layer)
+    !if ($Archimate_Is_Composite())
+        card "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $archimate_styling_stereotypes() {
+    !else
+        card "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $archimate_styling_stereotypes() 
+    !endif
+!endprocedure
 !function $archimate_label( $label, $entity)
     !$style = $ARCH_LABEL_FONTSIZE
     !$size =  $ARCH_LABEL_FONTSIZE
@@ -2482,10 +2507,10 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !$ARCH_CTX_STYLE_COMPOSITE = ""
     !if ($Archimate_Is_Composite())
         !$ARCH_CTX_STYLE_LAYER = %lower($ARCH_CTX_LAYER) + "-" + $ARCH_CTX_COUNT
-        !$ARCH_CTX_STYLE_COMPOSITE = "container-" + $ARCH_CTX_COUNT
-        Archimate_Add_Styling_Stereotype( "container", "Generated Container Marker" )
-        Archimate_Add_Styling_Stereotype( $ARCH_CTX_STYLE_LAYER, "Generated Container Layer Style" )
-        Archimate_Add_Styling_Stereotype( $ARCH_CTX_STYLE_COMPOSITE, "Generated Container Instance Style" )
+        !$ARCH_CTX_STYLE_COMPOSITE = "composite-" + $ARCH_CTX_COUNT
+        Archimate_Add_Styling_Stereotype( "composite", "Generated Composite Marker" )
+        Archimate_Add_Styling_Stereotype( $ARCH_CTX_STYLE_LAYER, "Generated CompositeContainer Layer Style" )
+        Archimate_Add_Styling_Stereotype( $ARCH_CTX_STYLE_COMPOSITE, "Generated Composite Instance Style" )
     !endif
     !$ARCH_CTX_SHAPE = $archimate_resolve_shape( $ARCH_CTX_BASEENTITY, $shape )
     !$ARCH_CTX_SPRITE = $archimate_resolve_sprite( $ARCH_CTX_ENTITY )
@@ -3769,12 +3794,12 @@ $shape {
     !$Fg = $resolve_style_color("AUTO", $Bg)
     !$Lc = $first_defined($resolve_style_color($borderColor), $Fg )
     $layer {
-        .container {
+        .composite {
             For_Each_Archimate_Shape_Style($Bg, $Fg, $Lc)
         }
     }
     !if ( ($ARCHIMATE_DEFAULT_LAYER != "") && (%lower($ARCHIMATE_DEFAULT_LAYER) == $layerName) )
-        .container {
+        .composite {
             For_Each_Archimate_Shape_Style($Bg, $Fg, $Lc)
         }
     !endif
@@ -3791,16 +3816,16 @@ $shape {
     Write_Style_Archimate_Composite_By_Layer("other")
 </style>
 <style>
-    .container {
+    .composite {
         Shadowing true
     }
-    .container-1 {
+    .composite-1 {
         LineThickness 5
     }
-    .container-2 {
+    .composite-2 {
         LineThickness 3
     }
-    .container-3 {
+    .composite-3 {
         LineThickness 2
     }
 </style>
