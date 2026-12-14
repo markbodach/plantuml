@@ -286,6 +286,9 @@
     !endif
 
     !$ARCH_CTX_SHAPE = $archimate_resolve_shape( $ARCH_CTX_BASEENTITY, $shape )
+    !if ($archimate_has_external_label($ARCH_CTX_SHAPE) == %true() ) 
+        Archimate_Add_Styling_Stereotype( "external-label", "Label is external" )
+    !endif
 
     !$ARCH_CTX_SPRITE = $archimate_resolve_sprite( $ARCH_CTX_ENTITY )
 
@@ -372,17 +375,16 @@
 !endfunction
 
 !function $archimate_is_supported_shape($shape)
-
     !$shape = %lower($trim($shape))
-
     !return %strpos( $ARCH_SHAPES, $REGISTRY_DEL + $shape + $REGISTRY_DEL ) >= 0
-
 !endfunction
 
 !function $archimate_is_supported_composite_shape($shape)
-
     !$shape = %lower($trim($shape))
-
     !return %strpos( $ARCH_SHAPES_COMPOSITE, $REGISTRY_DEL + $shape + $REGISTRY_DEL ) >= 0
+!endfunction
 
+!function $archimate_has_external_label($shape)
+    !$shape = %lower($trim($shape))
+    !return %strpos( $ARCH_SHAPES_COMPOSITE, $REGISTRY_DEL + $shape + $REGISTRY_DEL ) >= 0
 !endfunction

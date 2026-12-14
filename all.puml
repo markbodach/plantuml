@@ -1,9 +1,9 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-14 15:26:17 EST
-' Build Commit Hash: c6bdc01de11331942a02873f82b8427a104db82a
-' Build Commit Comment: composite shapes refactor v2
+' Generated on: 2026-12-14 16:15:15 EST
+' Build Commit Hash: b566f563e2516338c94fc6d17a9aae8feb959508
+' Build Commit Comment: composite shapes refactor v3
 ' ========================================================
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
@@ -537,7 +537,8 @@ top to bottom direction
 !global $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE = "noStereotype"
 !global $ARCHIMATE_DEFAULT_COMPOSITE_SHAPE = "package"
 !global $ARCH_SHAPES = $REGISTRY_DEL + "actor" + $REGISTRY_DEL + "queue" + $REGISTRY_DEL + "frame" + $REGISTRY_DEL + "component" + $REGISTRY_DEL + "node" + $REGISTRY_DEL + "file" + $REGISTRY_DEL + "cloud" + $REGISTRY_DEL + "usecase" + $REGISTRY_DEL + "package" + $REGISTRY_DEL + "process" + $REGISTRY_DEL + "folder" + $REGISTRY_DEL + "circle" + $REGISTRY_DEL + "rectangle" + $REGISTRY_DEL + "database" + $REGISTRY_DEL + "card" + $REGISTRY_DEL + "note" + $REGISTRY_DEL
-!global $ARCH_SHAPES_COMPOSITE = $REGISTRY_DEL + "actor" + $REGISTRY_DEL + "queue" + $REGISTRY_DEL + "frame" + $REGISTRY_DEL + "component" + $REGISTRY_DEL + "node" + $REGISTRY_DEL + "file" + $REGISTRY_DEL + "cloud" + $REGISTRY_DEL + "usecase" + $REGISTRY_DEL + "package" + $REGISTRY_DEL + "process" + $REGISTRY_DEL + "folder" + $REGISTRY_DEL + "circle" + $REGISTRY_DEL + "rectangle" + $REGISTRY_DEL + "database" + $REGISTRY_DEL + "card" + $REGISTRY_DEL 
+!global $ARCH_SHAPES_COMPOSITE = $REGISTRY_DEL + "queue" + $REGISTRY_DEL + "frame" + $REGISTRY_DEL + "node" + $REGISTRY_DEL + "file" + $REGISTRY_DEL + "cloud" + $REGISTRY_DEL + "package" + $REGISTRY_DEL + "folder" + $REGISTRY_DEL + "rectangle" + $REGISTRY_DEL + "database" + $REGISTRY_DEL + "card" + $REGISTRY_DEL
+!global $ARCH_SHAPES_EXTERNAL_LABEL = $REGISTRY_DEL + "actor" + $REGISTRY_DEL + "circle" + $REGISTRY_DEL + "usecase" + $REGISTRY_DEL
 !procedure Register_Archimate_Corruption_Variables()
     Register_Corruption_Variable("ARCH_NONE_FILLCOLOR")
     Register_Corruption_Variable("ARCH_NONE_BORDERCOLOR")
@@ -2511,6 +2512,9 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
         Archimate_Add_Styling_Stereotype( $ARCH_CTX_STYLE_COMPOSITE, "Generated Composite Instance Style" )
     !endif
     !$ARCH_CTX_SHAPE = $archimate_resolve_shape( $ARCH_CTX_BASEENTITY, $shape )
+    !if ($archimate_has_external_label($ARCH_CTX_SHAPE) == %true() ) 
+        Archimate_Add_Styling_Stereotype( "external-label", "Label is external" )
+    !endif
     !$ARCH_CTX_SPRITE = $archimate_resolve_sprite( $ARCH_CTX_ENTITY )
 !endprocedure
 !procedure Reset_Archimate_Context()
@@ -2577,6 +2581,10 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !$shape = %lower($trim($shape))
     !return %strpos( $ARCH_SHAPES_COMPOSITE, $REGISTRY_DEL + $shape + $REGISTRY_DEL ) >= 0
 !endfunction
+!function $archimate_has_external_label($shape)
+    !$shape = %lower($trim($shape))
+    !return %strpos( $ARCH_SHAPES_COMPOSITE, $REGISTRY_DEL + $shape + $REGISTRY_DEL ) >= 0
+!endfunction
 !procedure ArchElementGuard($caller="")
     !if ($ARCH_ALLOW_SHAPE_RENDER == %false()) 
         Trigger_Internal_Error( $caller + " is an internal shape. Use ArchElement() with the required 'shape'" ) 
@@ -2634,6 +2642,9 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !endfunction
 !procedure ArchComposite( $alias, $label, $containerShape=$ARCHIMATE_DEFAULT_COMPOSITE_SHAPE, $layer="", $stylingStereotypes=$ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
     Archimate_Composite_Open()
+    !if (!$archimate_is_supported_composite_shape($containerShape))
+        !$containerShape = $ARCHIMATE_DEFAULT_COMPOSITE_SHAPE
+    !endif
     _ArchElement($alias, $label, $containerShape, $layer, $stylingStereotypes, "")
     Archimate_Composite_Close()
 !endprocedure
@@ -3727,6 +3738,7 @@ component {
 !procedure Write_Style_Archimate_Element_By_Layer($layerName)
     !$layerName = %lower($layerName)
     !$layer = "." + %lower($layerName)
+    !$layerExternal = $layer + ".external-label"
     !$fillColor = %get_variable_value( $to_var_name( $archimate_fillcolor_variable($layerName) ) )
     !$borderColor = %get_variable_value( $to_var_name( $archimate_bordercolor_variable($layerName) ) )
     !$Bg = $resolve_style_color($fillColor)
@@ -3736,6 +3748,9 @@ component {
         BackgroundColor $Bg
         FontColor $Fg
         LineColor $Lc
+        $layerExternal {
+            FontColor $Bg
+        }
     }
     !if ( ($ARCHIMATE_DEFAULT_LAYER != "") && (%lower($ARCHIMATE_DEFAULT_LAYER) == $layerName) )
         element {
