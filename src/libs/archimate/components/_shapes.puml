@@ -1,13 +1,10 @@
 
 
-!function $archimate_shape_from_base_entity($entity)
+!function $archimate_shape_from_base_entity($entity, $isComposite)
 
     !$s = $archimate_normalize_entity($entity)
     
-    !if ($archimate_is_supported_shape($s) == %true)
-        !return $s
-
-    !elseif ($s == "actor")
+    !if ($s == "actor")
         !return "actor"
 
     !elseif ($s == "role")

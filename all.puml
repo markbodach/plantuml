@@ -1,9 +1,9 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-14 10:27:31 EST
-' Build Commit Hash: 8fbb1975d18993417ad6d149f74707e67b3b5c8e
-' Build Commit Comment: composite shapes refactor v1
+' Generated on: 2026-12-14 15:26:17 EST
+' Build Commit Hash: c6bdc01de11331942a02873f82b8427a104db82a
+' Build Commit Comment: composite shapes refactor v2
 ' ========================================================
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
@@ -537,7 +537,7 @@ top to bottom direction
 !global $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE = "noStereotype"
 !global $ARCHIMATE_DEFAULT_COMPOSITE_SHAPE = "package"
 !global $ARCH_SHAPES = $REGISTRY_DEL + "actor" + $REGISTRY_DEL + "queue" + $REGISTRY_DEL + "frame" + $REGISTRY_DEL + "component" + $REGISTRY_DEL + "node" + $REGISTRY_DEL + "file" + $REGISTRY_DEL + "cloud" + $REGISTRY_DEL + "usecase" + $REGISTRY_DEL + "package" + $REGISTRY_DEL + "process" + $REGISTRY_DEL + "folder" + $REGISTRY_DEL + "circle" + $REGISTRY_DEL + "rectangle" + $REGISTRY_DEL + "database" + $REGISTRY_DEL + "card" + $REGISTRY_DEL + "note" + $REGISTRY_DEL
-!global $ARCH_SHAPES_COMPOSITE = $REGISTRY_DEL + "actor" + $REGISTRY_DEL + "queue" + $REGISTRY_DEL + "frame" + $REGISTRY_DEL + "component" + $REGISTRY_DEL + "node" + $REGISTRY_DEL + "file" + $REGISTRY_DEL + "cloud" + $REGISTRY_DEL + "usecase" + $REGISTRY_DEL + "package" + $REGISTRY_DEL + "process" + $REGISTRY_DEL + "folder" + $REGISTRY_DEL + "circle" + $REGISTRY_DEL + "rectangle" + $REGISTRY_DEL + "database" + $REGISTRY_DEL + "card" + $REGISTRY_DEL
+!global $ARCH_SHAPES_COMPOSITE = $REGISTRY_DEL + "actor" + $REGISTRY_DEL + "queue" + $REGISTRY_DEL + "frame" + $REGISTRY_DEL + "component" + $REGISTRY_DEL + "node" + $REGISTRY_DEL + "file" + $REGISTRY_DEL + "cloud" + $REGISTRY_DEL + "usecase" + $REGISTRY_DEL + "package" + $REGISTRY_DEL + "process" + $REGISTRY_DEL + "folder" + $REGISTRY_DEL + "circle" + $REGISTRY_DEL + "rectangle" + $REGISTRY_DEL + "database" + $REGISTRY_DEL + "card" + $REGISTRY_DEL 
 !procedure Register_Archimate_Corruption_Variables()
     Register_Corruption_Variable("ARCH_NONE_FILLCOLOR")
     Register_Corruption_Variable("ARCH_NONE_BORDERCOLOR")
@@ -2100,11 +2100,9 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !unquoted procedure ArchElementOfEntity($alias, $label, $entity, $shape="", $layer="", $stylingStereotypes=$ARCHIMATE_DEFAULT_STYLING_STEREOTYPE )
     _ArchElement($alias, $label, $shape, $layer, $stylingStereotypes, $entity )
 !endprocedure
-!function $archimate_shape_from_base_entity($entity)
+!function $archimate_shape_from_base_entity($entity, $isComposite)
     !$s = $archimate_normalize_entity($entity)
-    !if ($archimate_is_supported_shape($s) == %true)
-        !return $s
-    !elseif ($s == "actor")
+    !if ($s == "actor")
         !return "actor"
     !elseif ($s == "role")
         !return "queue"
@@ -2574,6 +2572,10 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !function $archimate_is_supported_shape($shape)
     !$shape = %lower($trim($shape))
     !return %strpos( $ARCH_SHAPES, $REGISTRY_DEL + $shape + $REGISTRY_DEL ) >= 0
+!endfunction
+!function $archimate_is_supported_composite_shape($shape)
+    !$shape = %lower($trim($shape))
+    !return %strpos( $ARCH_SHAPES_COMPOSITE, $REGISTRY_DEL + $shape + $REGISTRY_DEL ) >= 0
 !endfunction
 !procedure ArchElementGuard($caller="")
     !if ($ARCH_ALLOW_SHAPE_RENDER == %false()) 
