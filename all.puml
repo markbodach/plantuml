@@ -1,9 +1,9 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-15 16:10:36 EST
-' Build Commit Hash: 9eecbfeded3d52758b1428188f3e885210ef6f21
-' Build Commit Comment: Refactoring shapes and labels v4
+' Generated on: 2026-12-15 16:22:33 EST
+' Build Commit Hash: 8d192e58cae7e71364c7902d4fc3f671f1f4a88f
+' Build Commit Comment: Refactoring shapes and labels v5
 ' ========================================================
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
@@ -3746,7 +3746,7 @@ component {
     !$Bg = $resolve_style_color($fillColor)
     !$Fg = $resolve_style_color("AUTO", $Bg)
     !$Lc = $first_defined($resolve_style_color($borderColor), $Fg )
-    !$Dk = $resolve_style_color("DARKEN", $Bg)
+    !$Dk = $resolve_style_color("DARKEN_20", $Bg)
     $layer {
         BackgroundColor $Bg
         FontColor $Fg
