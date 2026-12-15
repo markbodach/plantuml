@@ -1,9 +1,9 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-15 16:31:04 EST
-' Build Commit Hash: 358e16237cbf6effe55703e0296a385aeaa3b4ca
-' Build Commit Comment: Refactoring shapes and labels v6
+' Generated on: 2026-12-15 16:41:45 EST
+' Build Commit Hash: 4c19af74630f414e127f6f754b2047af50c5d7f2
+' Build Commit Comment: Refactoring shapes and labels v7
 ' ========================================================
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
@@ -538,7 +538,7 @@ top to bottom direction
 !global $ARCHIMATE_DEFAULT_COMPOSITE_SHAPE = "package"
 !global $ARCH_SHAPES = $REGISTRY_DEL + "actor" + $REGISTRY_DEL + "queue" + $REGISTRY_DEL + "frame" + $REGISTRY_DEL + "component" + $REGISTRY_DEL + "node" + $REGISTRY_DEL + "file" + $REGISTRY_DEL + "cloud" + $REGISTRY_DEL + "usecase" + $REGISTRY_DEL + "package" + $REGISTRY_DEL + "process" + $REGISTRY_DEL + "folder" + $REGISTRY_DEL + "circle" + $REGISTRY_DEL + "rectangle" + $REGISTRY_DEL + "database" + $REGISTRY_DEL + "card" + $REGISTRY_DEL + "note" + $REGISTRY_DEL
 !global $ARCH_SHAPES_COMPOSITE = $REGISTRY_DEL + "queue" + $REGISTRY_DEL + "frame" + $REGISTRY_DEL + "node" + $REGISTRY_DEL + "file" + $REGISTRY_DEL + "cloud" + $REGISTRY_DEL + "package" + $REGISTRY_DEL + "folder" + $REGISTRY_DEL + "rectangle" + $REGISTRY_DEL + "database" + $REGISTRY_DEL + "card" + $REGISTRY_DEL
-!global $ARCH_SHAPES_EXTERNAL_LABEL = $REGISTRY_DEL + "actor" + $REGISTRY_DEL + "circle" + $REGISTRY_DEL + "usecase" + $REGISTRY_DEL
+!global $ARCH_SHAPES_EXTERNAL_LABEL = $REGISTRY_DEL + "actor" + $REGISTRY_DEL + "circle" + $REGISTRY_DEL
 !procedure Register_Archimate_Corruption_Variables()
     Register_Corruption_Variable("ARCH_NONE_FILLCOLOR")
     Register_Corruption_Variable("ARCH_NONE_BORDERCOLOR")

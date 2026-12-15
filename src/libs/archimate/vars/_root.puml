@@ -17,7 +17,7 @@
 !global $ARCH_SHAPES = $REGISTRY_DEL + "actor" + $REGISTRY_DEL + "queue" + $REGISTRY_DEL + "frame" + $REGISTRY_DEL + "component" + $REGISTRY_DEL + "node" + $REGISTRY_DEL + "file" + $REGISTRY_DEL + "cloud" + $REGISTRY_DEL + "usecase" + $REGISTRY_DEL + "package" + $REGISTRY_DEL + "process" + $REGISTRY_DEL + "folder" + $REGISTRY_DEL + "circle" + $REGISTRY_DEL + "rectangle" + $REGISTRY_DEL + "database" + $REGISTRY_DEL + "card" + $REGISTRY_DEL + "note" + $REGISTRY_DEL
 !global $ARCH_SHAPES_COMPOSITE = $REGISTRY_DEL + "queue" + $REGISTRY_DEL + "frame" + $REGISTRY_DEL + "node" + $REGISTRY_DEL + "file" + $REGISTRY_DEL + "cloud" + $REGISTRY_DEL + "package" + $REGISTRY_DEL + "folder" + $REGISTRY_DEL + "rectangle" + $REGISTRY_DEL + "database" + $REGISTRY_DEL + "card" + $REGISTRY_DEL
 
-!global $ARCH_SHAPES_EXTERNAL_LABEL = $REGISTRY_DEL + "actor" + $REGISTRY_DEL + "circle" + $REGISTRY_DEL + "usecase" + $REGISTRY_DEL
+!global $ARCH_SHAPES_EXTERNAL_LABEL = $REGISTRY_DEL + "actor" + $REGISTRY_DEL + "circle" + $REGISTRY_DEL
 
 
 
