@@ -9,7 +9,7 @@
     !$Bg = $resolve_style_color($fillColor)
     !$Fg = $resolve_style_color("AUTO", $Bg)
     !$Lc = $first_defined($resolve_style_color($borderColor), $Fg )
-    !$Dk = $resolve_style_color("DARKEN_20", $Bg)
+    !$Dk = $resolve_style_color("DARKEN_30", $Bg)
 
     $layer {
         BackgroundColor $Bg
