@@ -9,6 +9,7 @@
     !$Bg = $resolve_style_color($fillColor)
     !$Fg = $resolve_style_color("AUTO", $Bg)
     !$Lc = $first_defined($resolve_style_color($borderColor), $Fg )
+    !$Dk = $resolve_style_color("DARKEN", $Bg)
 
     $layer {
         BackgroundColor $Bg
@@ -17,6 +18,10 @@
 
         .external-label {
             FontColor $Bg
+
+            .composite {
+                FontColor $Dk
+            }
         }
     }
 
@@ -26,17 +31,39 @@
             BackgroundColor $Bg
             FontColor $Fg
             LineColor $Lc
+            .external-label {
+                FontColor $Bg
+
+                .composite {
+                    FontColor $Dk
+                }
+            }
         }
         rectangle {
             BackgroundColor $Bg
             FontColor $Fg
             LineColor $Lc
+            
+            .external-label {
+                FontColor $Bg
+
+                .composite {
+                    FontColor $Dk
+                }
+            }
         }
 
         .default {
             BackgroundColor $Bg
             FontColor $Fg
             LineColor $Lc
+            .external-label {
+                FontColor $Bg
+
+                .composite {
+                    FontColor $Dk
+                }
+            }
         }
 
     !endif

@@ -1,9 +1,9 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-15 13:44:26 EST
-' Build Commit Hash: 2c49704e81627dabb272cacca78dfaee728b5304
-' Build Commit Comment: Refactoring shapes and labels v2
+' Generated on: 2026-12-15 14:49:51 EST
+' Build Commit Hash: 972d923f00650ccbc613e22ebbcbcc75d560b7c9
+' Build Commit Comment: Refactoring shapes and labels v3
 ' ========================================================
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
@@ -3743,12 +3743,16 @@ component {
     !$Bg = $resolve_style_color($fillColor)
     !$Fg = $resolve_style_color("AUTO", $Bg)
     !$Lc = $first_defined($resolve_style_color($borderColor), $Fg )
+    !$Dk = $resolve_style_color("DARKEN", $Bg)
     $layer {
         BackgroundColor $Bg
         FontColor $Fg
         LineColor $Lc
         .external-label {
             FontColor $Bg
+            .composite {
+                FontColor $Dk
+            }
         }
     }
     !if ( ($ARCHIMATE_DEFAULT_LAYER != "") && (%lower($ARCHIMATE_DEFAULT_LAYER) == $layerName) )
@@ -3756,16 +3760,34 @@ component {
             BackgroundColor $Bg
             FontColor $Fg
             LineColor $Lc
+            .external-label {
+                FontColor $Bg
+                .composite {
+                    FontColor $Dk
+                }
+            }
         }
         rectangle {
             BackgroundColor $Bg
             FontColor $Fg
             LineColor $Lc
+            .external-label {
+                FontColor $Bg
+                .composite {
+                    FontColor $Dk
+                }
+            }
         }
         .default {
             BackgroundColor $Bg
             FontColor $Fg
             LineColor $Lc
+            .external-label {
+                FontColor $Bg
+                .composite {
+                    FontColor $Dk
+                }
+            }
         }
     !endif
 !endprocedure
