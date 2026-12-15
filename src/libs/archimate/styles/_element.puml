@@ -19,7 +19,7 @@
         .external-label {
             FontColor $Bg
 
-            .composite {
+            .in-composite {
                 FontColor $Dk
             }
         }
@@ -34,7 +34,7 @@
             .external-label {
                 FontColor $Bg
 
-                .composite {
+                .in-composite {
                     FontColor $Dk
                 }
             }
@@ -47,7 +47,7 @@
             .external-label {
                 FontColor $Bg
 
-                .composite {
+                .in-composite {
                     FontColor $Dk
                 }
             }
@@ -60,7 +60,7 @@
             .external-label {
                 FontColor $Bg
 
-                .composite {
+                .in-composite {
                     FontColor $Dk
                 }
             }

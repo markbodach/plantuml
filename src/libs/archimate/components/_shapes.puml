@@ -92,7 +92,7 @@
         !$stereotypeSprite = $sprite_arch_business_actor
     !endif
     
-    !if ($Archimate_Is_Composite())
+    !if ($archimate_is_composite())
         actor "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $archimate_styling_stereotypes() {
     !else
         actor "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $archimate_styling_stereotypes() 
@@ -113,7 +113,7 @@
         !$stereotypeSprite = $sprite_arch_technology_node
     !endif
 
-    !if ($Archimate_Is_Composite())
+    !if ($archimate_is_composite())
         node "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $archimate_styling_stereotypes() {
     !else
         node "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $archimate_styling_stereotypes() 
@@ -131,7 +131,7 @@
         !$stereotypeSprite = $sprite_arch_business_role
     !endif
 
-    !if ($Archimate_Is_Composite())
+    !if ($archimate_is_composite())
         queue "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $archimate_styling_stereotypes() {
     !else
         queue "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $archimate_styling_stereotypes() 
@@ -149,7 +149,7 @@
         !$stereotypeSprite = $sprite_arch_business_product
     !endif
 
-    !if ($Archimate_Is_Composite())
+    !if ($archimate_is_composite())
         frame "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $archimate_styling_stereotypes() {
     !else
         frame "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $archimate_styling_stereotypes() 
@@ -169,7 +169,7 @@
         !$stereotypeSprite = $sprite_arch_implementation_deliverable
     !endif
 
-    !if ($Archimate_Is_Composite())
+    !if ($archimate_is_composite())
         file "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $archimate_styling_stereotypes() {
     !else
         file "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $archimate_styling_stereotypes() 
@@ -192,7 +192,7 @@
         !$stereotypeSprite = $sprite_arch_motivation_meaning
     !endif
 
-    !if ($Archimate_Is_Composite())
+    !if ($archimate_is_composite())
         cloud "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $archimate_styling_stereotypes() {
     !else
         cloud "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $archimate_styling_stereotypes() 
@@ -210,7 +210,7 @@
         !$stereotypeSprite = $sprite_arch_motivation_value
     !endif
 
-    !if ($Archimate_Is_Composite())
+    !if ($archimate_is_composite())
         usecase "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $archimate_styling_stereotypes() {
     !else
         usecase "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $archimate_styling_stereotypes() 
@@ -231,7 +231,7 @@
         !$stereotypeSprite = $sprite_arch_implementation_plateau
     !endif
 
-    !if ($Archimate_Is_Composite())
+    !if ($archimate_is_composite())
         package "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $archimate_styling_stereotypes() {
     !else
         package "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $archimate_styling_stereotypes() 
@@ -252,7 +252,7 @@
     !$stereotypeSprite = $ARCHIMATE_NO_SPRITE
     !$stereotypeLayer  = $archimate_layer_stereotype($layer)
 
-    !if ($Archimate_Is_Composite())
+    !if ($archimate_is_composite())
         folder "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $archimate_styling_stereotypes() {
     !else
         folder "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $archimate_styling_stereotypes() 
@@ -266,7 +266,7 @@
     !$stereotypeSprite = $ARCHIMATE_NO_SPRITE
     !$stereotypeLayer  = $archimate_layer_stereotype($layer)
 
-    !if ($Archimate_Is_Composite())
+    !if ($archimate_is_composite())
         circle "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $archimate_styling_stereotypes() {
     !else
         circle "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $archimate_styling_stereotypes() 
@@ -281,7 +281,7 @@
     !$stereotypeSprite = $ARCHIMATE_NO_SPRITE
     !$stereotypeLayer  = $archimate_layer_stereotype($layer)
 
-    !if ($Archimate_Is_Composite())
+    !if ($archimate_is_composite())
         database "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $archimate_styling_stereotypes() {
     !else
         database "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $archimate_styling_stereotypes() 
@@ -296,7 +296,7 @@
     !$stereotypeSprite = $ARCHIMATE_NO_SPRITE
     !$stereotypeLayer  = $archimate_layer_stereotype($layer)
 
-    !if ($Archimate_Is_Composite())
+    !if ($archimate_is_composite())
         card "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $archimate_styling_stereotypes() {
     !else
         card "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $archimate_styling_stereotypes() 

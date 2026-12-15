@@ -10,11 +10,11 @@
     !$ARCH_CTX_COMPOSITE_MODE = %false()
 !endprocedure
 
-!function $Archimate_Is_Composite()
+!function $archimate_is_composite()
     !return $ARCH_CTX_COMPOSITE_MODE
 !endfunction
 
-!function $Archimate_In_Composite()
+!function $archimate_in_composite()
     !return $ARCH_CTX_COUNT > 0
 !endfunction
 

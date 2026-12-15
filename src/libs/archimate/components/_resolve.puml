@@ -2,7 +2,7 @@
 
     !$style = $ARCH_LABEL_FONTSIZE
     !$size =  $ARCH_LABEL_FONTSIZE
-    !if ($Archimate_Is_Composite()) 
+    !if ($archimate_is_composite()) 
         !$style = $ARCH_COMPOSITE_FONTSIZE
         !$size =  $ARCH_COMPOSITE_FONTSIZE
     !endif
@@ -19,7 +19,7 @@
         !$label = "<font size=" + $size + ">" + $label + "</font>"
     !endif
 
-    !if ($Archimate_Is_Composite()) 
+    !if ($archimate_is_composite()) 
         !$label = $pad_left($pad_right($label, 6),2)
     !endif
 
@@ -97,7 +97,7 @@
     !endif
 
     ' Composite inheritance
-    !if ($Archimate_In_Composite())
+    !if ($archimate_in_composite())
 
         !if ($ARCH_CTX_DEFAULT_LAYER != "")
             !return %upper($ARCH_CTX_DEFAULT_LAYER)
@@ -275,7 +275,7 @@
     !$ARCH_CTX_STYLE_LAYER = ""
     !$ARCH_CTX_STYLE_COMPOSITE = ""
 
-    !if ($Archimate_Is_Composite())
+    !if ($archimate_is_composite())
         !$ARCH_CTX_STYLE_LAYER = %lower($ARCH_CTX_LAYER) + "-" + $ARCH_CTX_COUNT
         !$ARCH_CTX_STYLE_COMPOSITE = "composite-" + $ARCH_CTX_COUNT
 
@@ -290,6 +290,10 @@
         Archimate_Add_Styling_Stereotype( "external-label", "Label is external" )
     !endif
 
+    !if ($archimate_in_composite() == %true() )
+        Archimate_Add_Styling_Stereotype( "in-composite", "Generated In-Composite Marker" )
+    !endif 
+    
     !$ARCH_CTX_SPRITE = $archimate_resolve_sprite( $ARCH_CTX_ENTITY )
 
 !endprocedure

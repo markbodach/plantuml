@@ -222,7 +222,7 @@
 
     !endif
 
-    !if ($Archimate_Is_Composite())
+    !if ($archimate_is_composite())
         rectangle "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $archimate_styling_stereotypes() {
     !else
         rectangle "$label" as $alias <<$stereotypeSprite>> <<$stereotypeLayer>> $archimate_styling_stereotypes() 
