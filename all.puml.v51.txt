@@ -2641,7 +2641,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !endfunction
 !procedure ArchComposite( $alias, $label, $containerShape=$ARCHIMATE_DEFAULT_COMPOSITE_SHAPE, $layer="", $stylingStereotypes=$ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
     Archimate_Composite_Open()
-    !if (!$archimate_is_supported_composite_shape($containerShape))
+    !if ($archimate_is_supported_composite_shape($containerShape))
         !$containerShape = $ARCHIMATE_DEFAULT_COMPOSITE_SHAPE
     !endif
     _ArchElement($alias, $label, $containerShape, $layer, $stylingStereotypes, "")
