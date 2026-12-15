@@ -2,8 +2,7 @@
 !procedure Write_Style_Archimate_Element_By_Layer($layerName)
     !$layerName = %lower($layerName)
     !$layer = "." + %lower($layerName)
-    !$layerExternal = $layer + ".external-label"
-
+    
     !$fillColor = %get_variable_value( $to_var_name( $archimate_fillcolor_variable($layerName) ) )
     !$borderColor = %get_variable_value( $to_var_name( $archimate_bordercolor_variable($layerName) ) )
         
@@ -16,10 +15,9 @@
         FontColor $Fg
         LineColor $Lc
 
-        $layerExternal {
+        .external-label {
             FontColor $Bg
         }
-        
     }
 
     

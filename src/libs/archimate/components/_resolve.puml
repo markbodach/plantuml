@@ -386,5 +386,5 @@
 
 !function $archimate_has_external_label($shape)
     !$shape = %lower($trim($shape))
-    !return %strpos( $ARCH_SHAPES_COMPOSITE, $REGISTRY_DEL + $shape + $REGISTRY_DEL ) >= 0
+    !return %strpos( $ARCH_SHAPES_EXTERNAL_LABEL, $REGISTRY_DEL + $shape + $REGISTRY_DEL ) >= 0
 !endfunction
