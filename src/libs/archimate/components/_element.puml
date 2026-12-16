@@ -74,3 +74,37 @@
     !$ARCH_ALLOW_SHAPE_RENDER = $previousAllowShapeRender
 !endprocedure
 
+!procedure Archimate_Layer_Push()
+    !$ARCH_CTX_LAYER_STACK = $ARCH_CTX_LAYER_STACK + $ARCH_CTX_DEFAULT_LAYER + $REGISTRY_DEL
+!endprocedure
+
+!function $archimate_layer_pop()
+
+    !$remaining = $ARCH_CTX_LAYER_STACK
+    !$newStack = ""
+    !$lastLayer = ""
+
+    !while ($remaining != "")
+
+        !$pos = %strpos($remaining, $REGISTRY_DEL)
+
+        !$layer = %substr($remaining, 0, $pos)
+
+        !$remaining = %substr(
+            $remaining,
+            $pos + %strlen($REGISTRY_DEL)
+        )
+
+        !if ($remaining != "")
+            !$newStack = $newStack + $layer + $REGISTRY_DEL
+        !endif
+
+        !$lastLayer = $layer
+
+    !endwhile
+
+    !$ARCH_CTX_LAYER_STACK = $newStack
+
+    !return $lastLayer
+
+!endfunction

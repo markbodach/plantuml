@@ -65,6 +65,10 @@ $shape {
     .composite {
         Shadowing true
     }
+    .composite {
+    .in-composite {
+        Shadowing false
+    }
     .composite-1 {
         LineThickness 5
     }

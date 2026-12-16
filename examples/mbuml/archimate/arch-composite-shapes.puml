@@ -1,0 +1,133 @@
+@startuml 
+skinparam shadowing false 
+!global $DOC_WIDTH = 1350
+!global $DOC_DEBUG = %false()
+!global $SHOW_ALIAS = %true()
+'hide stereotype
+
+!global $NODE_SEP = 25
+!global $RANK_SEP = 2
+
+
+!global $SKINPARAM_ENABLED = %true()
+!global $ARCHIMATE_LIB_ENABLED = %true()
+!global $ARCHIMATE_TYPE_IN_LABEL = %true()
+
+!global $BORDER_LINE_SPACED_MD = "13-10"
+
+!define MBpuml https://markbodach.github.io/plantuml
+!includeurl MBpuml/all.puml
+!includeurl MBpuml/theme-ontariohealth.puml
+Register_Lib_All("OntarioHealth")
+
+!include <archimate/Archimate>
+!theme archimate-standard from <archimate/themes>
+
+
+Load_Lib_All()
+
+
+DocumentHeader()
+
+    DocumentTitle("Sorting out Composite :: Darken 4")
+
+DocumentHeaderEnd()
+
+DocumentBody()
+
+    ArchComposite(rect1, "ArchComposite rectangle", "rectangle", "business", "")
+        ArchElement(rect1e, "rectangle element", "usecase", "", "col3")
+    EndArchComposite()
+
+    ArchComposite(node1, "ArchComposite node", "node", "technology", "")
+        ArchElement(node1e, "node element", "circle", "", "col3")
+    EndArchComposite()
+
+    ArchComposite(frame1, "ArchComposite frame", "frame", "motivation", "")
+        ArchElement(frame1e, "frame element", "actor", "", "col3")
+    EndArchComposite()
+
+    ArchComposite(card1, "ArchComposite card", "card", "application", "")
+        ArchElement(card1e, "card element", "resource", "", "col3")
+    EndArchComposite()
+
+    ArchComposite(folder1, "ArchComposite folder", "folder", "application", "")
+        ArchElement(folder1e, "folder element", "resource", "", "col3")
+    EndArchComposite()
+
+    ArchComposite(pkg1, "ArchComposite package", "package", "application", "")
+        ArchElement(pkg1e, "package element", "resource", "", "col3")
+    EndArchComposite()
+
+    ArchComposite(cloud1, "ArchComposite cloud", "cloud", "application", "")
+        ArchElement(cloud1e, "cloud element", "resource", "", "col3")
+    EndArchComposite()
+
+    ArchComposite(db1, "ArchComposite database", "database", "application", "")
+        ArchElement(db1e, "database element", "resource", "", "col3")
+    EndArchComposite()
+
+    ArchComposite(queue1, "ArchComposite queue", "queue", "application", "")
+        ArchElement(queue1e, "queue element", "resource", "", "col3")
+    EndArchComposite()
+
+    ArchComposite(file1, "ArchComposite file", "file", "application", "")
+        ArchElement(file1e, "file element", "resource", "", "col3")
+    EndArchComposite()
+
+
+    RegionFirst(rect1)
+    RegionLast(file1)
+
+    ' Row 1
+rect1 -[hidden]right-> node1
+node1 -[hidden]right-> frame1
+
+' Row 2
+card1 -[hidden]right-> folder1
+folder1 -[hidden]right-> pkg1
+
+' Row 3
+cloud1 -[hidden]right-> db1
+db1 -[hidden]right-> queue1
+
+' Vertical alignment
+rect1 -[hidden]down-> card1
+node1 -[hidden]down-> folder1
+frame1 -[hidden]down-> pkg1
+
+card1 -[hidden]down-> cloud1
+folder1 -[hidden]down-> db1
+pkg1 -[hidden]down-> queue1
+
+' Optional: place file under queue
+queue1 -[hidden]down-> file1
+ 
+
+DocumentBodyEnd()
+
+
+
+DocumentFooter()
+
+    DocumentLegendComposite("<b>Archimate Layers</b>")
+
+        rectangle "Application Item" as legend_application <<application>><<legendItemRect>><<container>> {
+        rectangle "Business Item" as legend_business <<business>><<legendItemRect>>
+}
+        rectangle "Technology Item" as legend_technology <<technology>><<legendItemRect>>
+
+        legend_business -[hidden]right-> legend_application
+        legend_application -[hidden]right-> legend_technology
+
+    DocumentLegendCompositeEnd()
+
+    RegionFirst(DOC_LEGEND)
+    RegionLast(DOC_LEGEND)
+
+DocumentFooterEnd()
+
+DocumentEnd()
+
+@enduml
+ 

@@ -266,7 +266,9 @@
     Validate_Archimate_Layer($ARCH_CTX_LAYER)
     Archimate_Register_Legend_Layer($ARCH_CTX_LAYER)
 
-    !if ($ARCH_CTX_DEFAULT_LAYER == "")
+    !$ARCH_CTX_LAYER = $archimate_resolve_layer($ARCH_CTX_ENTITY, $layer)
+    !if ($Archimate_Is_Composite())
+
         !if (($ARCH_CTX_LAYER != "NONE") && ($ARCH_CTX_LAYER != "INVISIBLE"))
             !$ARCH_CTX_DEFAULT_LAYER = $ARCH_CTX_LAYER
         !endif
@@ -316,6 +318,7 @@
 
     !$ARCH_CTX_COMPOSITE_MODE = %false()
     !$ARCH_CTX_COUNT = 0
+    !$ARCH_CTX_LAYER_STACK = ""
 
     !$ARCH_CTX_STYLE_LAYER = ""
     !$ARCH_CTX_STYLE_COMPOSITE = ""

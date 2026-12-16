@@ -1,10 +1,11 @@
 
 
 !procedure Archimate_Composite_Open()
+    Archimate_Layer_Push()
     !$ARCH_CTX_COMPOSITE_MODE = %true()
-    !$ARCH_CTX_DEFAULT_LAYER = "" 
     !$ARCH_CTX_COUNT = $ARCH_CTX_COUNT + 1
 !endprocedure
+
 
 !procedure Archimate_Composite_Close()
     !$ARCH_CTX_COMPOSITE_MODE = %false()
@@ -15,7 +16,7 @@
 !endfunction
 
 !function $archimate_in_composite()
-    !return $ARCH_CTX_COUNT > 0
+    !return $ARCH_CTX_COUNT > 1
 !endfunction
 
 
@@ -33,7 +34,6 @@
 !procedure EndArchComposite() 
     }
     !$ARCH_CTX_COUNT = $ARCH_CTX_COUNT - 1
-    !$ARCH_CTX_DEFAULT_LAYER = ""
     Assert_If( ($ARCH_CTX_COUNT < 0),"Archimate Composite depth (" + $ARCH_CTX_COUNT + ") became negative")
-    
+    !$ARCH_CTX_DEFAULT_LAYER = $archimate_layer_pop()
 !endprocedure

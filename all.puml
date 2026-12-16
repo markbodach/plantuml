@@ -1,9 +1,9 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-15 16:41:45 EST
-' Build Commit Hash: 4c19af74630f414e127f6f754b2047af50c5d7f2
-' Build Commit Comment: Refactoring shapes and labels v7
+' Generated on: 2026-12-16 14:13:22 EST
+' Build Commit Hash: e9468eb035425558fe7625b6c1de1979c5b23710
+' Build Commit Comment: Refactoring shapes and labels v8
 ' ========================================================
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
@@ -582,6 +582,7 @@ top to bottom direction
 !global $ARCH_CTX_LABEL       = ""
 !global $ARCH_CTX_COMPOSITE_MODE = %false()
 !global $ARCH_CTX_COUNT       = 0
+!global $ARCH_CTX_LAYER_STACK = ""
 !global $ARCH_CTX_STYLE_LAYER = ""
 !global $ARCH_CTX_STYLE_COMPOSITE = ""
 sprite $sprite_arch_strategy_resource              jar:archimate/strategy-resource
@@ -2497,7 +2498,8 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !$ARCH_CTX_LAYER = $archimate_resolve_layer( $ARCH_CTX_ENTITY, $layer )
     Validate_Archimate_Layer($ARCH_CTX_LAYER)
     Archimate_Register_Legend_Layer($ARCH_CTX_LAYER)
-    !if ($ARCH_CTX_DEFAULT_LAYER == "")
+    !$ARCH_CTX_LAYER = $archimate_resolve_layer($ARCH_CTX_ENTITY, $layer)
+    !if ($Archimate_Is_Composite())
         !if (($ARCH_CTX_LAYER != "NONE") && ($ARCH_CTX_LAYER != "INVISIBLE"))
             !$ARCH_CTX_DEFAULT_LAYER = $ARCH_CTX_LAYER
         !endif
@@ -2531,6 +2533,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !$ARCH_CTX_LABEL = ""
     !$ARCH_CTX_COMPOSITE_MODE = %false()
     !$ARCH_CTX_COUNT = 0
+    !$ARCH_CTX_LAYER_STACK = ""
     !$ARCH_CTX_STYLE_LAYER = ""
     !$ARCH_CTX_STYLE_COMPOSITE = ""
     !$ARCH_CTX_STEREOTYPE1 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
@@ -2629,9 +2632,31 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !endif
     !$ARCH_ALLOW_SHAPE_RENDER = $previousAllowShapeRender
 !endprocedure
+!procedure Archimate_Layer_Push()
+    !$ARCH_CTX_LAYER_STACK = $ARCH_CTX_LAYER_STACK + $ARCH_CTX_DEFAULT_LAYER + $REGISTRY_DEL
+!endprocedure
+!function $archimate_layer_pop()
+    !$remaining = $ARCH_CTX_LAYER_STACK
+    !$newStack = ""
+    !$lastLayer = ""
+    !while ($remaining != "")
+        !$pos = %strpos($remaining, $REGISTRY_DEL)
+        !$layer = %substr($remaining, 0, $pos)
+        !$remaining = %substr(
+            $remaining,
+            $pos + %strlen($REGISTRY_DEL)
+        )
+        !if ($remaining != "")
+            !$newStack = $newStack + $layer + $REGISTRY_DEL
+        !endif
+        !$lastLayer = $layer
+    !endwhile
+    !$ARCH_CTX_LAYER_STACK = $newStack
+    !return $lastLayer
+!endfunction
 !procedure Archimate_Composite_Open()
+    Archimate_Layer_Push()
     !$ARCH_CTX_COMPOSITE_MODE = %true()
-    !$ARCH_CTX_DEFAULT_LAYER = "" 
     !$ARCH_CTX_COUNT = $ARCH_CTX_COUNT + 1
 !endprocedure
 !procedure Archimate_Composite_Close()
@@ -2641,7 +2666,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !return $ARCH_CTX_COMPOSITE_MODE
 !endfunction
 !function $archimate_in_composite()
-    !return $ARCH_CTX_COUNT > 0
+    !return $ARCH_CTX_COUNT > 1
 !endfunction
 !procedure ArchComposite( $alias, $label, $containerShape=$ARCHIMATE_DEFAULT_COMPOSITE_SHAPE, $layer="", $stylingStereotypes=$ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
     Archimate_Composite_Open()
@@ -2654,8 +2679,8 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !procedure EndArchComposite() 
     }
     !$ARCH_CTX_COUNT = $ARCH_CTX_COUNT - 1
-    !$ARCH_CTX_DEFAULT_LAYER = ""
     Assert_If( ($ARCH_CTX_COUNT < 0),"Archimate Composite depth (" + $ARCH_CTX_COUNT + ") became negative")
+    !$ARCH_CTX_DEFAULT_LAYER = $archimate_layer_pop()
 !endprocedure
 !procedure Archimate_Register_Legend_Layer($layer)
     !$layer = %upper($layer)
@@ -3859,6 +3884,10 @@ $shape {
 <style>
     .composite {
         Shadowing true
+    }
+    .composite {
+    .in-composite {
+        Shadowing false
     }
     .composite-1 {
         LineThickness 5
