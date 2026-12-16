@@ -1,9 +1,9 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-16 14:58:11 EST
-' Build Commit Hash: ac360f2a1a57926d65122bbd4bf96655196d610c
-' Build Commit Comment: composite nesting refactor v1
+' Generated on: 2026-12-16 15:05:01 EST
+' Build Commit Hash: 1b6744b245bd56e940ab4db3a1713a698c1218df
+' Build Commit Comment: composite nesting refactor v2
 ' ========================================================
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
@@ -2498,7 +2498,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !$ARCH_CTX_LAYER = $archimate_resolve_layer($ARCH_CTX_ENTITY, $layer)
     Validate_Archimate_Layer($ARCH_CTX_LAYER)
     Archimate_Register_Legend_Layer($ARCH_CTX_LAYER)
-    !if ($Archimate_Is_Composite())
+    !if ($archimate_is_composite())
         !if (($ARCH_CTX_LAYER != "NONE") && ($ARCH_CTX_LAYER != "INVISIBLE"))
             !$ARCH_CTX_DEFAULT_LAYER = $ARCH_CTX_LAYER
         !endif
