@@ -85,16 +85,9 @@
     !$lastLayer = ""
 
     !while ($remaining != "")
-
         !$pos = %strpos($remaining, $REGISTRY_DEL)
-
         !$layer = %substr($remaining, 0, $pos)
-
-        !$remaining = %substr(
-            $remaining,
-            $pos + %strlen($REGISTRY_DEL)
-        )
-
+        !$remaining = %substr($remaining, $pos + %strlen($REGISTRY_DEL))
         !if ($remaining != "")
             !$newStack = $newStack + $layer + $REGISTRY_DEL
         !endif

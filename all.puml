@@ -1,9 +1,9 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-17 10:14:10 EST
-' Build Commit Hash: e6f6beab4ed251cbe7dd27616efc6b3da17d5997
-' Build Commit Comment: composite nesting refactor v3
+' Generated on: 2026-12-17 14:57:17 EST
+' Build Commit Hash: 89f62132f4f36a4bc307a6a68082b44617c6f0ca
+' Build Commit Comment: composite nesting refactor v4
 ' ========================================================
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
@@ -2642,10 +2642,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !while ($remaining != "")
         !$pos = %strpos($remaining, $REGISTRY_DEL)
         !$layer = %substr($remaining, 0, $pos)
-        !$remaining = %substr(
-            $remaining,
-            $pos + %strlen($REGISTRY_DEL)
-        )
+        !$remaining = %substr($remaining, $pos + %strlen($REGISTRY_DEL))
         !if ($remaining != "")
             !$newStack = $newStack + $layer + $REGISTRY_DEL
         !endif
