@@ -259,6 +259,8 @@
     !endif
 
     !$ARCH_CTX_ENTITY = $archimate_entity($effectiveStereotype)
+    Archimate_Add_Styling_Stereotype( $ARCH_CTX_ENTITY, "Determined Shape" )
+
     !$ARCH_CTX_BASEENTITY = $archimate_base_entity($ARCH_CTX_ENTITY)
     !$ARCH_CTX_LABEL = $archimate_resolve_label( $label, $ARCH_CTX_BASEENTITY )
     
