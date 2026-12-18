@@ -1,0 +1,26 @@
+
+
+!procedure Write_Lib_Style_OntarioHealth_Composite()
+
+<style>
+.documentRegionBody {
+    .composite {
+        .composite-1 {
+            LineStyle $BORDER_LINE_DOT_XL
+        }
+        .composite-2 {
+            LineStyle $BORDER_LINE_DOT_LG
+        }
+        .composite-3 {
+            LineStyle $BORDER_LINE_DOT_MD
+        }
+        .composite-4 {
+            LineStyle $BORDER_LINE_DOT_SM
+        }
+        .composite- 5 {
+            LineStyle $BORDER_LINE_DOT_XS
+        }
+    }
+}
+</style>
+!endprocedure 

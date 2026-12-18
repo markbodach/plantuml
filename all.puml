@@ -1,8 +1,8 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-17 14:57:17 EST
-' Build Commit Hash: 89f62132f4f36a4bc307a6a68082b44617c6f0ca
+' Generated on: 2026-12-18 17:15:19 EST
+' Build Commit Hash: 75eb028843817b84ad548a32f3f7fe6fd2b44c71
 ' Build Commit Comment: composite nesting refactor v4
 ' ========================================================
 !procedure Trigger_Assert($message = "")
@@ -2837,26 +2837,26 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !global $BORDER_3 ?= 3
 !global $BORDER_4 ?= 4
 !global $BORDER_5 ?= 5
-!global $BORDER_LINE_MICRO_XS ?= "1-5"
-!global $BORDER_LINE_MICRO_SM ?= "1-4"
-!global $BORDER_LINE_MICRO_MD ?= "1-3"
-!global $BORDER_LINE_MICRO_LG ?= "2-3"
-!global $BORDER_LINE_MICRO_XL ?= "3-2"
+!global $BORDER_LINE_MICRO_XS ?= "1;5"
+!global $BORDER_LINE_MICRO_SM ?= "1;4"
+!global $BORDER_LINE_MICRO_MD ?= "1;3"
+!global $BORDER_LINE_MICRO_LG ?= "2;3"
+!global $BORDER_LINE_MICRO_XL ?= "3;2"
 !global $BORDER_LINE_DASH_XS ?= "2"
 !global $BORDER_LINE_DASH_SM ?= "4"
 !global $BORDER_LINE_DASH_MD ?= "6"
 !global $BORDER_LINE_DASH_LG ?= "8"
 !global $BORDER_LINE_DASH_XL ?= "10"
-!global $BORDER_LINE_SPACED_XS ?= "4-3"
-!global $BORDER_LINE_SPACED_SM ?= "6-5"
-!global $BORDER_LINE_SPACED_MD ?= "8-6"
-!global $BORDER_LINE_SPACED_LG ?= "11-8"
-!global $BORDER_LINE_SPACED_XL ?= "13-10"
-!global $BORDER_LINE_DOT_XS ?= "2-8"
-!global $BORDER_LINE_DOT_SM ?= "4-8"
-!global $BORDER_LINE_DOT_MD ?= "6-8"
-!global $BORDER_LINE_DOT_LG ?= "8-6"
-!global $BORDER_LINE_DOT_XL ?= "10-5"
+!global $BORDER_LINE_SPACED_XS ?= "4;3"
+!global $BORDER_LINE_SPACED_SM ?= "6;5"
+!global $BORDER_LINE_SPACED_MD ?= "8;6"
+!global $BORDER_LINE_SPACED_LG ?= "11;8"
+!global $BORDER_LINE_SPACED_XL ?= "13;10"
+!global $BORDER_LINE_DOT_XS ?= "2;8"
+!global $BORDER_LINE_DOT_SM ?= "4;8"
+!global $BORDER_LINE_DOT_MD ?= "6;8"
+!global $BORDER_LINE_DOT_LG ?= "8;6"
+!global $BORDER_LINE_DOT_XL ?= "10;5"
 !endprocedure
 !procedure Load_Lib_Theme_StdLib_Corners()
 !global $ROUND_SHARP ?= 1

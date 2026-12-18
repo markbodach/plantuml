@@ -1,7 +1,7 @@
 ========================================================
 Bundle Documentation
 Bundle Name: Theme: ontariohealth
-Generated on: 2026-12-17 14:57:17 EST
+Generated on: 2026-12-18 17:15:19 EST
 ========================================================
 
 ========================================================
@@ -138,6 +138,10 @@ FILE: /c/dev/plantuml/src/themes/ontariohealth/styles/index.puml
 
 ========================================================
 FILE: /c/dev/plantuml/src/themes/ontariohealth/styles/_title.puml
+========================================================
+
+========================================================
+FILE: /c/dev/plantuml/src/themes/ontariohealth/styles/_composite.puml
 ========================================================
 
 STEP 5 :: I18N includes

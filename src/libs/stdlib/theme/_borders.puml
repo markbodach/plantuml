@@ -21,11 +21,11 @@
 ' Border Line Styles - Micro
 ' ============================================================================
 
-!global $BORDER_LINE_MICRO_XS ?= "1-5"
-!global $BORDER_LINE_MICRO_SM ?= "1-4"
-!global $BORDER_LINE_MICRO_MD ?= "1-3"
-!global $BORDER_LINE_MICRO_LG ?= "2-3"
-!global $BORDER_LINE_MICRO_XL ?= "3-2"
+!global $BORDER_LINE_MICRO_XS ?= "1;5"
+!global $BORDER_LINE_MICRO_SM ?= "1;4"
+!global $BORDER_LINE_MICRO_MD ?= "1;3"
+!global $BORDER_LINE_MICRO_LG ?= "2;3"
+!global $BORDER_LINE_MICRO_XL ?= "3;2"
 
 ' ============================================================================
 ' Border Line Styles - Dash
@@ -41,21 +41,21 @@
 ' Border Line Styles - Spaced
 ' ============================================================================
 
-!global $BORDER_LINE_SPACED_XS ?= "4-3"
-!global $BORDER_LINE_SPACED_SM ?= "6-5"
-!global $BORDER_LINE_SPACED_MD ?= "8-6"
-!global $BORDER_LINE_SPACED_LG ?= "11-8"
-!global $BORDER_LINE_SPACED_XL ?= "13-10"
+!global $BORDER_LINE_SPACED_XS ?= "4;3"
+!global $BORDER_LINE_SPACED_SM ?= "6;5"
+!global $BORDER_LINE_SPACED_MD ?= "8;6"
+!global $BORDER_LINE_SPACED_LG ?= "11;8"
+!global $BORDER_LINE_SPACED_XL ?= "13;10"
 
 ' ============================================================================
 ' Border Line Styles - Dot
 ' ============================================================================
 
-!global $BORDER_LINE_DOT_XS ?= "2-8"
-!global $BORDER_LINE_DOT_SM ?= "4-8"
-!global $BORDER_LINE_DOT_MD ?= "6-8"
-!global $BORDER_LINE_DOT_LG ?= "8-6"
-!global $BORDER_LINE_DOT_XL ?= "10-5"
+!global $BORDER_LINE_DOT_XS ?= "2;8"
+!global $BORDER_LINE_DOT_SM ?= "4;8"
+!global $BORDER_LINE_DOT_MD ?= "6;8"
+!global $BORDER_LINE_DOT_LG ?= "8;6"
+!global $BORDER_LINE_DOT_XL ?= "10;5"
 
 
 !endprocedure
