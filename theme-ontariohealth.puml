@@ -257,7 +257,7 @@
         .composite-4 {
             LineStyle $BORDER_LINE_DOT_SM
         }
-        .composite- 5 {
+        .composite-5 {
             LineStyle $BORDER_LINE_DOT_XS
         }
     }
