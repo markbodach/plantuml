@@ -63,7 +63,7 @@
     
     !$typeText = $fontPrefix + $type + $fontSuffix 
     !if ($archimate_is_composite()) 
-        $typeText = $pad_left($pad_right($typeText, 6),2)
+        !$typeText = $pad_left($pad_right($typeText, 6),2)
     !endif
 
     !return $label + "\n" + $typeText

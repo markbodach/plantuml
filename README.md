@@ -26,9 +26,9 @@ theme-panelapp.puml
 
 ## Build Metadata
 
-* Generated on: **2026-12-18 18:17:06 EST**
-* Build Commit Hash: **978fc0f64d6d43509cf283322306499e38356957**
-* Build Commit Comment: **composite nesting refactor v7**
+* Generated on: **2026-12-18 18:41:01 EST**
+* Build Commit Hash: **32b72e0ea119a1105dfe35f467aef22b612c729b**
+* Build Commit Comment: **composite nesting refactor v8**
 
 ## Usage
 
