@@ -6,7 +6,7 @@
         !$style = $ARCH_COMPOSITE_FONTSIZE
         !$size =  $ARCH_COMPOSITE_FONTSIZE
     !endif
-    AddFontSize
+
     !if (%strpos(%lower($label), "<font") < 0)
         !if ($style == "bold")
             !$label = "<b>" + $label + "</b>"
@@ -61,7 +61,12 @@
         !$type = "<u>" + $type + "</u>"
     !endif
     
-    !return $label + "\n" + $fontPrefix + $type + $fontSuffix
+    !$typeText = $fontPrefix + $type + $fontSuffix 
+    !if ($archimate_is_composite()) 
+        $typeText = $pad_left($pad_right($typeText, 6),2)
+    !endif
+
+    !return $label + "\n" + $typeText
 
 !endfunction
 

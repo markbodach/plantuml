@@ -1,9 +1,9 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-18 17:49:17 EST
-' Build Commit Hash: 9a44511a1ff9a1e0a2595e4b11114952df722fa0
-' Build Commit Comment: composite nesting refactor v6
+' Generated on: 2026-12-18 18:17:06 EST
+' Build Commit Hash: 978fc0f64d6d43509cf283322306499e38356957
+' Build Commit Comment: composite nesting refactor v7
 ' ========================================================
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
@@ -2328,7 +2328,6 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
         !$style = $ARCH_COMPOSITE_FONTSIZE
         !$size =  $ARCH_COMPOSITE_FONTSIZE
     !endif
-    AddFontSize
     !if (%strpos(%lower($label), "<font") < 0)
         !if ($style == "bold")
             !$label = "<b>" + $label + "</b>"
@@ -2368,7 +2367,11 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !elseif ($ARCH_TYPE_FONTSTYLE == "underline")
         !$type = "<u>" + $type + "</u>"
     !endif
-    !return $label + "\n" + $fontPrefix + $type + $fontSuffix
+    !$typeText = $fontPrefix + $type + $fontSuffix 
+    !if ($archimate_is_composite()) 
+        $typeText = $pad_left($pad_right($typeText, 6),2)
+    !endif
+    !return $label + "\n" + $typeText
 !endfunction
 !function $archimate_fillcolor_variable($layer)
     !return "ARCH_" + %upper($layer) + "_FILLCOLOR"
