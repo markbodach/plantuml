@@ -284,7 +284,7 @@
 
         Archimate_Add_Styling_Stereotype( "composite", "Generated Composite Marker" )
         Archimate_Add_Styling_Stereotype( $ARCH_CTX_STYLE_LAYER, "Generated CompositeContainer Layer Style" )
-        Archimate_Add_Styling_Stereotype( "composite-region-" + %lower($DOC_CURRENT_REGION), "Generated Composite in Region")
+        Archimate_Add_Styling_Stereotype( "" + %lower($DOC_CURRENT_REGION) +  "-composite", "Generated Composite in Region")
         Archimate_Add_Styling_Stereotype( $ARCH_CTX_STYLE_COMPOSITE, "Generated Composite Instance Style" )
 
     !endif

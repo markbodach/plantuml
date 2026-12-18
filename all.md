@@ -1,7 +1,7 @@
 ========================================================
 Bundle Documentation
 Bundle Name: Core Framework
-Generated on: 2026-12-18 17:34:53 EST
+Generated on: 2026-12-18 17:49:17 EST
 ========================================================
 
 ========================================================
@@ -2272,6 +2272,9 @@ FILE: /c/dev/plantuml/src/libs/stdlib/styles/_document_layout_model.puml
     'EMPTY
     'EMPTY
     'No MinimumWidth set
+    'documentRegionHeader
+    'documentRegionBody
+    'documentRegionFooter
 ========================================================
 FILE: /c/dev/plantuml/src/libs/stdlib/styles/_grid.puml
 ========================================================

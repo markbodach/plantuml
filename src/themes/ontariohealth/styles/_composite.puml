@@ -3,7 +3,7 @@
 !procedure Write_Lib_Style_OntarioHealth_Composite()
 
 <style>
-.composite-region-body {
+.body-composite {
     .composite {
         .composite-1 {
             LineStyle $BORDER_LINE_DOT_XL

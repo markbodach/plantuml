@@ -1,9 +1,9 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Theme: ontariohealth
-' Generated on: 2026-12-18 17:15:19 EST
-' Build Commit Hash: 75eb028843817b84ad548a32f3f7fe6fd2b44c71
-' Build Commit Comment: composite nesting refactor v4
+' Generated on: 2026-12-18 17:49:17 EST
+' Build Commit Hash: 9a44511a1ff9a1e0a2595e4b11114952df722fa0
+' Build Commit Comment: composite nesting refactor v6
 ' ========================================================
 !global $OH_THEME_NAME = "OntarioHealth"
 !global $COLOR_OH_LABEL ?= "#4D4D4D"
@@ -243,7 +243,7 @@
 !endprocedure 
 !procedure Write_Lib_Style_OntarioHealth_Composite()
 <style>
-.documentRegionBody {
+.body-composite {
     .composite {
         .composite-1 {
             LineStyle $BORDER_LINE_DOT_XL
