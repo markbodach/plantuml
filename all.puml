@@ -1,9 +1,9 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-18 18:41:01 EST
-' Build Commit Hash: 32b72e0ea119a1105dfe35f467aef22b612c729b
-' Build Commit Comment: composite nesting refactor v8
+' Generated on: 2026-12-19 07:02:06 EST
+' Build Commit Hash: 60c8675825574f863e2f53e670835cb517e93ddb
+' Build Commit Comment: composite nesting refactor v10
 ' ========================================================
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
@@ -2338,10 +2338,16 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
         !endif
         !$label = "<font size=" + $size + ">" + $label + "</font>"
     !endif
-    !if ($archimate_is_composite()) 
-        !$label = $pad_left($pad_right($label, 6),2)
+    !if ($archimate_is_composite())
+        !$label = $pad_left($pad_right($label, 6), 2)
+    !endif
+    !if ($archimate_is_composite() && $archimate_is_supported_composite_shape($entity))
+        !return $label
     !endif
     !if ($ARCHIMATE_TYPE_IN_LABEL == %false())
+        !return $label
+    !endif
+    !if ($entity == "")
         !return $label
     !endif
     !if ($entity == "")

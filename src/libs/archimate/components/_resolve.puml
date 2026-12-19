@@ -19,13 +19,25 @@
         !$label = "<font size=" + $size + ">" + $label + "</font>"
     !endif
 
-    !if ($archimate_is_composite()) 
-        !$label = $pad_left($pad_right($label, 6),2)
+    ' Apply composite label padding
+    !if ($archimate_is_composite())
+        !$label = $pad_left($pad_right($label, 6), 2)
     !endif
 
+    ' Suppress type labels for composite shapes
+    !if ($archimate_is_composite() && $archimate_is_supported_composite_shape($entity))
+        !return $label
+    !endif
+
+    ' Existing type-label handling
     !if ($ARCHIMATE_TYPE_IN_LABEL == %false())
         !return $label
     !endif
+
+    !if ($entity == "")
+        !return $label
+    !endif
+
 
     !if ($entity == "")
         !return $label
