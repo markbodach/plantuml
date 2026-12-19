@@ -1,7 +1,7 @@
 ' ========================================================
 ' Bundle Documentation
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-19 07:02:06 EST
+' Generated on: 2026-12-19 07:51:27 EST
 ' ========================================================
 
 ' ========================================================
@@ -1949,7 +1949,8 @@
     ' Composite inheritance
     ' Global default
     ' Sprite-derived fallback
-    'REMOVE !$ARCH_CTX_ARCHIMATE_STEREOTYPE = ""
+        ' Preserve the existing ordered, append-only styling stereotype semantics.
+        ' A registry token cannot contain the registry delimiter.
     ' =====================================================
     ' Semantic stereotype resolution
     ' =====================================================

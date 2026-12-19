@@ -171,89 +171,37 @@
 !endfunction
 
 !function $archimate_resolve_label( $label, $baseEntity )
-
     !return $archimate_label( $label, $baseEntity )
-
 !endfunction
 
 
-!procedure Assert_Max_Stereotypes($remaining, $source)
-    !if ($remaining != "")
-        Trigger_Internal_Error( "Maximum of " + $ARCH_CTX_STEREOTYPE_MAX + " stereotypes supported. Remaining=[" + $remaining + "] Source=[" + $source + "]")
-    !endif
-!endprocedure
-
 !procedure Archimate_Add_Styling_Stereotype($value, $source)
 
-    !$assigned = %false()
-
-    !if ($value != "")
-
-        !if ($ARCH_CTX_STEREOTYPE1 == $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
-            !$ARCH_CTX_STEREOTYPE1 = $value
-            !$assigned = %true()
-        !elseif ($ARCH_CTX_STEREOTYPE2 == $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
-            !$ARCH_CTX_STEREOTYPE2 = $value
-            !$assigned = %true()
-        !elseif ($ARCH_CTX_STEREOTYPE3 == $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
-            !$ARCH_CTX_STEREOTYPE3 = $value
-            !$assigned = %true()
-        !elseif ($ARCH_CTX_STEREOTYPE4 == $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
-            !$ARCH_CTX_STEREOTYPE4 = $value
-            !$assigned = %true()
-        !elseif ($ARCH_CTX_STEREOTYPE5 == $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
-            !$ARCH_CTX_STEREOTYPE5 = $value
-            !$assigned = %true()
-        !elseif ($ARCH_CTX_STEREOTYPE6 == $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
-            !$ARCH_CTX_STEREOTYPE6 = $value
-            !$assigned = %true()
-        !elseif ($ARCH_CTX_STEREOTYPE7 == $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
-            !$ARCH_CTX_STEREOTYPE7 = $value
-            !$assigned = %true()
-        !elseif ($ARCH_CTX_STEREOTYPE8 == $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
-            !$ARCH_CTX_STEREOTYPE8 = $value
-            !$assigned = %true()
+    !if (($value != "") && ($value != $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE))
+        ' Preserve the existing ordered, append-only styling stereotype semantics.
+        ' A registry token cannot contain the registry delimiter.
+        !if (%strpos($value, $REGISTRY_DEL) >= 0)
+            Trigger_Internal_Error("Styling stereotype contains registry delimiter. Value=[" + $value + "] Source=[" + $source + "]")
+        !else
+            !$ARCH_CTX_STEREOTYPE_REGISTRY = $ARCH_CTX_STEREOTYPE_REGISTRY + $value + $REGISTRY_DEL
         !endif
-
-
-        !if ($assigned == %false())
-            Trigger_Internal_Error( "Maximum of "+ $ARCH_CTX_STEREOTYPE_MAX + " styling stereotypes supported. " + "Overflow=[" + $value + "] " + "Source=[" + $source + "]" )
-
-        !endif
-
     !endif
 
 !endprocedure
-
 
 
 !procedure Archimate_Parse_StylingStereotypes($stylingStereotypes)
-
-    'REMOVE !$ARCH_CTX_ARCHIMATE_STEREOTYPE = ""
-
-    !$ARCH_CTX_STEREOTYPE1 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
-    !$ARCH_CTX_STEREOTYPE2 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
-    !$ARCH_CTX_STEREOTYPE3 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
-    !$ARCH_CTX_STEREOTYPE4 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
-    !$ARCH_CTX_STEREOTYPE5 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
-    !$ARCH_CTX_STEREOTYPE6 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
-    !$ARCH_CTX_STEREOTYPE7 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
-    !$ARCH_CTX_STEREOTYPE8 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
-
+    !$ARCH_CTX_STEREOTYPE_REGISTRY = $REGISTRY_DEL
     !if ($stylingStereotypes != $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
         !$remaining = $trim($stylingStereotypes)
-
         !while ($remaining != "")
-
             !$token = $pop_first_word($remaining)
-
             Archimate_Add_Styling_Stereotype($token, $stylingStereotypes)
-
             !$remaining = $remove_first_word($remaining)
-
         !endwhile
     !endif
 !endprocedure
+
 
 !procedure Archimate_Build_Context( $label, $shape="", $layer="", $stylingStereotypes=$ARCHIMATE_DEFAULT_STYLING_STEREOTYPE, $entity="" )
 
@@ -354,41 +302,16 @@
 !endprocedure
 
 !function $archimate_styling_stereotypes()
-
-    !$result = ""
-
-    !if ($ARCH_CTX_STEREOTYPE1 != $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
-        !$result = $result + "<<" + $ARCH_CTX_STEREOTYPE1 + ">> "
-    !endif
-
-    !if ($ARCH_CTX_STEREOTYPE2 != $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
-        !$result = $result + "<<" + $ARCH_CTX_STEREOTYPE2 + ">> "
-    !endif
-
-    !if ($ARCH_CTX_STEREOTYPE3 != $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
-        !$result = $result + "<<" + $ARCH_CTX_STEREOTYPE3 + ">> "
-    !endif
-
-    !if ($ARCH_CTX_STEREOTYPE4 != $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
-        !$result = $result + "<<" + $ARCH_CTX_STEREOTYPE4 + ">> "
-    !endif
-
-    !if ($ARCH_CTX_STEREOTYPE5 != $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
-        !$result = $result + "<<" + $ARCH_CTX_STEREOTYPE5 + ">> "
-    !endif
-
-    !if ($ARCH_CTX_STEREOTYPE6 != $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
-        !$result = $result + "<<" + $ARCH_CTX_STEREOTYPE6 + ">> "
-    !endif
-
-    !if ($ARCH_CTX_STEREOTYPE7 != $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
-        !$result = $result + "<<" + $ARCH_CTX_STEREOTYPE7 + ">> "
-    !endif
-
-    !if ($ARCH_CTX_STEREOTYPE8 != $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
-        !$result = $result + "<<" + $ARCH_CTX_STEREOTYPE8 + ">> "
-    !endif
-
+    !$remaining = $ARCH_CTX_STEREOTYPE_REGISTRY
+    !while ($remaining != $REGISTRY_DEL)
+        !$remaining = %substr($remaining, 1)
+        !$pos = %strpos($remaining, $REGISTRY_DEL)
+        !$token = %substr($remaining, 0, $pos)
+        !$remaining = $REGISTRY_DEL + %substr($remaining, $pos + %strlen($REGISTRY_DEL))
+        !if ($token != "")
+            !$result = $result + "<<" + $token + ">> "
+        !endif
+    !endwhile
     !return $result
 
 !endfunction
