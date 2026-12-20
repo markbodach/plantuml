@@ -5,5 +5,5 @@
 
 
 
-
+!global $I18N_DEBUG ?= %false()
 !global $I18N_CODE ?= "EN"

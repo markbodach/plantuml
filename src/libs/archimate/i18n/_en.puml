@@ -3,13 +3,33 @@
     Register_Word_If_Missing("LAYER_NONE","None")
     Register_Word_If_Missing("LAYER_INVISIBLE","Invisible")
 
-    Register_Word_If_Missing("LAYER_MOTIVATION","Motivation Layer")
-    Register_Word_If_Missing("LAYER_STRATEGY","Strategy Layer")
-    Register_Word_If_Missing("LAYER_BUSINESS","Business Layer")
-    Register_Word_If_Missing("LAYER_APPLICATION","Application Layer")
-    Register_Word_If_Missing("LAYER_TECHNOLOGY","Technology Layer")
-    Register_Word_If_Missing("LAYER_PHYSICAL","Physical Layer")
-    Register_Word_If_Missing("LAYER_IMPLEMENTATION","Implementation Layer")
-    Register_Word_If_Missing("LAYER_OTHER","Other Layer")
+    Register_Word_If_Missing("LEGEND_TITLE_ARCHIMATE","Archimate Layers")
+    Register_Word_If_Missing("LEGEND_ARCHIMATE_ENTITY_RECTANGLE", "entity type")
+
+
+    ' Smart Archimate Legend - English
+    Register_Word_If_Missing("LEGEND_LAYER_MOTIVATION", "Motivation")
+    Register_Word_If_Missing("LEGEND_LAYER_MOTIVATION_COMPOSITE", "Motivation Composite")
+
+    Register_Word_If_Missing("LEGEND_LAYER_STRATEGY", "Strategy")
+    Register_Word_If_Missing("LEGEND_LAYER_STRATEGY_COMPOSITE", "Strategy Composite")
+
+    Register_Word_If_Missing("LEGEND_LAYER_BUSINESS", "Business")
+    Register_Word_If_Missing("LEGEND_LAYER_BUSINESS_COMPOSITE", "Business Composite")
+
+    Register_Word_If_Missing("LEGEND_LAYER_APPLICATION", "Application")
+    Register_Word_If_Missing("LEGEND_LAYER_APPLICATION_COMPOSITE", "Application Composite")
+
+    Register_Word_If_Missing("LEGEND_LAYER_TECHNOLOGY", "Technology")
+    Register_Word_If_Missing("LEGEND_LAYER_TECHNOLOGY_COMPOSITE", "Technology Composite")
+
+    Register_Word_If_Missing("LEGEND_LAYER_PHYSICAL", "Physical")
+    Register_Word_If_Missing("LEGEND_LAYER_PHYSICAL_COMPOSITE", "Physical Composite")
+
+    Register_Word_If_Missing("LEGEND_LAYER_IMPLEMENTATION", "Implementation")
+    Register_Word_If_Missing("LEGEND_LAYER_IMPLEMENTATION_COMPOSITE", "Implementation Composite")
+
+
+    Register_Word_If_Missing("LEGEND_LAYER_OTHER","Other Layer")
 
 !endprocedure

@@ -1,9 +1,9 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-20 07:26:16 EST
-' Build Commit Hash: 7f89feab0106fb61468664fe547c0ddc7c94feba
-' Build Commit Comment: Removing Sterotypes1 to 8 v1
+' Generated on: 2026-12-20 08:49:38 EST
+' Build Commit Hash: 2c54c6be73d7f16dc8afecc5893cbc74f43ec92b
+' Build Commit Comment: Smart Legend v1
 ' ========================================================
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
@@ -327,7 +327,15 @@
     !if ($variable_exists_safe($var))
         !return %get_variable_value( $to_var_name($var) )
     !endif
-    !return "??" + %upper($key) + "??"
+    !if ($I18N_DEBUG == %true() )
+        !return "??" + %upper($key) + "??"
+    !else
+        !return $key
+    !endif
+!endfunction
+!function $word_exists($key)
+    !$var = "WORD_" + %upper($key)
+    !return $variable_exists_safe($var)
 !endfunction
 !procedure DocumentCreateAnchor($name, $alias, $stereotype, $widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
     !if ($debug_tf)
@@ -501,6 +509,7 @@ top to bottom direction
 !global $REGISTRY_I18N_WORDS = "I18N_WORDS"
 !global $PAGE_RESET = $REGISTRY_DEL
 !global $REGISTRY_PAGE_RESET = "PAGE_RESET"
+!global $I18N_DEBUG ?= %false()
 !global $I18N_CODE ?= "EN"
 !global $CONTRAST_THRESHOLD ?= 128
 !global $DARKEN_DEFAULT_PERCENT = 5
@@ -2359,6 +2368,16 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
         !return $label
     !endif
     !$type = %lower($type)
+    !$typeKey = "ARCHIMATE_ENTITY_" + %upper($type)
+    !if ($ARCHIMATE_LEGEND_RENDERING)
+        !$typeKey = "LEGEND_" + $typeKey
+    !endif
+    !if ($word_exists($typeKey))
+        !$type = $trim($get_word($typeKey))
+    !endif
+    !if ($type == "")
+        !return $label
+    !endif
     !$fontPrefix = "<font size=" + $ARCH_TYPE_FONTSIZE + ">"
     !$fontSuffix = "</font>"
     !$type = $typePrefix + $type + $typeSuffix
@@ -2468,9 +2487,9 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !$ARCH_CTX_LAYER = $archimate_resolve_layer($ARCH_CTX_ENTITY, $layer)
     Validate_Archimate_Layer($ARCH_CTX_LAYER)
     !$currentRegion = %lower($DOC_CURRENT_REGION)
-!if (($currentRegion == "body") && ($ARCHIMATE_LEGEND_RENDERING == %false()))
-    Archimate_Register_Legend_Layer($ARCH_CTX_LAYER, $archimate_is_composite())
-!endif
+    !if (($currentRegion == "body") && ($ARCHIMATE_LEGEND_RENDERING == %false()))
+        Archimate_Register_Legend_Layer($ARCH_CTX_LAYER, $archimate_is_composite())
+    !endif
     !if ($archimate_is_composite())
         !if (($ARCH_CTX_LAYER != "NONE") && ($ARCH_CTX_LAYER != "INVISIBLE"))
             !$ARCH_CTX_DEFAULT_LAYER = $ARCH_CTX_LAYER
@@ -2671,14 +2690,16 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !$hasElement = $Archimate_Legend_Has_Elements($layer)
     !if ($hasComposite)
         !$alias = "legend_composite_" + $layerLower
-        !$label = $layer + " Composite"
+        !$labelKey = "LEGEND_LAYER_" + $layer + "_COMPOSITE"
+        !$label = $get_word($labelKey)
         ArchComposite($alias, $label, "rectangle", $layerLower)
         EndArchComposite()
         Archimate_Smart_Legend_Chain($alias)
     !endif
     !if ($hasElement)
         !$alias = "legend_element_" + $layerLower
-        !$label = $layer + " Element"
+        !$labelKey = "LEGEND_LAYER_" + $layer
+        !$label = $get_word($labelKey)
         ArchElement($alias, $label, "rectangle", $layerLower)
         Archimate_Smart_Legend_Chain($alias)
     !endif
@@ -3885,7 +3906,6 @@ $shape {
     !endif
 !endprocedure 
 !procedure Load_Lib_I18n_Stdlib_EN()
-    Register_Word_If_Missing("LEGEND_TITLE_ARCHIMATE","Archimate Layers")
     Register_Word_If_Missing("LEGEND_COLUMN_SAMPLE","Sample")
     Register_Word_If_Missing("LEGEND_COLUMN_MEANING","Meaning")
 !endprocedure
@@ -3904,14 +3924,23 @@ $shape {
 !procedure Load_Lib_I18n_Archimate_EN()
     Register_Word_If_Missing("LAYER_NONE","None")
     Register_Word_If_Missing("LAYER_INVISIBLE","Invisible")
-    Register_Word_If_Missing("LAYER_MOTIVATION","Motivation Layer")
-    Register_Word_If_Missing("LAYER_STRATEGY","Strategy Layer")
-    Register_Word_If_Missing("LAYER_BUSINESS","Business Layer")
-    Register_Word_If_Missing("LAYER_APPLICATION","Application Layer")
-    Register_Word_If_Missing("LAYER_TECHNOLOGY","Technology Layer")
-    Register_Word_If_Missing("LAYER_PHYSICAL","Physical Layer")
-    Register_Word_If_Missing("LAYER_IMPLEMENTATION","Implementation Layer")
-    Register_Word_If_Missing("LAYER_OTHER","Other Layer")
+    Register_Word_If_Missing("LEGEND_TITLE_ARCHIMATE","Archimate Layers")
+    Register_Word_If_Missing("LEGEND_ARCHIMATE_ENTITY_RECTANGLE", "entity type")
+    Register_Word_If_Missing("LEGEND_LAYER_MOTIVATION", "Motivation")
+    Register_Word_If_Missing("LEGEND_LAYER_MOTIVATION_COMPOSITE", "Motivation Composite")
+    Register_Word_If_Missing("LEGEND_LAYER_STRATEGY", "Strategy")
+    Register_Word_If_Missing("LEGEND_LAYER_STRATEGY_COMPOSITE", "Strategy Composite")
+    Register_Word_If_Missing("LEGEND_LAYER_BUSINESS", "Business")
+    Register_Word_If_Missing("LEGEND_LAYER_BUSINESS_COMPOSITE", "Business Composite")
+    Register_Word_If_Missing("LEGEND_LAYER_APPLICATION", "Application")
+    Register_Word_If_Missing("LEGEND_LAYER_APPLICATION_COMPOSITE", "Application Composite")
+    Register_Word_If_Missing("LEGEND_LAYER_TECHNOLOGY", "Technology")
+    Register_Word_If_Missing("LEGEND_LAYER_TECHNOLOGY_COMPOSITE", "Technology Composite")
+    Register_Word_If_Missing("LEGEND_LAYER_PHYSICAL", "Physical")
+    Register_Word_If_Missing("LEGEND_LAYER_PHYSICAL_COMPOSITE", "Physical Composite")
+    Register_Word_If_Missing("LEGEND_LAYER_IMPLEMENTATION", "Implementation")
+    Register_Word_If_Missing("LEGEND_LAYER_IMPLEMENTATION_COMPOSITE", "Implementation Composite")
+    Register_Word_If_Missing("LEGEND_LAYER_OTHER","Other Layer")
 !endprocedure
 !procedure Load_Lib_I18n_Archimate_FR()
     Register_Word_If_Missing("LAYER_NONE","Aucune")

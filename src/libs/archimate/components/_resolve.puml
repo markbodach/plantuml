@@ -60,6 +60,19 @@
     '!$type = %upper(%substr($type,0,1)) + %substr($type,1)
     !$type = %lower($type)
 
+    ' Resolve localized entity type
+    !$typeKey = "ARCHIMATE_ENTITY_" + %upper($type)
+    !if ($ARCHIMATE_LEGEND_RENDERING)
+        ' Resolve legend-specific entity type
+        !$typeKey = "LEGEND_" + $typeKey
+    !endif
+    !if ($word_exists($typeKey))
+        !$type = $trim($get_word($typeKey))
+    !endif
+
+    !if ($type == "")
+        !return $label
+    !endif
     
     !$fontPrefix = "<font size=" + $ARCH_TYPE_FONTSIZE + ">"
     !$fontSuffix = "</font>"
@@ -234,9 +247,9 @@
 
     !$currentRegion = %lower($DOC_CURRENT_REGION)
 
-!if (($currentRegion == "body") && ($ARCHIMATE_LEGEND_RENDERING == %false()))
-    Archimate_Register_Legend_Layer($ARCH_CTX_LAYER, $archimate_is_composite())
-!endif
+    !if (($currentRegion == "body") && ($ARCHIMATE_LEGEND_RENDERING == %false()))
+        Archimate_Register_Legend_Layer($ARCH_CTX_LAYER, $archimate_is_composite())
+    !endif
 
 
 

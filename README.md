@@ -26,9 +26,9 @@ theme-panelapp.puml
 
 ## Build Metadata
 
-* Generated on: **2026-12-20 07:26:16 EST**
-* Build Commit Hash: **7f89feab0106fb61468664fe547c0ddc7c94feba**
-* Build Commit Comment: **Removing Sterotypes1 to 8 v1**
+* Generated on: **2026-12-20 08:49:38 EST**
+* Build Commit Hash: **2c54c6be73d7f16dc8afecc5893cbc74f43ec92b**
+* Build Commit Comment: **Smart Legend v1**
 
 ## Usage
 

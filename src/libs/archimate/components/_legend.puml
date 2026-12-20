@@ -53,31 +53,40 @@
     !$ARCHIMATE_LEGEND_LAST_ALIAS = $alias
 !endprocedure
 
-
 !unquoted procedure Archimate_Smart_Legend_Layer($layer)
+
     !$layer = %upper($layer)
     !$layerLower = %lower($layer)
+
     !$hasComposite = $Archimate_Legend_Has_Composites($layer)
     !$hasElement = $Archimate_Legend_Has_Elements($layer)
 
     ' Composite entry
     !if ($hasComposite)
+
         !$alias = "legend_composite_" + $layerLower
-        !$label = $layer + " Composite"
+        !$labelKey = "LEGEND_LAYER_" + $layer + "_COMPOSITE"
+        !$label = $get_word($labelKey)
+
         ArchComposite($alias, $label, "rectangle", $layerLower)
         EndArchComposite()
+
         Archimate_Smart_Legend_Chain($alias)
+
     !endif
 
     ' Element entry
     !if ($hasElement)
         !$alias = "legend_element_" + $layerLower
-        !$label = $layer + " Element"
+        !$labelKey = "LEGEND_LAYER_" + $layer
+        !$label = $get_word($labelKey)
+
         ArchElement($alias, $label, "rectangle", $layerLower)
         Archimate_Smart_Legend_Chain($alias)
     !endif
 
 !endprocedure
+
 
 
 !procedure Archimate_Smart_Legend()
