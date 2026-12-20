@@ -231,7 +231,14 @@
     
     !$ARCH_CTX_LAYER = $archimate_resolve_layer($ARCH_CTX_ENTITY, $layer)
     Validate_Archimate_Layer($ARCH_CTX_LAYER)
-    Archimate_Register_Legend_Layer($ARCH_CTX_LAYER)
+
+    !$currentRegion = %lower($DOC_CURRENT_REGION)
+
+!if (($currentRegion == "body") && ($ARCHIMATE_LEGEND_RENDERING == %false()))
+    Archimate_Register_Legend_Layer($ARCH_CTX_LAYER, $archimate_is_composite())
+!endif
+
+
 
     !if ($archimate_is_composite())
         !if (($ARCH_CTX_LAYER != "NONE") && ($ARCH_CTX_LAYER != "INVISIBLE"))
@@ -249,7 +256,7 @@
 
         Archimate_Add_Styling_Stereotype( "composite", "Generated Composite Marker" )
         Archimate_Add_Styling_Stereotype( $ARCH_CTX_STYLE_LAYER, "Generated CompositeContainer Layer Style" )
-        Archimate_Add_Styling_Stereotype( "" + %lower($DOC_CURRENT_REGION) +  "-composite", "Generated Composite in Region")
+        Archimate_Add_Styling_Stereotype( "" + $currentRegion +  "-composite", "Generated Composite in Region")
         Archimate_Add_Styling_Stereotype( $ARCH_CTX_STYLE_COMPOSITE, "Generated Composite Instance Style" )
 
     !endif
@@ -290,18 +297,12 @@
     !$ARCH_CTX_STYLE_LAYER = ""
     !$ARCH_CTX_STYLE_COMPOSITE = ""
 
-    !$ARCH_CTX_STEREOTYPE1 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
-    !$ARCH_CTX_STEREOTYPE2 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
-    !$ARCH_CTX_STEREOTYPE3 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
-    !$ARCH_CTX_STEREOTYPE4 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
-    !$ARCH_CTX_STEREOTYPE5 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
-    !$ARCH_CTX_STEREOTYPE6 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
-    !$ARCH_CTX_STEREOTYPE7 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
-    !$ARCH_CTX_STEREOTYPE8 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !$ARCH_CTX_STEREOTYPE_REGISTRY = $REGISTRY_DEL
 
 !endprocedure
 
 !function $archimate_styling_stereotypes()
+    !$result = ""
     !$remaining = $ARCH_CTX_STEREOTYPE_REGISTRY
     !while ($remaining != $REGISTRY_DEL)
         !$remaining = %substr($remaining, 1)

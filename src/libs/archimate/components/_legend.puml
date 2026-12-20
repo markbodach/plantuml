@@ -1,9 +1,19 @@
 
-!procedure Archimate_Register_Legend_Layer($layer)
+!procedure Archimate_Register_Legend_Layer($layer, $isComposite=%false())
 
     !$layer = %upper($layer)
-    !if ($token_registered($layer,$ARCHIMATE_LEGEND_EXCLUDE) == %false())
-        Register_Lib_Object($layer,$REGISTRY_ARCHIMATE_LEGEND_LAYERS)
+    !if (($layer != "") && ($token_registered($layer, $ARCHIMATE_LEGEND_EXCLUDE) == %false()))
+        ' Existing unique-layer registration
+        Register_Lib_Object($layer, $REGISTRY_ARCHIMATE_LEGEND_LAYERS)
+
+        ' New instance tracking
+        !if ($isComposite)
+            !$ARCHIMATE_LEGEND_COMPOSITES = $ARCHIMATE_LEGEND_COMPOSITES + $layer + $REGISTRY_DEL
+        !else
+            !$ARCHIMATE_LEGEND_ELEMENTS = $ARCHIMATE_LEGEND_ELEMENTS + $layer + $REGISTRY_DEL
+
+        !endif
+
     !endif
 
 !endprocedure
@@ -13,40 +23,74 @@
     !return $object_registered($layer,$REGISTRY_ARCHIMATE_LEGEND_LAYERS)
 !endfunction
 
+!function $Archimate_Legend_Has_Elements($layer)
+    !return $token_registered(%upper($layer), $ARCHIMATE_LEGEND_ELEMENTS)
+!endfunction
 
-!procedure Archimate_Legend_Row($layer,$color,$label)
+!function $Archimate_Legend_Has_Composites($layer)
+    !return $token_registered(%upper($layer), $ARCHIMATE_LEGEND_COMPOSITES)
+!endfunction
 
-    !if ($Archimate_Legend_Layer_Used($layer))
-        Legend_Row("<back:" + $color + ">       </back>", $label )
-    !endif
-
-!endprocedure
-
-!procedure Archimate_Legend_Layer($layer)
-
-    !$layer = %upper($layer)
-
-    !if ($Archimate_Legend_Layer_Used($layer))
-        !$colorVar = "ARCH_" + $layer + "_FILLCOLOR"
-        !$labelKey = "LAYER_" + $layer
-        Legend_Row( "<back:" + $resolve_variable($colorVar) + ">      </back>", $get_word($labelKey) )
-    !endif
-
-!endprocedure
-
-
-!procedure Archimate_Legend()
-
-    Legend_Begin( $get_word("LEGEND_TITLE_ARCHIMATE"), $get_word("LEGEND_COLUMN_SAMPLE"), $get_word("LEGEND_COLUMN_MEANING") )
-    For_Each_Token_Value( "Archimate_Legend_Layer", $ARCHIMATE_LEGEND_ORDER )
-    Legend_End()
-
-!endprocedure
 
 !procedure Clear_Archimate_Legend()
 
-    Registry_Set( $REGISTRY_ARCHIMATE_LEGEND_LAYERS, $REGISTRY_DEL )
+    Registry_Set($REGISTRY_ARCHIMATE_LEGEND_LAYERS, $REGISTRY_DEL)
+
+    !$ARCHIMATE_LEGEND_ELEMENTS = $REGISTRY_DEL
+    !$ARCHIMATE_LEGEND_COMPOSITES = $REGISTRY_DEL
+
+    !$ARCHIMATE_LEGEND_LAST_ALIAS = ""
+    !$ARCHIMATE_LEGEND_RENDERING = %false()
 
 !endprocedure
 
 
+
+!unquoted procedure Archimate_Smart_Legend_Chain($alias)
+    !if ($ARCHIMATE_LEGEND_LAST_ALIAS != "")
+        $ARCHIMATE_LEGEND_LAST_ALIAS -[hidden]right-> $alias
+    !endif
+    !$ARCHIMATE_LEGEND_LAST_ALIAS = $alias
+!endprocedure
+
+
+!unquoted procedure Archimate_Smart_Legend_Layer($layer)
+    !$layer = %upper($layer)
+    !$layerLower = %lower($layer)
+    !$hasComposite = $Archimate_Legend_Has_Composites($layer)
+    !$hasElement = $Archimate_Legend_Has_Elements($layer)
+
+    ' Composite entry
+    !if ($hasComposite)
+        !$alias = "legend_composite_" + $layerLower
+        !$label = $layer + " Composite"
+        ArchComposite($alias, $label, "rectangle", $layerLower)
+        EndArchComposite()
+        Archimate_Smart_Legend_Chain($alias)
+    !endif
+
+    ' Element entry
+    !if ($hasElement)
+        !$alias = "legend_element_" + $layerLower
+        !$label = $layer + " Element"
+        ArchElement($alias, $label, "rectangle", $layerLower)
+        Archimate_Smart_Legend_Chain($alias)
+    !endif
+
+!endprocedure
+
+
+!procedure Archimate_Smart_Legend()
+
+    ' Initialize rendering state
+    !$ARCHIMATE_LEGEND_LAST_ALIAS = ""
+    !$ARCHIMATE_LEGEND_RENDERING = %true()
+
+    ' Generate entries in canonical Archimate layer order
+    For_Each_Token_Value("Archimate_Smart_Legend_Layer", $ARCHIMATE_LEGEND_ORDER)
+
+    ' Restore rendering state
+    !$ARCHIMATE_LEGEND_RENDERING = %false()
+    !$ARCHIMATE_LEGEND_LAST_ALIAS = ""
+
+!endprocedure

@@ -1,9 +1,9 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-19 07:51:27 EST
-' Build Commit Hash: 14dadaefd09fdcbc759337eceee5f021ceb42168
-' Build Commit Comment: composite nesting refactor v11
+' Generated on: 2026-12-20 07:26:16 EST
+' Build Commit Hash: 7f89feab0106fb61468664fe547c0ddc7c94feba
+' Build Commit Comment: Removing Sterotypes1 to 8 v1
 ' ========================================================
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
@@ -638,10 +638,14 @@ sprite $sprite_arch_implementation_plateau        jar:archimate/implementation-p
 sprite $sprite_arch_implementation_gap            jar:archimate/implementation-gap
 sprite $sprite_arch_other_grouping                jar:archimate/other-grouping
 sprite $sprite_arch_other_location                jar:archimate/other-location
-!global $ARCHIMATE_LEGEND_LAYERS = "|" 
+!global $ARCHIMATE_LEGEND_LAYERS = "|"
 !global $REGISTRY_ARCHIMATE_LEGEND_LAYERS = "ARCHIMATE_LEGEND_LAYERS"
+!global $ARCHIMATE_LEGEND_ELEMENTS = $REGISTRY_DEL
+!global $ARCHIMATE_LEGEND_COMPOSITES = $REGISTRY_DEL
 !global $ARCHIMATE_LEGEND_ORDER ?= "|MOTIVATION|STRATEGY|BUSINESS|APPLICATION|TECHNOLOGY|PHYSICAL|IMPLEMENTATION|"
 !global $ARCHIMATE_LEGEND_EXCLUDE ?= "|NONE|INVISIBLE|OTHER|"
+!global $ARCHIMATE_LEGEND_LAST_ALIAS = ""
+!global $ARCHIMATE_LEGEND_RENDERING = %false()
 !function $strip_prefix($value, $prefix)
     !$prefixWithSeparator = $prefix + "_"
     !if %strpos($value, $prefixWithSeparator) == 0
@@ -2463,7 +2467,10 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !$ARCH_CTX_LABEL = $archimate_resolve_label( $label, $ARCH_CTX_BASEENTITY )
     !$ARCH_CTX_LAYER = $archimate_resolve_layer($ARCH_CTX_ENTITY, $layer)
     Validate_Archimate_Layer($ARCH_CTX_LAYER)
-    Archimate_Register_Legend_Layer($ARCH_CTX_LAYER)
+    !$currentRegion = %lower($DOC_CURRENT_REGION)
+!if (($currentRegion == "body") && ($ARCHIMATE_LEGEND_RENDERING == %false()))
+    Archimate_Register_Legend_Layer($ARCH_CTX_LAYER, $archimate_is_composite())
+!endif
     !if ($archimate_is_composite())
         !if (($ARCH_CTX_LAYER != "NONE") && ($ARCH_CTX_LAYER != "INVISIBLE"))
             !$ARCH_CTX_DEFAULT_LAYER = $ARCH_CTX_LAYER
@@ -2476,7 +2483,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
         !$ARCH_CTX_STYLE_COMPOSITE = "composite-" + $ARCH_CTX_COUNT
         Archimate_Add_Styling_Stereotype( "composite", "Generated Composite Marker" )
         Archimate_Add_Styling_Stereotype( $ARCH_CTX_STYLE_LAYER, "Generated CompositeContainer Layer Style" )
-        Archimate_Add_Styling_Stereotype( "" + %lower($DOC_CURRENT_REGION) +  "-composite", "Generated Composite in Region")
+        Archimate_Add_Styling_Stereotype( "" + $currentRegion +  "-composite", "Generated Composite in Region")
         Archimate_Add_Styling_Stereotype( $ARCH_CTX_STYLE_COMPOSITE, "Generated Composite Instance Style" )
     !endif
     !$ARCH_CTX_SHAPE = $archimate_resolve_shape( $ARCH_CTX_BASEENTITY, $shape )
@@ -2502,16 +2509,10 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !$ARCH_CTX_LAYER_STACK = ""
     !$ARCH_CTX_STYLE_LAYER = ""
     !$ARCH_CTX_STYLE_COMPOSITE = ""
-    !$ARCH_CTX_STEREOTYPE1 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
-    !$ARCH_CTX_STEREOTYPE2 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
-    !$ARCH_CTX_STEREOTYPE3 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
-    !$ARCH_CTX_STEREOTYPE4 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
-    !$ARCH_CTX_STEREOTYPE5 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
-    !$ARCH_CTX_STEREOTYPE6 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
-    !$ARCH_CTX_STEREOTYPE7 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
-    !$ARCH_CTX_STEREOTYPE8 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !$ARCH_CTX_STEREOTYPE_REGISTRY = $REGISTRY_DEL
 !endprocedure
 !function $archimate_styling_stereotypes()
+    !$result = ""
     !$remaining = $ARCH_CTX_STEREOTYPE_REGISTRY
     !while ($remaining != $REGISTRY_DEL)
         !$remaining = %substr($remaining, 1)
@@ -2630,35 +2631,64 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     Assert_If( ($ARCH_CTX_COUNT < 0),"Archimate Composite depth (" + $ARCH_CTX_COUNT + ") became negative")
     !$ARCH_CTX_DEFAULT_LAYER = $archimate_layer_pop()
 !endprocedure
-!procedure Archimate_Register_Legend_Layer($layer)
+!procedure Archimate_Register_Legend_Layer($layer, $isComposite=%false())
     !$layer = %upper($layer)
-    !if ($token_registered($layer,$ARCHIMATE_LEGEND_EXCLUDE) == %false())
-        Register_Lib_Object($layer,$REGISTRY_ARCHIMATE_LEGEND_LAYERS)
+    !if (($layer != "") && ($token_registered($layer, $ARCHIMATE_LEGEND_EXCLUDE) == %false()))
+        Register_Lib_Object($layer, $REGISTRY_ARCHIMATE_LEGEND_LAYERS)
+        !if ($isComposite)
+            !$ARCHIMATE_LEGEND_COMPOSITES = $ARCHIMATE_LEGEND_COMPOSITES + $layer + $REGISTRY_DEL
+        !else
+            !$ARCHIMATE_LEGEND_ELEMENTS = $ARCHIMATE_LEGEND_ELEMENTS + $layer + $REGISTRY_DEL
+        !endif
     !endif
 !endprocedure
 !function $Archimate_Legend_Layer_Used($layer)
     !return $object_registered($layer,$REGISTRY_ARCHIMATE_LEGEND_LAYERS)
 !endfunction
-!procedure Archimate_Legend_Row($layer,$color,$label)
-    !if ($Archimate_Legend_Layer_Used($layer))
-        Legend_Row("<back:" + $color + ">       </back>", $label )
-    !endif
-!endprocedure
-!procedure Archimate_Legend_Layer($layer)
-    !$layer = %upper($layer)
-    !if ($Archimate_Legend_Layer_Used($layer))
-        !$colorVar = "ARCH_" + $layer + "_FILLCOLOR"
-        !$labelKey = "LAYER_" + $layer
-        Legend_Row( "<back:" + $resolve_variable($colorVar) + ">      </back>", $get_word($labelKey) )
-    !endif
-!endprocedure
-!procedure Archimate_Legend()
-    Legend_Begin( $get_word("LEGEND_TITLE_ARCHIMATE"), $get_word("LEGEND_COLUMN_SAMPLE"), $get_word("LEGEND_COLUMN_MEANING") )
-    For_Each_Token_Value( "Archimate_Legend_Layer", $ARCHIMATE_LEGEND_ORDER )
-    Legend_End()
-!endprocedure
+!function $Archimate_Legend_Has_Elements($layer)
+    !return $token_registered(%upper($layer), $ARCHIMATE_LEGEND_ELEMENTS)
+!endfunction
+!function $Archimate_Legend_Has_Composites($layer)
+    !return $token_registered(%upper($layer), $ARCHIMATE_LEGEND_COMPOSITES)
+!endfunction
 !procedure Clear_Archimate_Legend()
-    Registry_Set( $REGISTRY_ARCHIMATE_LEGEND_LAYERS, $REGISTRY_DEL )
+    Registry_Set($REGISTRY_ARCHIMATE_LEGEND_LAYERS, $REGISTRY_DEL)
+    !$ARCHIMATE_LEGEND_ELEMENTS = $REGISTRY_DEL
+    !$ARCHIMATE_LEGEND_COMPOSITES = $REGISTRY_DEL
+    !$ARCHIMATE_LEGEND_LAST_ALIAS = ""
+    !$ARCHIMATE_LEGEND_RENDERING = %false()
+!endprocedure
+!unquoted procedure Archimate_Smart_Legend_Chain($alias)
+    !if ($ARCHIMATE_LEGEND_LAST_ALIAS != "")
+        $ARCHIMATE_LEGEND_LAST_ALIAS -[hidden]right-> $alias
+    !endif
+    !$ARCHIMATE_LEGEND_LAST_ALIAS = $alias
+!endprocedure
+!unquoted procedure Archimate_Smart_Legend_Layer($layer)
+    !$layer = %upper($layer)
+    !$layerLower = %lower($layer)
+    !$hasComposite = $Archimate_Legend_Has_Composites($layer)
+    !$hasElement = $Archimate_Legend_Has_Elements($layer)
+    !if ($hasComposite)
+        !$alias = "legend_composite_" + $layerLower
+        !$label = $layer + " Composite"
+        ArchComposite($alias, $label, "rectangle", $layerLower)
+        EndArchComposite()
+        Archimate_Smart_Legend_Chain($alias)
+    !endif
+    !if ($hasElement)
+        !$alias = "legend_element_" + $layerLower
+        !$label = $layer + " Element"
+        ArchElement($alias, $label, "rectangle", $layerLower)
+        Archimate_Smart_Legend_Chain($alias)
+    !endif
+!endprocedure
+!procedure Archimate_Smart_Legend()
+    !$ARCHIMATE_LEGEND_LAST_ALIAS = ""
+    !$ARCHIMATE_LEGEND_RENDERING = %true()
+    For_Each_Token_Value("Archimate_Smart_Legend_Layer", $ARCHIMATE_LEGEND_ORDER)
+    !$ARCHIMATE_LEGEND_RENDERING = %false()
+    !$ARCHIMATE_LEGEND_LAST_ALIAS = ""
 !endprocedure
 !procedure Reset_Page_Archimate()
     Breakpoint_If( "ARCHIMATE_PAGE_RESET_COMPOSITE", ($ARCH_CTX_COUNT > 0), "Resetting page while composite depth=[" + $ARCH_CTX_COUNT + "]" )

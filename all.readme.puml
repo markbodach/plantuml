@@ -1,7 +1,7 @@
 ' ========================================================
 ' Bundle Documentation
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-19 07:51:27 EST
+' Generated on: 2026-12-20 07:26:16 EST
 ' ========================================================
 
 ' ========================================================
@@ -1967,6 +1967,13 @@
 ' FILE: /c/dev/plantuml/src/libs/archimate/components/_legend.puml
 ' ========================================================
 
+        ' Existing unique-layer registration
+        ' New instance tracking
+    ' Composite entry
+    ' Element entry
+    ' Initialize rendering state
+    ' Generate entries in canonical Archimate layer order
+    ' Restore rendering state
 ' ========================================================
 ' FILE: /c/dev/plantuml/src/libs/archimate/components/_new_page.puml
 ' ========================================================
