@@ -16,7 +16,7 @@
     !global $ARCH_LABEL_FONTSIZE ?= $ARCH_DEFAULT_FONTSIZE
 
     !global $ARCH_COMPOSITE_LABEL_FONTSTYLE ?= "bold"
-    !global $ARCH_COMPOSITE_FONTSIZE ?= $ARCH_DEFAULT_FONTSIZE + 2
+    !global $ARCH_COMPOSITE_LABEL_FONTSIZE ?= $ARCH_DEFAULT_FONTSIZE + 2
 
     
     'Not sure what these are doing

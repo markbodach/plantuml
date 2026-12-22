@@ -1,9 +1,9 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-22 08:37:33 EST
-' Build Commit Hash: a51f70cb10c55c01b4f7946c93eb36c144465452
-' Build Commit Comment: Font size refactoring v1
+' Generated on: 2026-12-22 08:47:48 EST
+' Build Commit Hash: a6956ee1c6adea81b62fe96c6dd1c1546c3cb41a
+' Build Commit Comment: Font size refactoring v2
 ' ========================================================
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
@@ -2332,8 +2332,8 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !$style = $ARCH_LABEL_FONTSTYLE
     !$size =  $ARCH_LABEL_FONTSIZE
     !if ($archimate_is_composite()) 
-        !$style = $ARCH_COMPOSITE_FONTSTYLE
-        !$size =  $ARCH_COMPOSITE_FONTSIZE
+        !$style = $ARCH_COMPOSITE_LABEL_FONTSTYLE
+        !$size =  $ARCH_COMPOSITE_LABEL_FONTSIZE
     !endif
     !if ($FONT_DEBUG == %true() )
         !$debugFont = " {" + $style + ":" + $size + "}"
@@ -2355,9 +2355,6 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
         !return $label
     !endif
     !if ($ARCHIMATE_TYPE_IN_LABEL == %false())
-        !return $label
-    !endif
-    !if ($entity == "")
         !return $label
     !endif
     !if ($entity == "")
@@ -2973,7 +2970,7 @@ Inherit_If("SIZE_LINE_TITLE", "SIZE_LINE")
     !global $ARCH_LABEL_FONTSTYLE ?= "bold"
     !global $ARCH_LABEL_FONTSIZE ?= $ARCH_DEFAULT_FONTSIZE
     !global $ARCH_COMPOSITE_LABEL_FONTSTYLE ?= "bold"
-    !global $ARCH_COMPOSITE_FONTSIZE ?= $ARCH_DEFAULT_FONTSIZE + 2
+    !global $ARCH_COMPOSITE_LABEL_FONTSIZE ?= $ARCH_DEFAULT_FONTSIZE + 2
     !global $ARCH_RELATIONSHIP_FONTSIZE ?= $FONT_SIZE_ARROW
     !global $ARCH_TECHNOLOGY_TYPE_FONTSIZE ?= $FONT_SIZE_LEGEND
     !global $ARCHIMATE_TYPE_IN_LABEL_PREFIX ?= "("

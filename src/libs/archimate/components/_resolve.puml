@@ -4,8 +4,8 @@
     !$style = $ARCH_LABEL_FONTSTYLE
     !$size =  $ARCH_LABEL_FONTSIZE
     !if ($archimate_is_composite()) 
-        !$style = $ARCH_COMPOSITE_FONTSTYLE
-        !$size =  $ARCH_COMPOSITE_FONTSIZE
+        !$style = $ARCH_COMPOSITE_LABEL_FONTSTYLE
+        !$size =  $ARCH_COMPOSITE_LABEL_FONTSIZE
     !endif
 
     !if ($FONT_DEBUG == %true() )
@@ -38,11 +38,6 @@
     !if ($ARCHIMATE_TYPE_IN_LABEL == %false())
         !return $label
     !endif
-
-    !if ($entity == "")
-        !return $label
-    !endif
-
 
     !if ($entity == "")
         !return $label
