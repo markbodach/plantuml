@@ -26,9 +26,9 @@ theme-panelapp.puml
 
 ## Build Metadata
 
-* Generated on: **2026-12-22 16:41:25 EST**
-* Build Commit Hash: **c513ce462f017a75216250bdc807489870a0462a**
-* Build Commit Comment: **Font size refactoring v3**
+* Generated on: **2026-12-22 17:47:23 EST**
+* Build Commit Hash: **5a9cb52c8d1620038bdfc4b2b644b914d8a3ef00**
+* Build Commit Comment: **Font size refactoring v4**
 
 ## Usage
 
