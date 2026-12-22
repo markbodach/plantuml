@@ -13,6 +13,7 @@
 !include _title.puml
 !include _element.puml
 !include _component.puml
+!include _legend.puml
 !include _series.puml
 
 
@@ -35,6 +36,7 @@
     Write_Lib_Style_Stdlib_Element()
     Write_Lib_Style_Stdlib_Component()
 
+    Write_Lib_Style_Stdlib_Legend()
     Write_Lib_Style_Stdlib_Series()    
 
 !endprocedure

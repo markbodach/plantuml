@@ -144,7 +144,10 @@
 '---------------------------------------------------------
 !include _corruption_detection.puml
 
+!include _stereotypes.puml
 !include _new_page.puml
+
+!include _headings.puml
 
 !include _title.puml
 !include _legend.puml

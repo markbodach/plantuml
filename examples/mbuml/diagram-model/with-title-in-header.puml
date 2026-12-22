@@ -26,7 +26,7 @@ Load_Lib_All()
 
 DocumentHeader()
 
-    DocumentTitle(" 2Using DiagramWidth, ariaHidden, label.anchor, size0")
+    Title(" 2Using DiagramWidth, ariaHidden, label.anchor, size0")
 
 DocumentHeaderEnd()
 
@@ -60,7 +60,7 @@ DocumentBodyEnd()
 
 DocumentFooter()
 
-    DocumentLegendComposite("<b>Archimate Layers</b>")
+    LegendComposite("<b>Archimate Layers</b>")
 
         rectangle "Application Item" as legend_application <<application>><<legendItemRect>>
         rectangle "Business Item" as legend_business <<business>><<legendItemRect>>
@@ -69,7 +69,7 @@ DocumentFooter()
         legend_business -[hidden]right-> legend_application
         legend_application -[hidden]right-> legend_technology
 
-    DocumentLegendCompositeEnd()
+    LegendCompositeEnd()
 
     RegionFirst(DOC_LEGEND)
     RegionLast(DOC_LEGEND)

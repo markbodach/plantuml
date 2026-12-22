@@ -2,12 +2,16 @@
 ' LEGEND
 ' ========================================================
 
-!procedure DocumentLegendComposite($title)
-    card "$title" as DOC_LEGEND <<legend>> {
+!procedure LegendComposite($title, $stylingStereotypes="")
+
+    !$stereotypes = $build_stereotypes("legend", $stylingStereotypes)
+    
+    rectangle "$title" as DOC_LEGEND $stereotypes {
+
 !endprocedure
 
 
-!procedure DocumentLegendCompositeEnd()
+!procedure LegendCompositeEnd()
     }
 !endprocedure
 

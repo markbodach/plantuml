@@ -15,6 +15,7 @@
 
 !include _title.puml
 !include _component.puml
+!include _legend.puml
 
 
 
@@ -35,5 +36,7 @@
     Load_Lib_Theme_StdLib_Icons()
     Load_Lib_Theme_StdLib_Title()
     Load_Lib_Theme_StdLib_Component()
+
+    Load_Lib_Theme_StdLib_Legend()
     
 !endprocedure

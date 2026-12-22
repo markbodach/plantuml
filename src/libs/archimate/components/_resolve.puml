@@ -279,6 +279,16 @@
 
     !endif
 
+    !if ($ARCHIMATE_LEGEND_RENDERING == %true())
+        Archimate_Add_Styling_Stereotype("legend-item", "Generated Legend Item")
+        !if ($archimate_is_composite())
+            Archimate_Add_Styling_Stereotype("legend-item-composite", "Generated Legend Composite Item")
+        !else
+            Archimate_Add_Styling_Stereotype("legend-item-element", "Generated Legend Element Item")
+        !endif
+    !endif
+
+
     !$ARCH_CTX_SHAPE = $archimate_resolve_shape( $ARCH_CTX_BASEENTITY, $shape )
     !if ($archimate_has_external_label($ARCH_CTX_SHAPE) == %true() ) 
         Archimate_Add_Styling_Stereotype( "external-label", "Label is external" )

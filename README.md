@@ -26,9 +26,9 @@ theme-panelapp.puml
 
 ## Build Metadata
 
-* Generated on: **2026-12-22 08:47:48 EST**
-* Build Commit Hash: **a6956ee1c6adea81b62fe96c6dd1c1546c3cb41a**
-* Build Commit Comment: **Font size refactoring v2**
+* Generated on: **2026-12-22 16:41:25 EST**
+* Build Commit Hash: **c513ce462f017a75216250bdc807489870a0462a**
+* Build Commit Comment: **Font size refactoring v3**
 
 ## Usage
 
@@ -322,7 +322,9 @@ This tree maps out exactly how the source code files were evaluated and sequence
         └── _lighten.puml
         └── _resolver.puml
         └── _corruption_detection.puml
+        └── _stereotypes.puml
         └── _new_page.puml
+        └── _headings.puml
         └── _title.puml
         └── _legend.puml
       └── archimate/components/index.puml
@@ -349,6 +351,7 @@ This tree maps out exactly how the source code files were evaluated and sequence
         └── _icons.puml
         └── _title.puml
         └── _component.puml
+        └── _legend.puml
       └── archimate/theme/index.puml
         └── _fonts.puml
         └── _colors.puml
@@ -370,6 +373,7 @@ This tree maps out exactly how the source code files were evaluated and sequence
         └── _title.puml
         └── _element.puml
         └── _component.puml
+        └── _legend.puml
         └── _series.puml
       └── archimate/styles/index.puml
         └── _element.puml

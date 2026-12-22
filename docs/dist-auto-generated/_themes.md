@@ -14,6 +14,7 @@ Generated theme distribution bundles.
     └── _colors.puml
     └── _fonts.puml
     └── _layout.puml
+    └── _legend.puml
     └── _title.puml
   └── components/index.puml
     └── _title.puml

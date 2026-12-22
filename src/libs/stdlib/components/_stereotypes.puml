@@ -1,0 +1,20 @@
+!function $build_stereotypes($base, $stylingStereotypes="")
+
+    !$result = ""
+
+    !if ($base != "")
+        !$result = "<<" + $base + ">> "
+    !endif
+
+    !$remaining = $trim($stylingStereotypes)
+
+    !while ($remaining != "")
+        !$token = $pop_first_word($remaining)
+        !$result = $result + "<<" + $token + ">> "
+        !$remaining = $remove_first_word($remaining)
+    !endwhile
+
+    !return $result
+
+!endfunction
+

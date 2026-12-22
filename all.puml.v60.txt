@@ -1652,20 +1652,20 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     newpage
     New_Page_AFTER()
 !endprocedure
-!procedure DocumentTitleRel()
+!procedure TitleRel()
     RegionFirst(DOC_TITLE) 
     RegionLast(DOC_TITLE) 
 !endprocedure
-!procedure DocumentTitle($title)
+!procedure Title($title)
     rectangle "$title" as DOC_TITLE <<title>><<fullWidth>>
-    DocumentTitleRel()
+    TitleRel()
 !endprocedure
-!procedure DocumentTitleComposite($title)
+!procedure TitleComposite($title)
     rectangle "$title" as DOC_TITLE <<title>><<fullWidth>> {
 !endprocedure
-!procedure DocumentTitleCompositeEnd()
+!procedure TitleCompositeEnd()
     }
-    DocumentTitleRel()
+    TitleRel()
 !endprocedure
 !function $heading_underline($color, $length = 6, $size = 10, $character = "▄", $gapSize = 3, $preNL = %true(), $postNL = %true() )
     !if ($length == 0)
@@ -1722,10 +1722,10 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !function $h6($label)
     !return $add_heading_index($label, 6)
 !endfunction
-!procedure DocumentLegendComposite($title)
+!procedure LegendComposite($title)
     card "$title" as DOC_LEGEND <<legend>> {
 !endprocedure
-!procedure DocumentLegendCompositeEnd()
+!procedure LegendCompositeEnd()
     }
 !endprocedure
 !function $Legend_Column_Count($c1="",$c2="",$c3="",$c4="",$c5="")
@@ -2677,13 +2677,13 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !$ARCHIMATE_LEGEND_LAST_ALIAS = ""
     !$ARCHIMATE_LEGEND_RENDERING = %false()
 !endprocedure
-!unquoted procedure Archimate_Smart_Legend_Chain($alias)
+!unquoted procedure ArchLegend_Chain($alias)
     !if ($ARCHIMATE_LEGEND_LAST_ALIAS != "")
         $ARCHIMATE_LEGEND_LAST_ALIAS -[hidden]right-> $alias
     !endif
     !$ARCHIMATE_LEGEND_LAST_ALIAS = $alias
 !endprocedure
-!unquoted procedure Archimate_Smart_Legend_Layer($layer)
+!unquoted procedure ArchLegend_Layer($layer)
     !$layer = %upper($layer)
     !$layerLower = %lower($layer)
     !$hasComposite = $Archimate_Legend_Has_Composites($layer)
@@ -2694,20 +2694,20 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
         !$label = $get_word($labelKey)
         ArchComposite($alias, $label, "rectangle", $layerLower)
         EndArchComposite()
-        Archimate_Smart_Legend_Chain($alias)
+        ArchLegend_Chain($alias)
     !endif
     !if ($hasElement)
         !$alias = "legend_element_" + $layerLower
         !$labelKey = "LEGEND_LAYER_" + $layer
         !$label = $get_word($labelKey)
         ArchElement($alias, $label, "rectangle", $layerLower)
-        Archimate_Smart_Legend_Chain($alias)
+        ArchLegend_Chain($alias)
     !endif
 !endprocedure
-!procedure Archimate_Smart_Legend()
+!procedure ArchLegend()
     !$ARCHIMATE_LEGEND_LAST_ALIAS = ""
     !$ARCHIMATE_LEGEND_RENDERING = %true()
-    For_Each_Token_Value("Archimate_Smart_Legend_Layer", $ARCHIMATE_LEGEND_ORDER)
+    For_Each_Token_Value("ArchLegend_Layer", $ARCHIMATE_LEGEND_ORDER)
     !$ARCHIMATE_LEGEND_RENDERING = %false()
     !$ARCHIMATE_LEGEND_LAST_ALIAS = ""
 !endprocedure

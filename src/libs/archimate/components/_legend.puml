@@ -46,14 +46,14 @@
 
 
 
-!unquoted procedure Archimate_Smart_Legend_Chain($alias)
+!unquoted procedure ArchLegend_Chain($alias)
     !if ($ARCHIMATE_LEGEND_LAST_ALIAS != "")
         $ARCHIMATE_LEGEND_LAST_ALIAS -[hidden]right-> $alias
     !endif
     !$ARCHIMATE_LEGEND_LAST_ALIAS = $alias
 !endprocedure
 
-!unquoted procedure Archimate_Smart_Legend_Layer($layer)
+!unquoted procedure ArchLegend_Layer($layer)
 
     !$layer = %upper($layer)
     !$layerLower = %lower($layer)
@@ -71,7 +71,7 @@
         ArchComposite($alias, $label, "rectangle", $layerLower)
         EndArchComposite()
 
-        Archimate_Smart_Legend_Chain($alias)
+        ArchLegend_Chain($alias)
 
     !endif
 
@@ -82,21 +82,21 @@
         !$label = $get_word($labelKey)
 
         ArchElement($alias, $label, "rectangle", $layerLower)
-        Archimate_Smart_Legend_Chain($alias)
+        ArchLegend_Chain($alias)
     !endif
 
 !endprocedure
 
 
 
-!procedure Archimate_Smart_Legend()
+!procedure ArchLegend()
 
     ' Initialize rendering state
     !$ARCHIMATE_LEGEND_LAST_ALIAS = ""
     !$ARCHIMATE_LEGEND_RENDERING = %true()
 
     ' Generate entries in canonical Archimate layer order
-    For_Each_Token_Value("Archimate_Smart_Legend_Layer", $ARCHIMATE_LEGEND_ORDER)
+    For_Each_Token_Value("ArchLegend_Layer", $ARCHIMATE_LEGEND_ORDER)
 
     ' Restore rendering state
     !$ARCHIMATE_LEGEND_RENDERING = %false()
