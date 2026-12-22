@@ -1,9 +1,9 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-20 08:49:38 EST
-' Build Commit Hash: 2c54c6be73d7f16dc8afecc5893cbc74f43ec92b
-' Build Commit Comment: Smart Legend v1
+' Generated on: 2026-12-22 08:07:12 EST
+' Build Commit Hash: ad100a50b9dacd2cf4673845586befec5a2a6132
+' Build Commit Comment: Smart Legend v2
 ' ========================================================
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
@@ -341,7 +341,7 @@
     !if ($debug_tf)
         card "$name" as $alias <<layoutAnchor>> <<$stereotype>> <<$widthStereo>> <<layoutAnchorDebug>>
     !else
-        card " " as $alias <<layoutAnchor>> <<$stereotype>> <<$widthStereo>>
+        card $DOC_NBSP as $alias <<layoutAnchor>> <<$stereotype>> <<$widthStereo>>
     !endif
 !endprocedure
 !procedure DocumentCreateRel($top, $bottom, $debug_tf=$DOC_DEBUG)
@@ -535,6 +535,7 @@ top to bottom direction
 !global $DOC_BODY_LAST  = ""
 !global $DOC_FOOTER_FIRST = ""
 !global $DOC_FOOTER_LAST  = ""
+!global $DOC_NBSP = "<U+00A0>" 
 !global $ARCHIMATE_LIB_ENABLED ?= %false()
 !global $ARCHIMATE_DEFAULT_LAYER ?= ""
 !global $ARCHIMATE_RECTANGLE_ONLY ?= %false()
@@ -2341,7 +2342,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
         !elseif ($style == "underline")
             !$label = "<u>" + $label + "</u>"
         !endif
-        !$label = "<font size=" + $size + ">" + $label + "</font>"
+        !$label = "<font size=" + $size + ">" + $label + "[" + $size +"]</font>"
     !endif
     !if ($archimate_is_composite())
         !$label = $pad_left($pad_right($label, 6), 2)
@@ -2379,7 +2380,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
         !return $label
     !endif
     !$fontPrefix = "<font size=" + $ARCH_TYPE_FONTSIZE + ">"
-    !$fontSuffix = "</font>"
+    !$fontSuffix = "["+ $ARCH_TYPE_FONTSIZE +"]</font>"
     !$type = $typePrefix + $type + $typeSuffix
     !if ($ARCH_TYPE_FONTSTYLE == "bold")
         !$type = "<b>" + $type + "</b>"

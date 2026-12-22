@@ -25,3 +25,5 @@
 
 !global $DOC_FOOTER_FIRST = ""
 !global $DOC_FOOTER_LAST  = ""
+!global $DOC_NBSP = "<U+00A0>" 
+'"<U+2007>"

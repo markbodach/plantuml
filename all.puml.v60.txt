@@ -2327,10 +2327,10 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !endif
 !endprocedure
 !function $archimate_label( $label, $entity)
-    !$style = $ARCH_LABEL_FONTSIZE
+    !$style = $ARCH_LABEL_FONTSTYLE
     !$size =  $ARCH_LABEL_FONTSIZE
     !if ($archimate_is_composite()) 
-        !$style = $ARCH_COMPOSITE_FONTSIZE
+        !$style = $ARCH_COMPOSITE_FONTSTYLE
         !$size =  $ARCH_COMPOSITE_FONTSIZE
     !endif
     !if (%strpos(%lower($label), "<font") < 0)

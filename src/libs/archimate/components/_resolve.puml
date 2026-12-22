@@ -16,7 +16,7 @@
             !$label = "<u>" + $label + "</u>"
         !endif
 
-        !$label = "<font size=" + $size + ">" + $label + "</font>"
+        !$label = "<font size=" + $size + ">" + $label + "[" + $size +"]</font>"
     !endif
 
     ' Apply composite label padding
@@ -75,7 +75,7 @@
     !endif
     
     !$fontPrefix = "<font size=" + $ARCH_TYPE_FONTSIZE + ">"
-    !$fontSuffix = "</font>"
+    !$fontSuffix = "["+ $ARCH_TYPE_FONTSIZE +"]</font>"
 
     !$type = $typePrefix + $type + $typeSuffix
     !if ($ARCH_TYPE_FONTSTYLE == "bold")
