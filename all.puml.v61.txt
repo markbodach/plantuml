@@ -1,9 +1,9 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-16 15:05:01 EST
-' Build Commit Hash: 1b6744b245bd56e940ab4db3a1713a698c1218df
-' Build Commit Comment: composite nesting refactor v2
+' Generated on: 2026-12-22 08:21:13 EST
+' Build Commit Hash: a51f70cb10c55c01b4f7946c93eb36c144465452
+' Build Commit Comment: Font size refactoring v1
 ' ========================================================
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
@@ -327,13 +327,21 @@
     !if ($variable_exists_safe($var))
         !return %get_variable_value( $to_var_name($var) )
     !endif
-    !return "??" + %upper($key) + "??"
+    !if ($I18N_DEBUG == %true() )
+        !return "??" + %upper($key) + "??"
+    !else
+        !return $key
+    !endif
+!endfunction
+!function $word_exists($key)
+    !$var = "WORD_" + %upper($key)
+    !return $variable_exists_safe($var)
 !endfunction
 !procedure DocumentCreateAnchor($name, $alias, $stereotype, $widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
     !if ($debug_tf)
         card "$name" as $alias <<layoutAnchor>> <<$stereotype>> <<$widthStereo>> <<layoutAnchorDebug>>
     !else
-        card " " as $alias <<layoutAnchor>> <<$stereotype>> <<$widthStereo>>
+        card "$DOC_NBSP" as $alias <<layoutAnchor>> <<$stereotype>> <<$widthStereo>>
     !endif
 !endprocedure
 !procedure DocumentCreateRel($top, $bottom, $debug_tf=$DOC_DEBUG)
@@ -501,6 +509,7 @@ top to bottom direction
 !global $REGISTRY_I18N_WORDS = "I18N_WORDS"
 !global $PAGE_RESET = $REGISTRY_DEL
 !global $REGISTRY_PAGE_RESET = "PAGE_RESET"
+!global $I18N_DEBUG ?= %false()
 !global $I18N_CODE ?= "EN"
 !global $CONTRAST_THRESHOLD ?= 128
 !global $DARKEN_DEFAULT_PERCENT = 5
@@ -526,6 +535,7 @@ top to bottom direction
 !global $DOC_BODY_LAST  = ""
 !global $DOC_FOOTER_FIRST = ""
 !global $DOC_FOOTER_LAST  = ""
+!global $DOC_NBSP = "<U+00A0>" 
 !global $ARCHIMATE_LIB_ENABLED ?= %false()
 !global $ARCHIMATE_DEFAULT_LAYER ?= ""
 !global $ARCHIMATE_RECTANGLE_ONLY ?= %false()
@@ -570,15 +580,7 @@ top to bottom direction
 !global $ARCH_CTX_SHAPE       = ""
 !global $ARCH_CTX_SPRITE      = ""
 !global $ARCH_CTX_ARCHIMATE_STEREOTYPE = ""
-!global $ARCH_CTX_STEREOTYPE_MAX = 8
-!global $ARCH_CTX_STEREOTYPE1 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
-!global $ARCH_CTX_STEREOTYPE2 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
-!global $ARCH_CTX_STEREOTYPE3 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
-!global $ARCH_CTX_STEREOTYPE4 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
-!global $ARCH_CTX_STEREOTYPE5 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
-!global $ARCH_CTX_STEREOTYPE6 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
-!global $ARCH_CTX_STEREOTYPE7 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
-!global $ARCH_CTX_STEREOTYPE8 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+!global $ARCH_CTX_STEREOTYPE_REGISTRY = $REGISTRY_DEL
 !global $ARCH_CTX_LABEL       = ""
 !global $ARCH_CTX_COMPOSITE_MODE = %false()
 !global $ARCH_CTX_COUNT       = 0
@@ -646,10 +648,14 @@ sprite $sprite_arch_implementation_plateau        jar:archimate/implementation-p
 sprite $sprite_arch_implementation_gap            jar:archimate/implementation-gap
 sprite $sprite_arch_other_grouping                jar:archimate/other-grouping
 sprite $sprite_arch_other_location                jar:archimate/other-location
-!global $ARCHIMATE_LEGEND_LAYERS = "|" 
+!global $ARCHIMATE_LEGEND_LAYERS = "|"
 !global $REGISTRY_ARCHIMATE_LEGEND_LAYERS = "ARCHIMATE_LEGEND_LAYERS"
+!global $ARCHIMATE_LEGEND_ELEMENTS = $REGISTRY_DEL
+!global $ARCHIMATE_LEGEND_COMPOSITES = $REGISTRY_DEL
 !global $ARCHIMATE_LEGEND_ORDER ?= "|MOTIVATION|STRATEGY|BUSINESS|APPLICATION|TECHNOLOGY|PHYSICAL|IMPLEMENTATION|"
 !global $ARCHIMATE_LEGEND_EXCLUDE ?= "|NONE|INVISIBLE|OTHER|"
+!global $ARCHIMATE_LEGEND_LAST_ALIAS = ""
+!global $ARCHIMATE_LEGEND_RENDERING = %false()
 !function $strip_prefix($value, $prefix)
     !$prefixWithSeparator = $prefix + "_"
     !if %strpos($value, $prefixWithSeparator) == 0
@@ -2328,7 +2334,6 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
         !$style = $ARCH_COMPOSITE_FONTSIZE
         !$size =  $ARCH_COMPOSITE_FONTSIZE
     !endif
-    AddFontSize
     !if (%strpos(%lower($label), "<font") < 0)
         !if ($style == "bold")
             !$label = "<b>" + $label + "</b>"
@@ -2337,12 +2342,18 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
         !elseif ($style == "underline")
             !$label = "<u>" + $label + "</u>"
         !endif
-        !$label = "<font size=" + $size + ">" + $label + "</font>"
+        !$label = "<font size=" + $size + ">" + $label + "[" + $size +"]</font>"
     !endif
-    !if ($archimate_is_composite()) 
-        !$label = $pad_left($pad_right($label, 6),2)
+    !if ($archimate_is_composite())
+        !$label = $pad_left($pad_right($label, 6), 2)
+    !endif
+    !if ($archimate_is_composite() && $archimate_is_supported_composite_shape($entity))
+        !return $label
     !endif
     !if ($ARCHIMATE_TYPE_IN_LABEL == %false())
+        !return $label
+    !endif
+    !if ($entity == "")
         !return $label
     !endif
     !if ($entity == "")
@@ -2358,8 +2369,18 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
         !return $label
     !endif
     !$type = %lower($type)
+    !$typeKey = "ARCHIMATE_ENTITY_" + %upper($type)
+    !if ($ARCHIMATE_LEGEND_RENDERING)
+        !$typeKey = "LEGEND_" + $typeKey
+    !endif
+    !if ($word_exists($typeKey))
+        !$type = $trim($get_word($typeKey))
+    !endif
+    !if ($type == "")
+        !return $label
+    !endif
     !$fontPrefix = "<font size=" + $ARCH_TYPE_FONTSIZE + ">"
-    !$fontSuffix = "</font>"
+    !$fontSuffix = "["+ $ARCH_TYPE_FONTSIZE +"]</font>"
     !$type = $typePrefix + $type + $typeSuffix
     !if ($ARCH_TYPE_FONTSTYLE == "bold")
         !$type = "<b>" + $type + "</b>"
@@ -2368,7 +2389,11 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !elseif ($ARCH_TYPE_FONTSTYLE == "underline")
         !$type = "<u>" + $type + "</u>"
     !endif
-    !return $label + "\n" + $fontPrefix + $type + $fontSuffix
+    !$typeText = $fontPrefix + $type + $fontSuffix 
+    !if ($archimate_is_composite()) 
+        !$typeText = $pad_left($pad_right($typeText, 6),2)
+    !endif
+    !return $label + "\n" + $typeText
 !endfunction
 !function $archimate_fillcolor_variable($layer)
     !return "ARCH_" + %upper($layer) + "_FILLCOLOR"
@@ -2426,53 +2451,17 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !function $archimate_resolve_label( $label, $baseEntity )
     !return $archimate_label( $label, $baseEntity )
 !endfunction
-!procedure Assert_Max_Stereotypes($remaining, $source)
-    !if ($remaining != "")
-        Trigger_Internal_Error( "Maximum of " + $ARCH_CTX_STEREOTYPE_MAX + " stereotypes supported. Remaining=[" + $remaining + "] Source=[" + $source + "]")
-    !endif
-!endprocedure
 !procedure Archimate_Add_Styling_Stereotype($value, $source)
-    !$assigned = %false()
-    !if ($value != "")
-        !if ($ARCH_CTX_STEREOTYPE1 == $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
-            !$ARCH_CTX_STEREOTYPE1 = $value
-            !$assigned = %true()
-        !elseif ($ARCH_CTX_STEREOTYPE2 == $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
-            !$ARCH_CTX_STEREOTYPE2 = $value
-            !$assigned = %true()
-        !elseif ($ARCH_CTX_STEREOTYPE3 == $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
-            !$ARCH_CTX_STEREOTYPE3 = $value
-            !$assigned = %true()
-        !elseif ($ARCH_CTX_STEREOTYPE4 == $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
-            !$ARCH_CTX_STEREOTYPE4 = $value
-            !$assigned = %true()
-        !elseif ($ARCH_CTX_STEREOTYPE5 == $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
-            !$ARCH_CTX_STEREOTYPE5 = $value
-            !$assigned = %true()
-        !elseif ($ARCH_CTX_STEREOTYPE6 == $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
-            !$ARCH_CTX_STEREOTYPE6 = $value
-            !$assigned = %true()
-        !elseif ($ARCH_CTX_STEREOTYPE7 == $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
-            !$ARCH_CTX_STEREOTYPE7 = $value
-            !$assigned = %true()
-        !elseif ($ARCH_CTX_STEREOTYPE8 == $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
-            !$ARCH_CTX_STEREOTYPE8 = $value
-            !$assigned = %true()
-        !endif
-        !if ($assigned == %false())
-            Trigger_Internal_Error( "Maximum of "+ $ARCH_CTX_STEREOTYPE_MAX + " styling stereotypes supported. " + "Overflow=[" + $value + "] " + "Source=[" + $source + "]" )
+    !if (($value != "") && ($value != $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE))
+        !if (%strpos($value, $REGISTRY_DEL) >= 0)
+            Trigger_Internal_Error("Styling stereotype contains registry delimiter. Value=[" + $value + "] Source=[" + $source + "]")
+        !else
+            !$ARCH_CTX_STEREOTYPE_REGISTRY = $ARCH_CTX_STEREOTYPE_REGISTRY + $value + $REGISTRY_DEL
         !endif
     !endif
 !endprocedure
 !procedure Archimate_Parse_StylingStereotypes($stylingStereotypes)
-    !$ARCH_CTX_STEREOTYPE1 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
-    !$ARCH_CTX_STEREOTYPE2 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
-    !$ARCH_CTX_STEREOTYPE3 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
-    !$ARCH_CTX_STEREOTYPE4 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
-    !$ARCH_CTX_STEREOTYPE5 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
-    !$ARCH_CTX_STEREOTYPE6 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
-    !$ARCH_CTX_STEREOTYPE7 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
-    !$ARCH_CTX_STEREOTYPE8 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !$ARCH_CTX_STEREOTYPE_REGISTRY = $REGISTRY_DEL
     !if ($stylingStereotypes != $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
         !$remaining = $trim($stylingStereotypes)
         !while ($remaining != "")
@@ -2493,11 +2482,15 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
         !$effectiveStereotype = $shape
     !endif
     !$ARCH_CTX_ENTITY = $archimate_entity($effectiveStereotype)
+    Archimate_Add_Styling_Stereotype( $ARCH_CTX_ENTITY, "Determined Shape" )
     !$ARCH_CTX_BASEENTITY = $archimate_base_entity($ARCH_CTX_ENTITY)
     !$ARCH_CTX_LABEL = $archimate_resolve_label( $label, $ARCH_CTX_BASEENTITY )
     !$ARCH_CTX_LAYER = $archimate_resolve_layer($ARCH_CTX_ENTITY, $layer)
     Validate_Archimate_Layer($ARCH_CTX_LAYER)
-    Archimate_Register_Legend_Layer($ARCH_CTX_LAYER)
+    !$currentRegion = %lower($DOC_CURRENT_REGION)
+    !if (($currentRegion == "body") && ($ARCHIMATE_LEGEND_RENDERING == %false()))
+        Archimate_Register_Legend_Layer($ARCH_CTX_LAYER, $archimate_is_composite())
+    !endif
     !if ($archimate_is_composite())
         !if (($ARCH_CTX_LAYER != "NONE") && ($ARCH_CTX_LAYER != "INVISIBLE"))
             !$ARCH_CTX_DEFAULT_LAYER = $ARCH_CTX_LAYER
@@ -2510,6 +2503,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
         !$ARCH_CTX_STYLE_COMPOSITE = "composite-" + $ARCH_CTX_COUNT
         Archimate_Add_Styling_Stereotype( "composite", "Generated Composite Marker" )
         Archimate_Add_Styling_Stereotype( $ARCH_CTX_STYLE_LAYER, "Generated CompositeContainer Layer Style" )
+        Archimate_Add_Styling_Stereotype( "" + $currentRegion +  "-composite", "Generated Composite in Region")
         Archimate_Add_Styling_Stereotype( $ARCH_CTX_STYLE_COMPOSITE, "Generated Composite Instance Style" )
     !endif
     !$ARCH_CTX_SHAPE = $archimate_resolve_shape( $ARCH_CTX_BASEENTITY, $shape )
@@ -2535,41 +2529,20 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !$ARCH_CTX_LAYER_STACK = ""
     !$ARCH_CTX_STYLE_LAYER = ""
     !$ARCH_CTX_STYLE_COMPOSITE = ""
-    !$ARCH_CTX_STEREOTYPE1 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
-    !$ARCH_CTX_STEREOTYPE2 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
-    !$ARCH_CTX_STEREOTYPE3 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
-    !$ARCH_CTX_STEREOTYPE4 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
-    !$ARCH_CTX_STEREOTYPE5 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
-    !$ARCH_CTX_STEREOTYPE6 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
-    !$ARCH_CTX_STEREOTYPE7 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
-    !$ARCH_CTX_STEREOTYPE8 = $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE
+    !$ARCH_CTX_STEREOTYPE_REGISTRY = $REGISTRY_DEL
 !endprocedure
 !function $archimate_styling_stereotypes()
     !$result = ""
-    !if ($ARCH_CTX_STEREOTYPE1 != $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
-        !$result = $result + "<<" + $ARCH_CTX_STEREOTYPE1 + ">> "
-    !endif
-    !if ($ARCH_CTX_STEREOTYPE2 != $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
-        !$result = $result + "<<" + $ARCH_CTX_STEREOTYPE2 + ">> "
-    !endif
-    !if ($ARCH_CTX_STEREOTYPE3 != $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
-        !$result = $result + "<<" + $ARCH_CTX_STEREOTYPE3 + ">> "
-    !endif
-    !if ($ARCH_CTX_STEREOTYPE4 != $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
-        !$result = $result + "<<" + $ARCH_CTX_STEREOTYPE4 + ">> "
-    !endif
-    !if ($ARCH_CTX_STEREOTYPE5 != $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
-        !$result = $result + "<<" + $ARCH_CTX_STEREOTYPE5 + ">> "
-    !endif
-    !if ($ARCH_CTX_STEREOTYPE6 != $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
-        !$result = $result + "<<" + $ARCH_CTX_STEREOTYPE6 + ">> "
-    !endif
-    !if ($ARCH_CTX_STEREOTYPE7 != $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
-        !$result = $result + "<<" + $ARCH_CTX_STEREOTYPE7 + ">> "
-    !endif
-    !if ($ARCH_CTX_STEREOTYPE8 != $ARCHIMATE_DEFAULT_STYLING_STEREOTYPE)
-        !$result = $result + "<<" + $ARCH_CTX_STEREOTYPE8 + ">> "
-    !endif
+    !$remaining = $ARCH_CTX_STEREOTYPE_REGISTRY
+    !while ($remaining != $REGISTRY_DEL)
+        !$remaining = %substr($remaining, 1)
+        !$pos = %strpos($remaining, $REGISTRY_DEL)
+        !$token = %substr($remaining, 0, $pos)
+        !$remaining = $REGISTRY_DEL + %substr($remaining, $pos + %strlen($REGISTRY_DEL))
+        !if ($token != "")
+            !$result = $result + "<<" + $token + ">> "
+        !endif
+    !endwhile
     !return $result
 !endfunction
 !function $archimate_layer_stereotype($layer)
@@ -2641,10 +2614,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !while ($remaining != "")
         !$pos = %strpos($remaining, $REGISTRY_DEL)
         !$layer = %substr($remaining, 0, $pos)
-        !$remaining = %substr(
-            $remaining,
-            $pos + %strlen($REGISTRY_DEL)
-        )
+        !$remaining = %substr($remaining, $pos + %strlen($REGISTRY_DEL))
         !if ($remaining != "")
             !$newStack = $newStack + $layer + $REGISTRY_DEL
         !endif
@@ -2681,35 +2651,66 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     Assert_If( ($ARCH_CTX_COUNT < 0),"Archimate Composite depth (" + $ARCH_CTX_COUNT + ") became negative")
     !$ARCH_CTX_DEFAULT_LAYER = $archimate_layer_pop()
 !endprocedure
-!procedure Archimate_Register_Legend_Layer($layer)
+!procedure Archimate_Register_Legend_Layer($layer, $isComposite=%false())
     !$layer = %upper($layer)
-    !if ($token_registered($layer,$ARCHIMATE_LEGEND_EXCLUDE) == %false())
-        Register_Lib_Object($layer,$REGISTRY_ARCHIMATE_LEGEND_LAYERS)
+    !if (($layer != "") && ($token_registered($layer, $ARCHIMATE_LEGEND_EXCLUDE) == %false()))
+        Register_Lib_Object($layer, $REGISTRY_ARCHIMATE_LEGEND_LAYERS)
+        !if ($isComposite)
+            !$ARCHIMATE_LEGEND_COMPOSITES = $ARCHIMATE_LEGEND_COMPOSITES + $layer + $REGISTRY_DEL
+        !else
+            !$ARCHIMATE_LEGEND_ELEMENTS = $ARCHIMATE_LEGEND_ELEMENTS + $layer + $REGISTRY_DEL
+        !endif
     !endif
 !endprocedure
 !function $Archimate_Legend_Layer_Used($layer)
     !return $object_registered($layer,$REGISTRY_ARCHIMATE_LEGEND_LAYERS)
 !endfunction
-!procedure Archimate_Legend_Row($layer,$color,$label)
-    !if ($Archimate_Legend_Layer_Used($layer))
-        Legend_Row("<back:" + $color + ">       </back>", $label )
-    !endif
-!endprocedure
-!procedure Archimate_Legend_Layer($layer)
-    !$layer = %upper($layer)
-    !if ($Archimate_Legend_Layer_Used($layer))
-        !$colorVar = "ARCH_" + $layer + "_FILLCOLOR"
-        !$labelKey = "LAYER_" + $layer
-        Legend_Row( "<back:" + $resolve_variable($colorVar) + ">      </back>", $get_word($labelKey) )
-    !endif
-!endprocedure
-!procedure Archimate_Legend()
-    Legend_Begin( $get_word("LEGEND_TITLE_ARCHIMATE"), $get_word("LEGEND_COLUMN_SAMPLE"), $get_word("LEGEND_COLUMN_MEANING") )
-    For_Each_Token_Value( "Archimate_Legend_Layer", $ARCHIMATE_LEGEND_ORDER )
-    Legend_End()
-!endprocedure
+!function $Archimate_Legend_Has_Elements($layer)
+    !return $token_registered(%upper($layer), $ARCHIMATE_LEGEND_ELEMENTS)
+!endfunction
+!function $Archimate_Legend_Has_Composites($layer)
+    !return $token_registered(%upper($layer), $ARCHIMATE_LEGEND_COMPOSITES)
+!endfunction
 !procedure Clear_Archimate_Legend()
-    Registry_Set( $REGISTRY_ARCHIMATE_LEGEND_LAYERS, $REGISTRY_DEL )
+    Registry_Set($REGISTRY_ARCHIMATE_LEGEND_LAYERS, $REGISTRY_DEL)
+    !$ARCHIMATE_LEGEND_ELEMENTS = $REGISTRY_DEL
+    !$ARCHIMATE_LEGEND_COMPOSITES = $REGISTRY_DEL
+    !$ARCHIMATE_LEGEND_LAST_ALIAS = ""
+    !$ARCHIMATE_LEGEND_RENDERING = %false()
+!endprocedure
+!unquoted procedure Archimate_Smart_Legend_Chain($alias)
+    !if ($ARCHIMATE_LEGEND_LAST_ALIAS != "")
+        $ARCHIMATE_LEGEND_LAST_ALIAS -[hidden]right-> $alias
+    !endif
+    !$ARCHIMATE_LEGEND_LAST_ALIAS = $alias
+!endprocedure
+!unquoted procedure Archimate_Smart_Legend_Layer($layer)
+    !$layer = %upper($layer)
+    !$layerLower = %lower($layer)
+    !$hasComposite = $Archimate_Legend_Has_Composites($layer)
+    !$hasElement = $Archimate_Legend_Has_Elements($layer)
+    !if ($hasComposite)
+        !$alias = "legend_composite_" + $layerLower
+        !$labelKey = "LEGEND_LAYER_" + $layer + "_COMPOSITE"
+        !$label = $get_word($labelKey)
+        ArchComposite($alias, $label, "rectangle", $layerLower)
+        EndArchComposite()
+        Archimate_Smart_Legend_Chain($alias)
+    !endif
+    !if ($hasElement)
+        !$alias = "legend_element_" + $layerLower
+        !$labelKey = "LEGEND_LAYER_" + $layer
+        !$label = $get_word($labelKey)
+        ArchElement($alias, $label, "rectangle", $layerLower)
+        Archimate_Smart_Legend_Chain($alias)
+    !endif
+!endprocedure
+!procedure Archimate_Smart_Legend()
+    !$ARCHIMATE_LEGEND_LAST_ALIAS = ""
+    !$ARCHIMATE_LEGEND_RENDERING = %true()
+    For_Each_Token_Value("Archimate_Smart_Legend_Layer", $ARCHIMATE_LEGEND_ORDER)
+    !$ARCHIMATE_LEGEND_RENDERING = %false()
+    !$ARCHIMATE_LEGEND_LAST_ALIAS = ""
 !endprocedure
 !procedure Reset_Page_Archimate()
     Breakpoint_If( "ARCHIMATE_PAGE_RESET_COMPOSITE", ($ARCH_CTX_COUNT > 0), "Resetting page while composite depth=[" + $ARCH_CTX_COUNT + "]" )
@@ -2839,26 +2840,26 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !global $BORDER_3 ?= 3
 !global $BORDER_4 ?= 4
 !global $BORDER_5 ?= 5
-!global $BORDER_LINE_MICRO_XS ?= "1-5"
-!global $BORDER_LINE_MICRO_SM ?= "1-4"
-!global $BORDER_LINE_MICRO_MD ?= "1-3"
-!global $BORDER_LINE_MICRO_LG ?= "2-3"
-!global $BORDER_LINE_MICRO_XL ?= "3-2"
+!global $BORDER_LINE_MICRO_XS ?= "1;5"
+!global $BORDER_LINE_MICRO_SM ?= "1;4"
+!global $BORDER_LINE_MICRO_MD ?= "1;3"
+!global $BORDER_LINE_MICRO_LG ?= "2;3"
+!global $BORDER_LINE_MICRO_XL ?= "3;2"
 !global $BORDER_LINE_DASH_XS ?= "2"
 !global $BORDER_LINE_DASH_SM ?= "4"
 !global $BORDER_LINE_DASH_MD ?= "6"
 !global $BORDER_LINE_DASH_LG ?= "8"
 !global $BORDER_LINE_DASH_XL ?= "10"
-!global $BORDER_LINE_SPACED_XS ?= "4-3"
-!global $BORDER_LINE_SPACED_SM ?= "6-5"
-!global $BORDER_LINE_SPACED_MD ?= "8-6"
-!global $BORDER_LINE_SPACED_LG ?= "11-8"
-!global $BORDER_LINE_SPACED_XL ?= "13-10"
-!global $BORDER_LINE_DOT_XS ?= "2-8"
-!global $BORDER_LINE_DOT_SM ?= "4-8"
-!global $BORDER_LINE_DOT_MD ?= "6-8"
-!global $BORDER_LINE_DOT_LG ?= "8-6"
-!global $BORDER_LINE_DOT_XL ?= "10-5"
+!global $BORDER_LINE_SPACED_XS ?= "4;3"
+!global $BORDER_LINE_SPACED_SM ?= "6;5"
+!global $BORDER_LINE_SPACED_MD ?= "8;6"
+!global $BORDER_LINE_SPACED_LG ?= "11;8"
+!global $BORDER_LINE_SPACED_XL ?= "13;10"
+!global $BORDER_LINE_DOT_XS ?= "2;8"
+!global $BORDER_LINE_DOT_SM ?= "4;8"
+!global $BORDER_LINE_DOT_MD ?= "6;8"
+!global $BORDER_LINE_DOT_LG ?= "8;6"
+!global $BORDER_LINE_DOT_XL ?= "10;5"
 !endprocedure
 !procedure Load_Lib_Theme_StdLib_Corners()
 !global $ROUND_SHARP ?= 1
@@ -3255,7 +3256,6 @@ Inherit_If("SIZE_LINE_TITLE", "SIZE_LINE")
 .documentRegionHeader {
 }
 .documentRegionBody {
-    
 }
 .documentRegionFooter {
 }
@@ -3907,7 +3907,6 @@ $shape {
     !endif
 !endprocedure 
 !procedure Load_Lib_I18n_Stdlib_EN()
-    Register_Word_If_Missing("LEGEND_TITLE_ARCHIMATE","Archimate Layers")
     Register_Word_If_Missing("LEGEND_COLUMN_SAMPLE","Sample")
     Register_Word_If_Missing("LEGEND_COLUMN_MEANING","Meaning")
 !endprocedure
@@ -3926,14 +3925,23 @@ $shape {
 !procedure Load_Lib_I18n_Archimate_EN()
     Register_Word_If_Missing("LAYER_NONE","None")
     Register_Word_If_Missing("LAYER_INVISIBLE","Invisible")
-    Register_Word_If_Missing("LAYER_MOTIVATION","Motivation Layer")
-    Register_Word_If_Missing("LAYER_STRATEGY","Strategy Layer")
-    Register_Word_If_Missing("LAYER_BUSINESS","Business Layer")
-    Register_Word_If_Missing("LAYER_APPLICATION","Application Layer")
-    Register_Word_If_Missing("LAYER_TECHNOLOGY","Technology Layer")
-    Register_Word_If_Missing("LAYER_PHYSICAL","Physical Layer")
-    Register_Word_If_Missing("LAYER_IMPLEMENTATION","Implementation Layer")
-    Register_Word_If_Missing("LAYER_OTHER","Other Layer")
+    Register_Word_If_Missing("LEGEND_TITLE_ARCHIMATE","Archimate Layers")
+    Register_Word_If_Missing("LEGEND_ARCHIMATE_ENTITY_RECTANGLE", "entity type")
+    Register_Word_If_Missing("LEGEND_LAYER_MOTIVATION", "Motivation")
+    Register_Word_If_Missing("LEGEND_LAYER_MOTIVATION_COMPOSITE", "Motivation Composite")
+    Register_Word_If_Missing("LEGEND_LAYER_STRATEGY", "Strategy")
+    Register_Word_If_Missing("LEGEND_LAYER_STRATEGY_COMPOSITE", "Strategy Composite")
+    Register_Word_If_Missing("LEGEND_LAYER_BUSINESS", "Business")
+    Register_Word_If_Missing("LEGEND_LAYER_BUSINESS_COMPOSITE", "Business Composite")
+    Register_Word_If_Missing("LEGEND_LAYER_APPLICATION", "Application")
+    Register_Word_If_Missing("LEGEND_LAYER_APPLICATION_COMPOSITE", "Application Composite")
+    Register_Word_If_Missing("LEGEND_LAYER_TECHNOLOGY", "Technology")
+    Register_Word_If_Missing("LEGEND_LAYER_TECHNOLOGY_COMPOSITE", "Technology Composite")
+    Register_Word_If_Missing("LEGEND_LAYER_PHYSICAL", "Physical")
+    Register_Word_If_Missing("LEGEND_LAYER_PHYSICAL_COMPOSITE", "Physical Composite")
+    Register_Word_If_Missing("LEGEND_LAYER_IMPLEMENTATION", "Implementation")
+    Register_Word_If_Missing("LEGEND_LAYER_IMPLEMENTATION_COMPOSITE", "Implementation Composite")
+    Register_Word_If_Missing("LEGEND_LAYER_OTHER","Other Layer")
 !endprocedure
 !procedure Load_Lib_I18n_Archimate_FR()
     Register_Word_If_Missing("LAYER_NONE","Aucune")

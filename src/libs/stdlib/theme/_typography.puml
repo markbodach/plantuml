@@ -6,6 +6,8 @@
 ' !$variable_name ?= "variable_value"
 '---------------------------------------------------------
 
+!global $FONT_DEBUG ?= %false()
+
 !global $FONT_NAME ?= "Calibri"
 !global $FONT_SIZE ?= 16
 !global $FONT_SIZE_TITLE ?= 18
@@ -20,13 +22,6 @@
 !global $FONT_SIZE_H5 ?= 14
 !global $FONT_SIZE_H6 ?= 12
 
-' ============================================================================
-' Font Defaults
-' ============================================================================
-
-!global $FONT_NAME ?= "Calibri"
-
-!global $FONT_SIZE ?= 16
 
 ' ============================================================================
 ' Headings - Defaults

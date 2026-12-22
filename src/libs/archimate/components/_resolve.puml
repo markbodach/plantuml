@@ -1,10 +1,15 @@
 !function $archimate_label( $label, $entity)
 
-    !$style = $ARCH_LABEL_FONTSIZE
+    !$debugFont = ""
+    !$style = $ARCH_LABEL_FONTSTYLE
     !$size =  $ARCH_LABEL_FONTSIZE
     !if ($archimate_is_composite()) 
-        !$style = $ARCH_COMPOSITE_FONTSIZE
+        !$style = $ARCH_COMPOSITE_FONTSTYLE
         !$size =  $ARCH_COMPOSITE_FONTSIZE
+    !endif
+
+    !if ($FONT_DEBUG == %true() )
+        !$debugFont = " {" + $style + ":" + $size + "}"
     !endif
 
     !if (%strpos(%lower($label), "<font") < 0)
@@ -16,7 +21,7 @@
             !$label = "<u>" + $label + "</u>"
         !endif
 
-        !$label = "<font size=" + $size + ">" + $label + "[" + $size +"]</font>"
+        !$label = "<font size=" + $size + ">" + $label + $debugFont + "</font>"
     !endif
 
     ' Apply composite label padding
@@ -74,8 +79,13 @@
         !return $label
     !endif
     
+    !$debugFont = ""
+    !if ($FONT_DEBUG == %true() )
+        !$debugFont = " {" + $ARCH_TYPE_FONTSTYLE + ":" + $ARCH_TYPE_FONTSIZE + "}"
+    !endif
+
     !$fontPrefix = "<font size=" + $ARCH_TYPE_FONTSIZE + ">"
-    !$fontSuffix = "["+ $ARCH_TYPE_FONTSIZE +"]</font>"
+    !$fontSuffix = $debugFont + "</font>"
 
     !$type = $typePrefix + $type + $typeSuffix
     !if ($ARCH_TYPE_FONTSTYLE == "bold")

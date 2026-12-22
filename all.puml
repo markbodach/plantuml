@@ -1,9 +1,9 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-22 08:07:12 EST
-' Build Commit Hash: ad100a50b9dacd2cf4673845586befec5a2a6132
-' Build Commit Comment: Smart Legend v2
+' Generated on: 2026-12-22 08:37:33 EST
+' Build Commit Hash: a51f70cb10c55c01b4f7946c93eb36c144465452
+' Build Commit Comment: Font size refactoring v1
 ' ========================================================
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
@@ -341,7 +341,7 @@
     !if ($debug_tf)
         card "$name" as $alias <<layoutAnchor>> <<$stereotype>> <<$widthStereo>> <<layoutAnchorDebug>>
     !else
-        card $DOC_NBSP as $alias <<layoutAnchor>> <<$stereotype>> <<$widthStereo>>
+        card "$DOC_NBSP" as $alias <<layoutAnchor>> <<$stereotype>> <<$widthStereo>>
     !endif
 !endprocedure
 !procedure DocumentCreateRel($top, $bottom, $debug_tf=$DOC_DEBUG)
@@ -2328,11 +2328,15 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !endif
 !endprocedure
 !function $archimate_label( $label, $entity)
-    !$style = $ARCH_LABEL_FONTSIZE
+    !$debugFont = ""
+    !$style = $ARCH_LABEL_FONTSTYLE
     !$size =  $ARCH_LABEL_FONTSIZE
     !if ($archimate_is_composite()) 
-        !$style = $ARCH_COMPOSITE_FONTSIZE
+        !$style = $ARCH_COMPOSITE_FONTSTYLE
         !$size =  $ARCH_COMPOSITE_FONTSIZE
+    !endif
+    !if ($FONT_DEBUG == %true() )
+        !$debugFont = " {" + $style + ":" + $size + "}"
     !endif
     !if (%strpos(%lower($label), "<font") < 0)
         !if ($style == "bold")
@@ -2342,7 +2346,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
         !elseif ($style == "underline")
             !$label = "<u>" + $label + "</u>"
         !endif
-        !$label = "<font size=" + $size + ">" + $label + "[" + $size +"]</font>"
+        !$label = "<font size=" + $size + ">" + $label + $debugFont + "</font>"
     !endif
     !if ($archimate_is_composite())
         !$label = $pad_left($pad_right($label, 6), 2)
@@ -2379,8 +2383,12 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !if ($type == "")
         !return $label
     !endif
+    !$debugFont = ""
+    !if ($FONT_DEBUG == %true() )
+        !$debugFont = " {" + $ARCH_TYPE_FONTSTYLE + ":" + $ARCH_TYPE_FONTSIZE + "}"
+    !endif
     !$fontPrefix = "<font size=" + $ARCH_TYPE_FONTSIZE + ">"
-    !$fontSuffix = "["+ $ARCH_TYPE_FONTSIZE +"]</font>"
+    !$fontSuffix = $debugFont + "</font>"
     !$type = $typePrefix + $type + $typeSuffix
     !if ($ARCH_TYPE_FONTSTYLE == "bold")
         !$type = "<b>" + $type + "</b>"
@@ -2776,6 +2784,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !global $COLOR_SERIES11_DARK ?= "#3E3E3E"
 !endprocedure
 !procedure Load_Lib_Theme_StdLib_Typography()
+!global $FONT_DEBUG ?= %false()
 !global $FONT_NAME ?= "Calibri"
 !global $FONT_SIZE ?= 16
 !global $FONT_SIZE_TITLE ?= 18
@@ -2788,8 +2797,6 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !global $FONT_SIZE_H4 ?= 16
 !global $FONT_SIZE_H5 ?= 14
 !global $FONT_SIZE_H6 ?= 12
-!global $FONT_NAME ?= "Calibri"
-!global $FONT_SIZE ?= 16
 !global $HEADING_FONT      ?= $NAME_FONT
 !global $HEADING_FONTSTYLE ?= "bold"
 !global $HEADING_1_FONTSIZE  ?= 22
@@ -2960,8 +2967,8 @@ Inherit_If("SIZE_LINE_TITLE", "SIZE_LINE")
 !procedure Load_Lib_Theme_Archimate_Fonts()
     !global $ARCH_DEFAULT_BACKGROUND = $COLOR_BACKGROUND
     !global $ARCH_DEFAULT_FONT ?= $FONT_NAME
-    !global $ARCH_DEFAULT_FONTSIZE ?= $FONT_SIZE
-    !global $ARCH_TYPE_FONTSIZE ?= $FONT_SIZE - 3
+    !global $ARCH_DEFAULT_FONTSIZE ?= 14 '$FONT_SIZE
+    !global $ARCH_TYPE_FONTSIZE ?= $ARCH_DEFAULT_FONTSIZE - 3
     !global $ARCH_TYPE_FONTSTYLE ?= "italic"
     !global $ARCH_LABEL_FONTSTYLE ?= "bold"
     !global $ARCH_LABEL_FONTSIZE ?= $ARCH_DEFAULT_FONTSIZE
