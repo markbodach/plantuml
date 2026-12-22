@@ -1,9 +1,9 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Theme: ontariohealth
-' Generated on: 2026-12-22 18:26:12 EST
-' Build Commit Hash: f2c9530e0eb5cfc2c93223a789aefdf65b1a20ea
-' Build Commit Comment: Font size refactoring v5
+' Generated on: 2026-12-22 18:42:44 EST
+' Build Commit Hash: 922a6b57d939cbf9af0efa7dff81e4f4f2970743
+' Build Commit Comment: Title and Legend Refactor v2
 ' ========================================================
 !global $OH_THEME_NAME = "OntarioHealth"
 !global $COLOR_OH_LABEL ?= "#4D4D4D"
@@ -265,19 +265,19 @@
 </style>
 !endprocedure 
 !procedure Write_Lib_Style_OntarioHealth_Legend()
-    !global $LEGEND_BORDER_THICKNESS ?= 1
-    !global $LEGEND_PADDING ?= 8
-    !global $LEGEND_MARGIN ?= 4
-    !global $LEGEND_ROUND_CORNER ?= 6
     !$Bg = $resolve_style_color($LEGEND_BACKGROUND_COLOR)
     !$Fg = $resolve_style_color("AUTO", $Bg)
     !$Lc = $first_defined($resolve_style_color($LEGEND_BORDER_COLOR), $Fg )
 <style>
 .legend {
-    Padding $SPACING_4
-    Margin $SPACING_3
-    RoundCorner $ROUND_2
-    LineThickness $BORDER_2
+    HorizontalAlignment left
+    BackgroundColor $Bg
+    FontColor $Fg
+    LineColor $Lc
+    Padding $LEGEND_PADDING
+    Margin $LEGEND_MARGIN
+    RoundCorner $LEGEND_ROUND_CORNER
+    LineThickness $LEGEND_BORDER_THICKNESS
 }
 .legend-item-composite {
     .composite {
