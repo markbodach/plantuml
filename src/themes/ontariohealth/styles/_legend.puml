@@ -1,0 +1,33 @@
+
+!procedure Write_Lib_Style_OntarioHealth_Legend()
+
+    !global $LEGEND_BORDER_THICKNESS ?= 1
+
+    !global $LEGEND_PADDING ?= 8
+    !global $LEGEND_MARGIN ?= 4
+    !global $LEGEND_ROUND_CORNER ?= 6
+
+    
+
+    !$Bg = $resolve_style_color($LEGEND_BACKGROUND_COLOR)
+    !$Fg = $resolve_style_color("AUTO", $Bg)
+    !$Lc = $first_defined($resolve_style_color($LEGEND_BORDER_COLOR), $Fg )
+
+<style>
+.legend {
+    Padding $SPACING_4
+    Margin $SPACING_3
+
+    RoundCorner $ROUND_2
+
+    LineThickness $BORDER_2
+}
+.legend-item-composite {
+    .composite {
+        LineStyle $BORDER_LINE_DOT_XL
+        Shadowing false
+    }
+}
+</style>
+
+!endprocedure

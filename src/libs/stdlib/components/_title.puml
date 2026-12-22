@@ -13,7 +13,7 @@
 
 !unquoted procedure TitleComposite($title, $stylingStereotypes="")
 
-    !$stereotypes = $build_stereotypes("title fullWidth", $stylingStereotypes)
+    !$stereotypes = $build_stereotypes("title" ,"fullWidth " + $stylingStereotypes)
 
     rectangle "$title" as DOC_TITLE $stereotypes {
 

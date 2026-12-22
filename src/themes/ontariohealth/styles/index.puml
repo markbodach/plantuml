@@ -2,8 +2,7 @@
 
 !include _title.puml
 !include _composite.puml
-
-
+!include _legend.puml
 
 
 !procedure Load_Styles_OntarioHealth()
@@ -11,7 +10,7 @@
     !if ($Is_Style_Registered($OH_THEME_NAME) == %true() )
         Write_Lib_Style_OntarioHealth_Title()
         Write_Lib_Style_OntarioHealth_Composite()
-
+        Write_Lib_Style_OntarioHealth_Legend()
     !endif
 
 

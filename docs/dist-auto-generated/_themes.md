@@ -28,6 +28,7 @@ Generated theme distribution bundles.
   └── styles/index.puml
     └── _title.puml
     └── _composite.puml
+    └── _legend.puml
   └── i18n/index.puml
     └── _en.puml
     └── _fr.puml

@@ -1,9 +1,9 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-22 17:47:23 EST
-' Build Commit Hash: 5a9cb52c8d1620038bdfc4b2b644b914d8a3ef00
-' Build Commit Comment: Font size refactoring v4
+' Generated on: 2026-12-22 18:26:12 EST
+' Build Commit Hash: f2c9530e0eb5cfc2c93223a789aefdf65b1a20ea
+' Build Commit Comment: Font size refactoring v5
 ' ========================================================
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
@@ -1735,14 +1735,14 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     TitleRel()
 !endprocedure
 !unquoted procedure TitleComposite($title, $stylingStereotypes="")
-    !$stereotypes = $build_stereotypes("title fullWidth", $stylingStereotypes)
+    !$stereotypes = $build_stereotypes("title" ,"fullWidth " + $stylingStereotypes)
     rectangle "$title" as DOC_TITLE $stereotypes {
 !endprocedure
 !procedure TitleCompositeEnd()
     }
     TitleRel()
 !endprocedure
-!procedure LegendComposite($title, $stylingStereotypes="")
+!unquoted procedure LegendComposite($title, $stylingStereotypes="")
     !$stereotypes = $build_stereotypes("legend", $stylingStereotypes)
     rectangle "$title" as DOC_LEGEND $stereotypes {
 !endprocedure
@@ -2978,14 +2978,10 @@ Inherit_If("SIZE_LINE_TITLE", "SIZE_LINE")
 !procedure Load_Lib_Theme_StdLib_Legend()
     !global $LEGEND_BACKGROUND_COLOR ?= "DISABLED"
     !global $LEGEND_BORDER_COLOR ?= "DISABLED_DARK"
-    !global $LEGEND_BORDER_THICKNESS ?= 1
-    !global $LEGEND_PADDING ?= 8
-    !global $LEGEND_MARGIN ?= 4
-    !global $LEGEND_ROUND_CORNER ?= 6
-    !global $LEGEND_ITEM_PADDING ?= 6
-    !global $LEGEND_ITEM_MARGIN ?= 4
-    !global $LEGEND_ITEM_BORDER_THICKNESS ?= 1.5
-    !global $LEGEND_ITEM_ROUND_CORNER ?= 4
+    !global $LEGEND_BORDER_THICKNESS ?= $BORDER_1
+    !global $LEGEND_PADDING ?= $SPACING_2
+    !global $LEGEND_MARGIN ?= $SPACING_1
+    !global $LEGEND_ROUND_CORNER ?= $ROUND_1
 !endprocedure
 !procedure Load_Lib_Theme_Stdlib()
     Load_Lib_Theme_StdLib_Colors()

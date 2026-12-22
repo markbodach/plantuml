@@ -1,9 +1,9 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-22 08:47:48 EST
-' Build Commit Hash: a6956ee1c6adea81b62fe96c6dd1c1546c3cb41a
-' Build Commit Comment: Font size refactoring v2
+' Generated on: 2026-12-22 17:47:23 EST
+' Build Commit Hash: 5a9cb52c8d1620038bdfc4b2b644b914d8a3ef00
+' Build Commit Comment: Font size refactoring v4
 ' ========================================================
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
@@ -337,12 +337,16 @@
     !$var = "WORD_" + %upper($key)
     !return $variable_exists_safe($var)
 !endfunction
-!procedure DocumentCreateAnchor($name, $alias, $stereotype, $widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
+!unquoted procedure DocumentCreateAnchor($name, $alias, $stereotype, $widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
+    !$styles = $stereotype + " " + $widthStereo
     !if ($debug_tf)
-        card "$name" as $alias <<layoutAnchor>> <<$stereotype>> <<$widthStereo>> <<layoutAnchorDebug>>
+        !$styles = $styles + " layoutAnchorDebug"
+        !$label = $name
     !else
-        card "$DOC_NBSP" as $alias <<layoutAnchor>> <<$stereotype>> <<$widthStereo>>
+        !$label = "<U+00A0>"
     !endif
+    !$stereotypes = $build_stereotypes("layoutAnchor", $styles)
+    card "$label" as $alias $stereotypes
 !endprocedure
 !procedure DocumentCreateRel($top, $bottom, $debug_tf=$DOC_DEBUG)
     !if ($debug_tf)
@@ -1644,6 +1648,19 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !procedure Dump_Corruption_Registry()
     Trigger_Breakpoint("CORRUPTION_REGISTRY","variables=[" + $Registry_Get($REGISTRY_CORRUPTION_VARIABLES) + "]")
 !endprocedure
+!function $build_stereotypes($base, $stylingStereotypes="")
+    !$result = ""
+    !if ($base != "")
+        !$result = "<<" + $base + ">> "
+    !endif
+    !$remaining = $trim($stylingStereotypes)
+    !while ($remaining != "")
+        !$token = $pop_first_word($remaining)
+        !$result = $result + "<<" + $token + ">> "
+        !$remaining = $remove_first_word($remaining)
+    !endwhile
+    !return $result
+!endfunction
 !procedure Execute_Page_Resets()
     For_Each_Lib_Object( "Reset_Page_", $REGISTRY_PAGE_RESET )
 !endprocedure
@@ -1652,21 +1669,6 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     Execute_Page_Resets()
     newpage
     New_Page_AFTER()
-!endprocedure
-!procedure TitleRel()
-    RegionFirst(DOC_TITLE) 
-    RegionLast(DOC_TITLE) 
-!endprocedure
-!procedure Title($title)
-    rectangle "$title" as DOC_TITLE <<title>><<fullWidth>>
-    TitleRel()
-!endprocedure
-!procedure TitleComposite($title)
-    rectangle "$title" as DOC_TITLE <<title>><<fullWidth>> {
-!endprocedure
-!procedure TitleCompositeEnd()
-    }
-    TitleRel()
 !endprocedure
 !function $heading_underline($color, $length = 6, $size = 10, $character = "▄", $gapSize = 3, $preNL = %true(), $postNL = %true() )
     !if ($length == 0)
@@ -1723,8 +1725,26 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !function $h6($label)
     !return $add_heading_index($label, 6)
 !endfunction
-!procedure LegendComposite($title)
-    card "$title" as DOC_LEGEND <<legend>> {
+!procedure TitleRel()
+    RegionFirst(DOC_TITLE) 
+    RegionLast(DOC_TITLE) 
+!endprocedure
+!unquoted procedure Title($title, $stylingStereotypes="")
+    !$stereotypes = $build_stereotypes("title", "fullWidth " + $stylingStereotypes)
+    rectangle "$title" as DOC_TITLE $stereotypes
+    TitleRel()
+!endprocedure
+!unquoted procedure TitleComposite($title, $stylingStereotypes="")
+    !$stereotypes = $build_stereotypes("title fullWidth", $stylingStereotypes)
+    rectangle "$title" as DOC_TITLE $stereotypes {
+!endprocedure
+!procedure TitleCompositeEnd()
+    }
+    TitleRel()
+!endprocedure
+!procedure LegendComposite($title, $stylingStereotypes="")
+    !$stereotypes = $build_stereotypes("legend", $stylingStereotypes)
+    rectangle "$title" as DOC_LEGEND $stereotypes {
 !endprocedure
 !procedure LegendCompositeEnd()
     }
@@ -2511,6 +2531,14 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
         Archimate_Add_Styling_Stereotype( "" + $currentRegion +  "-composite", "Generated Composite in Region")
         Archimate_Add_Styling_Stereotype( $ARCH_CTX_STYLE_COMPOSITE, "Generated Composite Instance Style" )
     !endif
+    !if ($ARCHIMATE_LEGEND_RENDERING == %true())
+        Archimate_Add_Styling_Stereotype("legend-item", "Generated Legend Item")
+        !if ($archimate_is_composite())
+            Archimate_Add_Styling_Stereotype("legend-item-composite", "Generated Legend Composite Item")
+        !else
+            Archimate_Add_Styling_Stereotype("legend-item-element", "Generated Legend Element Item")
+        !endif
+    !endif
     !$ARCH_CTX_SHAPE = $archimate_resolve_shape( $ARCH_CTX_BASEENTITY, $shape )
     !if ($archimate_has_external_label($ARCH_CTX_SHAPE) == %true() ) 
         Archimate_Add_Styling_Stereotype( "external-label", "Label is external" )
@@ -2947,6 +2975,18 @@ Inherit_If("SIZE_LINE_TITLE", "SIZE_LINE")
     Inherit_If("COLOR_LINE_COMPONENT","COLOR_LINE") 
     Inherit_If("SIZE_LINE_COMPONENT","SIZE_LINE")
 !endprocedure
+!procedure Load_Lib_Theme_StdLib_Legend()
+    !global $LEGEND_BACKGROUND_COLOR ?= "DISABLED"
+    !global $LEGEND_BORDER_COLOR ?= "DISABLED_DARK"
+    !global $LEGEND_BORDER_THICKNESS ?= 1
+    !global $LEGEND_PADDING ?= 8
+    !global $LEGEND_MARGIN ?= 4
+    !global $LEGEND_ROUND_CORNER ?= 6
+    !global $LEGEND_ITEM_PADDING ?= 6
+    !global $LEGEND_ITEM_MARGIN ?= 4
+    !global $LEGEND_ITEM_BORDER_THICKNESS ?= 1.5
+    !global $LEGEND_ITEM_ROUND_CORNER ?= 4
+!endprocedure
 !procedure Load_Lib_Theme_Stdlib()
     Load_Lib_Theme_StdLib_Colors()
     Load_Lib_Theme_StdLib_Typography()
@@ -2960,6 +3000,7 @@ Inherit_If("SIZE_LINE_TITLE", "SIZE_LINE")
     Load_Lib_Theme_StdLib_Icons()
     Load_Lib_Theme_StdLib_Title()
     Load_Lib_Theme_StdLib_Component()
+    Load_Lib_Theme_StdLib_Legend()
 !endprocedure
 !procedure Load_Lib_Theme_Archimate_Fonts()
     !global $ARCH_DEFAULT_BACKGROUND = $COLOR_BACKGROUND
@@ -3510,6 +3551,10 @@ component {
 !endprocedure
 !procedure Write_Lib_Style_Stdlib_Component()
 !endprocedure
+!procedure Write_Lib_Style_Stdlib_Legend()
+<style>
+</style>
+!endprocedure
 !procedure Write_Lib_Style_Stdlib_Series()
 !$cBackgroundColor = $resolve_style_color($COLOR_SERIES1)
 !$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
@@ -3765,6 +3810,7 @@ component {
     Write_Lib_Style_Stdlib_Title()
     Write_Lib_Style_Stdlib_Element()
     Write_Lib_Style_Stdlib_Component()
+    Write_Lib_Style_Stdlib_Legend()
     Write_Lib_Style_Stdlib_Series()    
 !endprocedure
 !procedure Write_Style_Archimate_Element_By_Layer($layerName)

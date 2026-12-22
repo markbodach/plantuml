@@ -2,15 +2,12 @@
 
     !global $LEGEND_BACKGROUND_COLOR ?= "DISABLED"
     !global $LEGEND_BORDER_COLOR ?= "DISABLED_DARK"
-    !global $LEGEND_BORDER_THICKNESS ?= 1
 
-    !global $LEGEND_PADDING ?= 8
-    !global $LEGEND_MARGIN ?= 4
-    !global $LEGEND_ROUND_CORNER ?= 6
+    !global $LEGEND_BORDER_THICKNESS ?= $BORDER_1
 
-    !global $LEGEND_ITEM_PADDING ?= 6
-    !global $LEGEND_ITEM_MARGIN ?= 4
-    !global $LEGEND_ITEM_BORDER_THICKNESS ?= 1.5
-    !global $LEGEND_ITEM_ROUND_CORNER ?= 4
+    !global $LEGEND_PADDING ?= $SPACING_2
+    !global $LEGEND_MARGIN ?= $SPACING_1
+
+    !global $LEGEND_ROUND_CORNER ?= $ROUND_1
 
 !endprocedure

@@ -2,10 +2,10 @@
 ' LEGEND
 ' ========================================================
 
-!procedure LegendComposite($title, $stylingStereotypes="")
+!unquoted procedure LegendComposite($title, $stylingStereotypes="")
 
     !$stereotypes = $build_stereotypes("legend", $stylingStereotypes)
-    
+
     rectangle "$title" as DOC_LEGEND $stereotypes {
 
 !endprocedure
