@@ -48,7 +48,7 @@
 
 !global $COLOR_DISABLED_DARK ?= "#4D4D4D"
 !global $COLOR_DISABLED ?= "#737373"
-!global $COLOR_DISABLED_LIGHT ?= "#737373"
+!global $COLOR_DISABLED_LIGHT ?= "#CDCDCD"
 
 !global $COLOR_FONT ?= $COLOR_TEXT
 
