@@ -5,7 +5,6 @@
         !return = ""
     !endif
     !$underline = $repeat($character, $length)
-
     !$underline = $add_color_tag($underline, $color)
     !$underline = $add_back_tag($underline, $color)
     !$underline = $add_size_tag($underline, $size)

@@ -382,9 +382,13 @@
 !function $add_tag_lines($label, $tagName, $tagParams="")
 
     !$tagParams = $trim($tagParams)
-
     !if ($tagParams != "")
-        !$tagParams = " " + $tagParams
+
+        ' Creole formatting parameters begin with a colon
+        !if (%substr($tagParams, 0, 1) != ":")
+            !$tagParams = " " + $tagParams
+        !endif
+
     !endif
 
     !$openTag  = "<" + $tagName + $tagParams + ">"
@@ -396,16 +400,14 @@
         !$pos = %strpos($label, "\n")
         !$line = %substr($label, 0, $pos)
         !$result = $result + $openTag + $line + $closeTag + "\n"
-
-        ' Remove everything through the newline character
         !$label = %substr($label, $pos + 1)
 
     !endwhile
-
-    ' Always process the remaining text, even if empty
     !$result = $result + $openTag + $label + $closeTag
     !return $result
+
 !endfunction
+
 
 !function $add_font_tag($label, $font="", $size="")
     !$params = ""
@@ -423,7 +425,12 @@
     !if ($params == "")
         !return $label
     !endif
-    !return $add_tag_lines($label, "font", $params)
+
+    $debugFont = ""
+    !if ($FONT_DEBUG == %true()) 
+        !$debugFont = " {" + $font + ":" + $size + "}"
+    !endif
+    !return $add_tag_lines($label, "font", $params) + $debugFont
 !endfunction
 
 

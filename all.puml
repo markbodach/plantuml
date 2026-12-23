@@ -1,9 +1,9 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-23 00:09:12 EST
-' Build Commit Hash: 4546153bb270f3d6b0e7c3902cccb1d837b0b637
-' Build Commit Comment: Title and Legend Refactor v3
+' Generated on: 2026-12-23 01:01:06 EST
+' Build Commit Hash: fdc596dc8bb06a3a643a99ddc41736623c218b63
+' Build Commit Comment: Title and Legend Refactor v4
 ' ========================================================
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
@@ -934,7 +934,9 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !function $add_tag_lines($label, $tagName, $tagParams="")
     !$tagParams = $trim($tagParams)
     !if ($tagParams != "")
-        !$tagParams = " " + $tagParams
+        !if (%substr($tagParams, 0, 1) != ":")
+            !$tagParams = " " + $tagParams
+        !endif
     !endif
     !$openTag  = "<" + $tagName + $tagParams + ">"
     !$closeTag = "</" + $tagName + ">"
@@ -962,7 +964,11 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !if ($params == "")
         !return $label
     !endif
-    !return $add_tag_lines($label, "font", $params)
+    $debugFont = ""
+    !if ($FONT_DEBUG == %true()) 
+        !$debugFont = " {" + $font + ":" + $size + "}"
+    !endif
+    !return $add_tag_lines($label, "font", $params) + $debugFont
 !endfunction
 !function $add_bold_tag($label)
     !return $add_tag_lines($label, "b")
