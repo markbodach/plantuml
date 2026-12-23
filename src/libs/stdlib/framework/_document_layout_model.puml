@@ -6,7 +6,7 @@
         !$styles = $styles + " layoutAnchorDebug"
         !$label = $name
     !else
-        !$label = "<U+00A0>"
+        !$label = $DOC_NBSP
     !endif
 
     !$stereotypes = $build_stereotypes("layoutAnchor", $styles)
