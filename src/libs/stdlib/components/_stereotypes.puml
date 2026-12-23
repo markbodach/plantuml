@@ -18,3 +18,32 @@
 
 !endfunction
 
+!function $predefined_stereotypes($component, $predefined, $params="")
+
+    !$component = %lower($trim($component))
+    !$predefined = %lower($trim($predefined))
+
+    ' Empty predefined means no preset
+    !if ($predefined == "")
+        !return ""
+    !endif
+
+    ' Validate component
+    !if ($component == "")
+        Trigger_Assert("Component cannot be blank when resolving predefined stereotypes")
+        !return ""
+    !endif
+
+    ' Construct predefined function name
+    !$functionName = $component + "_stereotypes_for_" + $predefined
+
+    ' Strict validation
+    !if (%function_exists($functionName) == %false())
+        Trigger_Assert("Unknown predefined style. Component=[" + $component + "] Predefined=[" + $predefined + "] Function=[" + $functionName + "]")
+        !return ""
+    !endif
+
+    ' Invoke predefined function
+    !return %call_user_func($functionName, $params)
+
+!endfunction

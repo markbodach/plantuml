@@ -1,26 +1,85 @@
+'TITLE THEME OVERRIDES -- BEGIN
+!function theme_title_stereotypes($params="")
+    $return ""
+!endfunction
+
+!function theme_title_composite_stereotypes($params="")
+    $return ""
+!endfunction
+
+!function theme_title_predefined($params="")
+    $return "bar"
+!endfunction
+
+!function theme_title_composite_predefined($params="")
+    $return "bar"
+!endfunction
+'TITLE THEME OVERRIDES -- END
+
+
+!function title_stereotypes_for_bar($params="") 
+    $return "title-is-bar"
+!endfunction
+
+!function $title_stereotypes($predefined, $stylingStereotypes="", $params="")
+
+    !$region = %lower($DOC_CURRENT_REGION)
+
+    !$predefinedStyles = $predefined_stereotypes("title", $predefined, $params)
+
+    !$styles = "fullWidth title-in-" + $region
+
+    !if ($predefinedStyles != "")
+        !$styles = $styles + " " + $predefinedStyles
+    !endif
+
+    !if ($stylingStereotypes != "")
+        !$styles = $styles + " " + $stylingStereotypes
+    !endif
+
+    !return $build_stereotypes("title", $styles)
+
+!endfunction
+
+
+!function $title_predefined_stereotypes($predefined, $params="")
+    !$predefined = %lower($trim($predefined))
+    !if ($predefined == "")
+        !return ""
+    !endif
+    !$functionName = "title_stereotypes_for_" + $predefined
+    !return %call_user_func($functionName, $params)
+!endfunction
+
 
 !procedure TitleRel()
     RegionFirst(DOC_TITLE) 
     RegionLast(DOC_TITLE) 
 !endprocedure
 
-!unquoted procedure Title($title, $stylingStereotypes="")
-    !$stereotypes = $build_stereotypes("title", "fullWidth " + $stylingStereotypes)
+!unquoted procedure Title($title, $predefined=$theme_title_predefined(), $stylingStereotypes=$theme_title_stereotypes())
+    !$stereotypes = $title_stereotypes($predefined, $stylingStereotypes)
     rectangle "$title" as DOC_TITLE $stereotypes
     TitleRel()
 !endprocedure
 
-
-!unquoted procedure TitleComposite($title, $stylingStereotypes="")
-
-    !$stereotypes = $build_stereotypes("title" ,"fullWidth " + $stylingStereotypes)
-
+!unquoted procedure TitleComposite($title, $predefined=$theme_title_composite_predefined(), $stylingStereotypes=$theme_title_composite_stereotypes())
+    !$stereotypes = $title_stereotypes($predefined, $stylingStereotypes)
     rectangle "$title" as DOC_TITLE $stereotypes {
-
 !endprocedure
+
 
 
 !procedure TitleCompositeEnd()
     }
     TitleRel()
 !endprocedure
+
+
+
+!procedure TitleCompositeEnd()
+    }
+    TitleRel()
+!endprocedure
+
+!

@@ -4,6 +4,8 @@
 
 !unquoted procedure LegendComposite($title, $stylingStereotypes="")
 
+    !$regionStyle = "legend-in-" + %lower($DOC_CURRENT_REGION)
+    !$styles = $regionStyle + " " + $stylingStereotypes
     !$stereotypes = $build_stereotypes("legend", $stylingStereotypes)
 
     rectangle "$title" as DOC_LEGEND $stereotypes {
@@ -14,11 +16,6 @@
 !procedure LegendCompositeEnd()
     }
 !endprocedure
-
-
-
-
-
 
 
 

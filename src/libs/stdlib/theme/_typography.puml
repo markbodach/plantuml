@@ -10,16 +10,16 @@
 
 !global $FONT_NAME ?= "Calibri"
 !global $FONT_SIZE ?= 16
-!global $FONT_SIZE_TITLE ?= 18
+!global $FONT_SIZE_TITLE ?= 24
 !global $FONT_SIZE_LEGEND ?= 11
 !global $FONT_SIZE_ARROW ?= 11
 
-!global $FONT_SIZE_H1 ?= 22
-!global $FONT_SIZE_H2 ?= 20
-!global $FONT_SIZE_H3 ?= 18
-!global $FONT_SIZE_H4 ?= 16
-!global $FONT_SIZE_H5 ?= 14
-!global $FONT_SIZE_H6 ?= 12
+!global $FONT_SIZE_H1 ?= $FONT_SIZE_TITLE
+!global $FONT_SIZE_H2 ?= 22
+!global $FONT_SIZE_H3 ?= 20
+!global $FONT_SIZE_H4 ?= 20
+!global $FONT_SIZE_H5 ?= 18
+!global $FONT_SIZE_H6 ?= 18
 
 
 ' ============================================================================

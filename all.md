@@ -1,7 +1,7 @@
 ========================================================
 Bundle Documentation
 Bundle Name: Core Framework
-Generated on: 2026-12-23 02:25:55 EST
+Generated on: 2026-12-23 16:07:57 EST
 ========================================================
 
 ========================================================
@@ -1875,6 +1875,11 @@ Example:
 FILE: /c/dev/plantuml/src/libs/stdlib/components/_stereotypes.puml
 ========================================================
 
+    ' Empty predefined means no preset
+    ' Validate component
+    ' Construct predefined function name
+    ' Strict validation
+    ' Invoke predefined function
 ========================================================
 FILE: /c/dev/plantuml/src/libs/stdlib/components/_new_page.puml
 ========================================================
@@ -1887,6 +1892,8 @@ FILE: /c/dev/plantuml/src/libs/stdlib/components/_headings.puml
 FILE: /c/dev/plantuml/src/libs/stdlib/components/_title.puml
 ========================================================
 
+TITLE THEME OVERRIDES -- BEGIN
+TITLE THEME OVERRIDES -- END
 ========================================================
 FILE: /c/dev/plantuml/src/libs/stdlib/components/_legend.puml
 ========================================================

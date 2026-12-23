@@ -2,7 +2,7 @@
 
 !unquoted procedure DocumentCreateAnchor($name, $alias, $stereotype, $widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
     !$styles = $stereotype + " " + $widthStereo
-    !if ($debug_tf)
+    !if ($debug_tf == %true() )
         !$styles = $styles + " layoutAnchorDebug"
         !$label = $name
     !else
@@ -16,7 +16,7 @@
 
 !procedure DocumentCreateRel($top, $bottom, $debug_tf=$DOC_DEBUG)
 
-    !if ($debug_tf)
+    !if ($debug_tf == %true() )
         $top -down-> $bottom
     !else
         $top -[hidden]down-> $bottom
@@ -102,7 +102,7 @@
 
 
 
-!procedure DocumentHeader($widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
+!unquoted procedure DocumentHeader($widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
 
 top to bottom direction
 
@@ -111,21 +111,23 @@ top to bottom direction
     !$debug_header = $DOC_NBSP
     !$debug_anchor = $DOC_NBSP
     !$debug_stereotype = "documentRegionDebugOff"
-    !if ($debug_tf) 
+    !if ($debug_tf == %true() ) 
         !$debug_header = "Document_Header"
         !$debug_anchor = "Document_Header_Anchor_TOP"
         !$debug_stereotype = "documentRegionDebug"
     !endif
-    rectangle "$debug_header" as DOC_HEADER <<documentRegion>> <<documentRegionHeader>> <<$debug_stereotype>> {
     
+    !$stereotypes = $build_stereotypes("documentRegion", "documentRegionHeader " + $debug_stereotype)
+    rectangle "$debug_header" as DOC_HEADER $stereotypes {
+
     DocumentCreateAnchor($debug_anchor, DOC_HEADER_TOP, layoutAnchorHeader, $widthStereo, $debug_tf)
 
 !endprocedure
 
-!procedure DocumentHeaderEnd($widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
+!unquoted procedure DocumentHeaderEnd($widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
     
     !$debug_anchor = $DOC_NBSP
-    !if ($debug_tf)
+    !if ($debug_tf == %true() )
         !$debug_anchor = "Document_Header_Anchor_Bottom"
     !endif
     DocumentCreateAnchor($debug_anchor, DOC_HEADER_BOTTOM, layoutAnchorHeader, $widthStereo, $debug_tf) 
@@ -147,18 +149,21 @@ top to bottom direction
     !$debug_body = $DOC_NBSP
     !$debug_anchor = $DOC_NBSP
     !$debug_stereotype = "documentRegionDebugOff"
-    !if ($debug_tf) 
+    !if ($debug_tf == %true() ) 
         !$debug_body = "Document_Body"
         !$debug_anchor = "Document_Body_Anchor_Top"
         !$debug_stereotype = "documentRegionDebug"
     !endif
-    rectangle "$debug_body" as DOC_BODY <<documentRegion>> <<documentRegionBody>> <<$debug_stereotype>> {
+    
+    !$stereotypes = $build_stereotypes("documentRegion", "documentRegionBody " + $debug_stereotype)
+    rectangle "$debug_body" as DOC_BODY $stereotypes {
+
     DocumentCreateAnchor($debug_anchor, DOC_BODY_TOP, layoutAnchorBody, $widthStereo,  $debug_tf) 
 !endprocedure
 
 !procedure DocumentBodyEnd($widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
     !$debug_anchor = $DOC_NBSP
-    !if ($debug_tf)
+    !if ($debug_tf == %true() )
         !$debug_anchor = "Document_Body_Anchor_Bottom"
     !endif
     
@@ -179,24 +184,28 @@ top to bottom direction
 
 
 
-!procedure DocumentFooter($widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
+!unquoted procedure DocumentFooter($widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
     DocumentSetCurrentRegion("FOOTER")
     !$debug_footer = $DOC_NBSP
     !$debug_anchor = $DOC_NBSP
     !$debug_stereotype = "documentRegionDebugOff"
-    !if ($debug_tf) 
+    !if ($debug_tf == %true() ) 
         !$debug_footer = "Document_Footer"
         !$debug_anchor = "Document_Footer_Anchor_TOP"
         !$debug_stereotype = "documentRegionDebug"
     !endif
-    rectangle "$debug_footer" as DOC_FOOTER <<documentRegion>> <<documentRegionFooter>> <<$debug_stereotype>> {
+    
+    !$stereotypes = $build_stereotypes("documentRegion", "documentRegionFooter " + $debug_stereotype)
+    rectangle "$debug_footer" as DOC_FOOTER $stereotypes {
+
+    
     DocumentCreateAnchor($debug_anchor, DOC_FOOTER_TOP, layoutAnchorFooter, $widthStereo, $debug_tf) 
 
 !endprocedure
 
 !procedure DocumentFooterEnd($widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
     !$debug_anchor = $DOC_NBSP
-    !if ($debug_tf)
+    !if ($debug_tf == %true() )
         !$debug_anchor = "Document_Footer_Anchor_Bottom"
     !endif
     DocumentCreateAnchor($debug_anchor, DOC_FOOTER_BOTTOM, layoutAnchorFooter, $widthStereo, $debug_tf) 

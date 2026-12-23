@@ -1,9 +1,9 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-23 02:25:55 EST
-' Build Commit Hash: cfc2363e8a9d8f9e45441ebe619768e1192ef796
-' Build Commit Comment: Title and Legend Refactor v8
+' Generated on: 2026-12-23 16:07:57 EST
+' Build Commit Hash: a70e5dd9027e17e75729eef85253f772ede395d7
+' Build Commit Comment: Title and Legend Refactor v9
 ' ========================================================
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
@@ -339,7 +339,7 @@
 !endfunction
 !unquoted procedure DocumentCreateAnchor($name, $alias, $stereotype, $widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
     !$styles = $stereotype + " " + $widthStereo
-    !if ($debug_tf)
+    !if ($debug_tf == %true() )
         !$styles = $styles + " layoutAnchorDebug"
         !$label = $name
     !else
@@ -349,7 +349,7 @@
     card "$label" as $alias $stereotypes
 !endprocedure
 !procedure DocumentCreateRel($top, $bottom, $debug_tf=$DOC_DEBUG)
-    !if ($debug_tf)
+    !if ($debug_tf == %true() )
         $top -down-> $bottom
     !else
         $top -[hidden]down-> $bottom
@@ -401,23 +401,24 @@
         Trigger_Internal_Error( "Region contains RegionLast() but no matching RegionFirst() [" + $region + "]" )
     !endif
 !endprocedure
-!procedure DocumentHeader($widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
+!unquoted procedure DocumentHeader($widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
 top to bottom direction
     DocumentSetCurrentRegion("HEADER")
     !$debug_header = $DOC_NBSP
     !$debug_anchor = $DOC_NBSP
     !$debug_stereotype = "documentRegionDebugOff"
-    !if ($debug_tf) 
+    !if ($debug_tf == %true() ) 
         !$debug_header = "Document_Header"
         !$debug_anchor = "Document_Header_Anchor_TOP"
         !$debug_stereotype = "documentRegionDebug"
     !endif
-    rectangle "$debug_header" as DOC_HEADER <<documentRegion>> <<documentRegionHeader>> <<$debug_stereotype>> {
+    !$stereotypes = $build_stereotypes("documentRegion", "documentRegionHeader " + $debug_stereotype)
+    rectangle "$debug_header" as DOC_HEADER $stereotypes {
     DocumentCreateAnchor($debug_anchor, DOC_HEADER_TOP, layoutAnchorHeader, $widthStereo, $debug_tf)
 !endprocedure
-!procedure DocumentHeaderEnd($widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
+!unquoted procedure DocumentHeaderEnd($widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
     !$debug_anchor = $DOC_NBSP
-    !if ($debug_tf)
+    !if ($debug_tf == %true() )
         !$debug_anchor = "Document_Header_Anchor_Bottom"
     !endif
     DocumentCreateAnchor($debug_anchor, DOC_HEADER_BOTTOM, layoutAnchorHeader, $widthStereo, $debug_tf) 
@@ -435,17 +436,18 @@ top to bottom direction
     !$debug_body = $DOC_NBSP
     !$debug_anchor = $DOC_NBSP
     !$debug_stereotype = "documentRegionDebugOff"
-    !if ($debug_tf) 
+    !if ($debug_tf == %true() ) 
         !$debug_body = "Document_Body"
         !$debug_anchor = "Document_Body_Anchor_Top"
         !$debug_stereotype = "documentRegionDebug"
     !endif
-    rectangle "$debug_body" as DOC_BODY <<documentRegion>> <<documentRegionBody>> <<$debug_stereotype>> {
+    !$stereotypes = $build_stereotypes("documentRegion", "documentRegionBody " + $debug_stereotype)
+    rectangle "$debug_body" as DOC_BODY $stereotypes {
     DocumentCreateAnchor($debug_anchor, DOC_BODY_TOP, layoutAnchorBody, $widthStereo,  $debug_tf) 
 !endprocedure
 !procedure DocumentBodyEnd($widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
     !$debug_anchor = $DOC_NBSP
-    !if ($debug_tf)
+    !if ($debug_tf == %true() )
         !$debug_anchor = "Document_Body_Anchor_Bottom"
     !endif
     DocumentCreateAnchor($debug_anchor, DOC_BODY_BOTTOM, layoutAnchorBody, $widthStereo, $debug_tf) 
@@ -458,22 +460,23 @@ top to bottom direction
         DocumentCreateRel( $DOC_BODY_LAST, DOC_BODY_BOTTOM ) 
     !endif
 !endprocedure
-!procedure DocumentFooter($widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
+!unquoted procedure DocumentFooter($widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
     DocumentSetCurrentRegion("FOOTER")
     !$debug_footer = $DOC_NBSP
     !$debug_anchor = $DOC_NBSP
     !$debug_stereotype = "documentRegionDebugOff"
-    !if ($debug_tf) 
+    !if ($debug_tf == %true() ) 
         !$debug_footer = "Document_Footer"
         !$debug_anchor = "Document_Footer_Anchor_TOP"
         !$debug_stereotype = "documentRegionDebug"
     !endif
-    rectangle "$debug_footer" as DOC_FOOTER <<documentRegion>> <<documentRegionFooter>> <<$debug_stereotype>> {
+    !$stereotypes = $build_stereotypes("documentRegion", "documentRegionFooter " + $debug_stereotype)
+    rectangle "$debug_footer" as DOC_FOOTER $stereotypes {
     DocumentCreateAnchor($debug_anchor, DOC_FOOTER_TOP, layoutAnchorFooter, $widthStereo, $debug_tf) 
 !endprocedure
 !procedure DocumentFooterEnd($widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
     !$debug_anchor = $DOC_NBSP
-    !if ($debug_tf)
+    !if ($debug_tf == %true() )
         !$debug_anchor = "Document_Footer_Anchor_Bottom"
     !endif
     DocumentCreateAnchor($debug_anchor, DOC_FOOTER_BOTTOM, layoutAnchorFooter, $widthStereo, $debug_tf) 
@@ -1683,6 +1686,23 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !endwhile
     !return $result
 !endfunction
+!function $predefined_stereotypes($component, $predefined, $params="")
+    !$component = %lower($trim($component))
+    !$predefined = %lower($trim($predefined))
+    !if ($predefined == "")
+        !return ""
+    !endif
+    !if ($component == "")
+        Trigger_Assert("Component cannot be blank when resolving predefined stereotypes")
+        !return ""
+    !endif
+    !$functionName = $component + "_stereotypes_for_" + $predefined
+    !if (%function_exists($functionName) == %false())
+        Trigger_Assert("Unknown predefined style. Component=[" + $component + "] Predefined=[" + $predefined + "] Function=[" + $functionName + "]")
+        !return ""
+    !endif
+    !return %call_user_func($functionName, $params)
+!endfunction
 !procedure Execute_Page_Resets()
     For_Each_Lib_Object( "Reset_Page_", $REGISTRY_PAGE_RESET )
 !endprocedure
@@ -1745,24 +1765,66 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !function $h6($label)
     !return $add_heading_index($label, 6)
 !endfunction
+!function theme_title_stereotypes($params="")
+    $return ""
+!endfunction
+!function theme_title_composite_stereotypes($params="")
+    $return ""
+!endfunction
+!function theme_title_predefined($params="")
+    $return "bar"
+!endfunction
+!function theme_title_composite_predefined($params="")
+    $return "bar"
+!endfunction
+!function title_stereotypes_for_bar($params="") 
+    $return "title-is-bar"
+!endfunction
+!function $title_stereotypes($predefined, $stylingStereotypes="", $params="")
+    !$region = %lower($DOC_CURRENT_REGION)
+    !$predefinedStyles = $predefined_stereotypes("title", $predefined, $params)
+    !$styles = "fullWidth title-in-" + $region
+    !if ($predefinedStyles != "")
+        !$styles = $styles + " " + $predefinedStyles
+    !endif
+    !if ($stylingStereotypes != "")
+        !$styles = $styles + " " + $stylingStereotypes
+    !endif
+    !return $build_stereotypes("title", $styles)
+!endfunction
+!function $title_predefined_stereotypes($predefined, $params="")
+    !$predefined = %lower($trim($predefined))
+    !if ($predefined == "")
+        !return ""
+    !endif
+    !$functionName = "title_stereotypes_for_" + $predefined
+    !return %call_user_func($functionName, $params)
+!endfunction
 !procedure TitleRel()
     RegionFirst(DOC_TITLE) 
     RegionLast(DOC_TITLE) 
 !endprocedure
-!unquoted procedure Title($title, $stylingStereotypes="")
-    !$stereotypes = $build_stereotypes("title", "fullWidth " + $stylingStereotypes)
+!unquoted procedure Title($title, $predefined=$theme_title_predefined(), $stylingStereotypes=$theme_title_stereotypes())
+    !$stereotypes = $title_stereotypes($predefined, $stylingStereotypes)
     rectangle "$title" as DOC_TITLE $stereotypes
     TitleRel()
 !endprocedure
-!unquoted procedure TitleComposite($title, $stylingStereotypes="")
-    !$stereotypes = $build_stereotypes("title" ,"fullWidth " + $stylingStereotypes)
+!unquoted procedure TitleComposite($title, $predefined=$theme_title_composite_predefined(), $stylingStereotypes=$theme_title_composite_stereotypes())
+    !$stereotypes = $title_stereotypes($predefined, $stylingStereotypes)
     rectangle "$title" as DOC_TITLE $stereotypes {
 !endprocedure
 !procedure TitleCompositeEnd()
     }
     TitleRel()
 !endprocedure
+!procedure TitleCompositeEnd()
+    }
+    TitleRel()
+!endprocedure
+!
 !unquoted procedure LegendComposite($title, $stylingStereotypes="")
+    !$regionStyle = "legend-in-" + %lower($DOC_CURRENT_REGION)
+    !$styles = $regionStyle + " " + $stylingStereotypes
     !$stereotypes = $build_stereotypes("legend", $stylingStereotypes)
     rectangle "$title" as DOC_LEGEND $stereotypes {
 !endprocedure
@@ -2832,15 +2894,15 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !global $FONT_DEBUG ?= %false()
 !global $FONT_NAME ?= "Calibri"
 !global $FONT_SIZE ?= 16
-!global $FONT_SIZE_TITLE ?= 18
+!global $FONT_SIZE_TITLE ?= 24
 !global $FONT_SIZE_LEGEND ?= 11
 !global $FONT_SIZE_ARROW ?= 11
-!global $FONT_SIZE_H1 ?= 22
-!global $FONT_SIZE_H2 ?= 20
-!global $FONT_SIZE_H3 ?= 18
-!global $FONT_SIZE_H4 ?= 16
-!global $FONT_SIZE_H5 ?= 14
-!global $FONT_SIZE_H6 ?= 12
+!global $FONT_SIZE_H1 ?= $FONT_SIZE_TITLE
+!global $FONT_SIZE_H2 ?= 22
+!global $FONT_SIZE_H3 ?= 20
+!global $FONT_SIZE_H4 ?= 20
+!global $FONT_SIZE_H5 ?= 18
+!global $FONT_SIZE_H6 ?= 18
 !global $HEADING_FONT      ?= $FONT_NAME
 !global $HEADING_FONTSTYLE ?= "bold"
 !global $HEADING_1_FONTSIZE ?= $FONT_SIZE_H1
