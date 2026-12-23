@@ -32,9 +32,7 @@
     !$font = $resolve_variable_safe( "$HEADING_" + $level + "_FONT", $HEADING_FONT )
     !$fontStyle = $resolve_variable_safe( "$HEADING_" + $level + "_FONTSTYLE", $HEADING_FONTSTYLE )
 
-    !$label = $add_font_tag($label, $font)
-    !$label = $add_font_size($label, $fontSize)
-
+    !$label = $add_font_tag($label,  $font, $fontSize)
     !$label = $add_font_style($label, $fontStyle)
     
     !return $label
@@ -43,8 +41,7 @@
 
 !function $add_heading($label, $font, $fontSize, $fontStyle)
 
-    !$label = $add_font_tag($label, $font)
-    !$label = $add_font_size($label, $fontSize)
+    !$label = $add_font_tag($label,  $font, $fontSize)
     !$label = $add_font_style($label, $fontStyle)
 
     !return $label

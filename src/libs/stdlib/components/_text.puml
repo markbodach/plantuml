@@ -407,6 +407,26 @@
     !return $result
 !endfunction
 
+!function $add_font_tag($label, $font="", $size="")
+    !$params = ""
+    !if ($font != "")
+        !$params = "face=" + %chr(34) + $font + %chr(34)
+    !endif
+
+    !if ($size != "")
+        !if ($params != "")
+            !$params = $params + " "
+        !endif
+
+        !$params = $params + "size=" + $size
+    !endif
+    !if ($params == "")
+        !return $label
+    !endif
+    !return $add_tag_lines($label, "font", $params)
+!endfunction
+
+
 
 !function $add_bold_tag($label)
     !return $add_tag_lines($label, "b")

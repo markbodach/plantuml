@@ -1,9 +1,9 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-22 18:42:44 EST
-' Build Commit Hash: 922a6b57d939cbf9af0efa7dff81e4f4f2970743
-' Build Commit Comment: Title and Legend Refactor v2
+' Generated on: 2026-12-23 00:09:12 EST
+' Build Commit Hash: 4546153bb270f3d6b0e7c3902cccb1d837b0b637
+' Build Commit Comment: Title and Legend Refactor v3
 ' ========================================================
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
@@ -948,6 +948,22 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !$result = $result + $openTag + $label + $closeTag
     !return $result
 !endfunction
+!function $add_font_tag($label, $font="", $size="")
+    !$params = ""
+    !if ($font != "")
+        !$params = "face=" + %chr(34) + $font + %chr(34)
+    !endif
+    !if ($size != "")
+        !if ($params != "")
+            !$params = $params + " "
+        !endif
+        !$params = $params + "size=" + $size
+    !endif
+    !if ($params == "")
+        !return $label
+    !endif
+    !return $add_tag_lines($label, "font", $params)
+!endfunction
 !function $add_bold_tag($label)
     !return $add_tag_lines($label, "b")
 !endfunction
@@ -1693,14 +1709,12 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !$fontSize = $resolve_variable_safe("$HEADING_" + $level + "_FONTSIZE")
     !$font = $resolve_variable_safe( "$HEADING_" + $level + "_FONT", $HEADING_FONT )
     !$fontStyle = $resolve_variable_safe( "$HEADING_" + $level + "_FONTSTYLE", $HEADING_FONTSTYLE )
-    !$label = $add_font_tag($label, $font)
-    !$label = $add_font_size($label, $fontSize)
+    !$label = $add_font_tag($label,  $font, $fontSize)
     !$label = $add_font_style($label, $fontStyle)
     !return $label
 !endfunction
 !function $add_heading($label, $font, $fontSize, $fontStyle)
-    !$label = $add_font_tag($label, $font)
-    !$label = $add_font_size($label, $fontSize)
+    !$label = $add_font_tag($label,  $font, $fontSize)
     !$label = $add_font_style($label, $fontStyle)
     !return $label
 !endfunction
@@ -2976,8 +2990,8 @@ Inherit_If("SIZE_LINE_TITLE", "SIZE_LINE")
     Inherit_If("SIZE_LINE_COMPONENT","SIZE_LINE")
 !endprocedure
 !procedure Load_Lib_Theme_StdLib_Legend()
-    !global $LEGEND_BACKGROUND_COLOR ?= "DISABLED"
-    !global $LEGEND_BORDER_COLOR ?= "DISABLED_DARK"
+    !global $LEGEND_BACKGROUND_COLOR ?= "DISABLED_LIGHT"
+    !global $LEGEND_BORDER_COLOR ?= "DISABLED_LIGHT"
     !global $LEGEND_BORDER_THICKNESS ?= $BORDER_1
     !global $LEGEND_PADDING ?= $SPACING_2
     !global $LEGEND_MARGIN ?= $SPACING_1

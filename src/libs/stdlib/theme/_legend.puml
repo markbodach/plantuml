@@ -1,7 +1,7 @@
 !procedure Load_Lib_Theme_StdLib_Legend()
 
-    !global $LEGEND_BACKGROUND_COLOR ?= "DISABLED"
-    !global $LEGEND_BORDER_COLOR ?= "DISABLED_DARK"
+    !global $LEGEND_BACKGROUND_COLOR ?= "DISABLED_LIGHT"
+    !global $LEGEND_BORDER_COLOR ?= "DISABLED_LIGHT"
 
     !global $LEGEND_BORDER_THICKNESS ?= $BORDER_1
 
