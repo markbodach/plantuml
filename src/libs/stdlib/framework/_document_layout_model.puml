@@ -108,8 +108,8 @@ top to bottom direction
 
     DocumentSetCurrentRegion("HEADER")
 
-    !$debug_header = " "
-    !$debug_anchor = " "
+    !$debug_header = $DOC_NBSP
+    !$debug_anchor = $DOC_NBSP
     !$debug_stereotype = "documentRegionDebugOff"
     !if ($debug_tf) 
         !$debug_header = "Document_Header"
@@ -124,7 +124,7 @@ top to bottom direction
 
 !procedure DocumentHeaderEnd($widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
     
-    !$debug_anchor = " "
+    !$debug_anchor = $DOC_NBSP
     !if ($debug_tf)
         !$debug_anchor = "Document_Header_Anchor_Bottom"
     !endif
@@ -144,8 +144,8 @@ top to bottom direction
 
 !procedure DocumentBody($widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
     DocumentSetCurrentRegion("BODY")
-    !$debug_body = " "
-    !$debug_anchor = " "
+    !$debug_body = $DOC_NBSP
+    !$debug_anchor = $DOC_NBSP
     !$debug_stereotype = "documentRegionDebugOff"
     !if ($debug_tf) 
         !$debug_body = "Document_Body"
@@ -157,7 +157,7 @@ top to bottom direction
 !endprocedure
 
 !procedure DocumentBodyEnd($widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
-    !$debug_anchor = " "
+    !$debug_anchor = $DOC_NBSP
     !if ($debug_tf)
         !$debug_anchor = "Document_Body_Anchor_Bottom"
     !endif
@@ -181,8 +181,8 @@ top to bottom direction
 
 !procedure DocumentFooter($widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
     DocumentSetCurrentRegion("FOOTER")
-    !$debug_footer = " "
-    !$debug_anchor = " "
+    !$debug_footer = $DOC_NBSP
+    !$debug_anchor = $DOC_NBSP
     !$debug_stereotype = "documentRegionDebugOff"
     !if ($debug_tf) 
         !$debug_footer = "Document_Footer"
@@ -195,7 +195,7 @@ top to bottom direction
 !endprocedure
 
 !procedure DocumentFooterEnd($widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
-    !$debug_anchor = " "
+    !$debug_anchor = $DOC_NBSP
     !if ($debug_tf)
         !$debug_anchor = "Document_Footer_Anchor_Bottom"
     !endif

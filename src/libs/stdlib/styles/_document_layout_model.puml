@@ -20,7 +20,7 @@
 
 .documentRegion {
     RoundCorner 0
-    Padding 0
+    Padding 1
     Margin 0
 
     FontSize 1
@@ -48,7 +48,7 @@
     MinimumHeight 1
     MaximumHeight 1
 
-    Padding 0
+    Padding 1
     Margin 0
 
     LineThickness 0

@@ -1,9 +1,9 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-23 01:59:53 EST
-' Build Commit Hash: 5b7390997fa5c279adc3b4fca7c62d888fb649dc
-' Build Commit Comment: Title and Legend Refactor v7
+' Generated on: 2026-12-23 02:25:55 EST
+' Build Commit Hash: cfc2363e8a9d8f9e45441ebe619768e1192ef796
+' Build Commit Comment: Title and Legend Refactor v8
 ' ========================================================
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
@@ -404,8 +404,8 @@
 !procedure DocumentHeader($widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
 top to bottom direction
     DocumentSetCurrentRegion("HEADER")
-    !$debug_header = " "
-    !$debug_anchor = " "
+    !$debug_header = $DOC_NBSP
+    !$debug_anchor = $DOC_NBSP
     !$debug_stereotype = "documentRegionDebugOff"
     !if ($debug_tf) 
         !$debug_header = "Document_Header"
@@ -416,7 +416,7 @@ top to bottom direction
     DocumentCreateAnchor($debug_anchor, DOC_HEADER_TOP, layoutAnchorHeader, $widthStereo, $debug_tf)
 !endprocedure
 !procedure DocumentHeaderEnd($widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
-    !$debug_anchor = " "
+    !$debug_anchor = $DOC_NBSP
     !if ($debug_tf)
         !$debug_anchor = "Document_Header_Anchor_Bottom"
     !endif
@@ -432,8 +432,8 @@ top to bottom direction
 !endprocedure
 !procedure DocumentBody($widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
     DocumentSetCurrentRegion("BODY")
-    !$debug_body = " "
-    !$debug_anchor = " "
+    !$debug_body = $DOC_NBSP
+    !$debug_anchor = $DOC_NBSP
     !$debug_stereotype = "documentRegionDebugOff"
     !if ($debug_tf) 
         !$debug_body = "Document_Body"
@@ -444,7 +444,7 @@ top to bottom direction
     DocumentCreateAnchor($debug_anchor, DOC_BODY_TOP, layoutAnchorBody, $widthStereo,  $debug_tf) 
 !endprocedure
 !procedure DocumentBodyEnd($widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
-    !$debug_anchor = " "
+    !$debug_anchor = $DOC_NBSP
     !if ($debug_tf)
         !$debug_anchor = "Document_Body_Anchor_Bottom"
     !endif
@@ -460,8 +460,8 @@ top to bottom direction
 !endprocedure
 !procedure DocumentFooter($widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
     DocumentSetCurrentRegion("FOOTER")
-    !$debug_footer = " "
-    !$debug_anchor = " "
+    !$debug_footer = $DOC_NBSP
+    !$debug_anchor = $DOC_NBSP
     !$debug_stereotype = "documentRegionDebugOff"
     !if ($debug_tf) 
         !$debug_footer = "Document_Footer"
@@ -472,7 +472,7 @@ top to bottom direction
     DocumentCreateAnchor($debug_anchor, DOC_FOOTER_TOP, layoutAnchorFooter, $widthStereo, $debug_tf) 
 !endprocedure
 !procedure DocumentFooterEnd($widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
-    !$debug_anchor = " "
+    !$debug_anchor = $DOC_NBSP
     !if ($debug_tf)
         !$debug_anchor = "Document_Footer_Anchor_Bottom"
     !endif
@@ -964,7 +964,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !if ($params == "")
         !return $label
     !endif
-    $debugFont = ""
+    !$debugFont = ""
     !if ($FONT_DEBUG == %true()) 
         !$debugFont = " {" + $font + ":" + $size + "}"
     !endif
@@ -3305,7 +3305,7 @@ Inherit_If("SIZE_LINE_TITLE", "SIZE_LINE")
 }
 .documentRegion {
     RoundCorner 0
-    Padding 0
+    Padding 1
     Margin 0
     FontSize 1
     LineThickness 0
@@ -3322,7 +3322,7 @@ Inherit_If("SIZE_LINE_TITLE", "SIZE_LINE")
 .layoutAnchor {
     MinimumHeight 1
     MaximumHeight 1
-    Padding 0
+    Padding 1
     Margin 0
     LineThickness 0
     BackgroundColor transparent

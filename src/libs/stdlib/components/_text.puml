@@ -426,7 +426,7 @@
         !return $label
     !endif
 
-    $debugFont = ""
+    !$debugFont = ""
     !if ($FONT_DEBUG == %true()) 
         !$debugFont = " {" + $font + ":" + $size + "}"
     !endif
