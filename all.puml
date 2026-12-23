@@ -1,9 +1,9 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-23 01:42:24 EST
-' Build Commit Hash: c7ec098fb0845d712597f34b8ea72b31091682fc
-' Build Commit Comment: Title and Legend Refactor v6
+' Generated on: 2026-12-23 01:59:53 EST
+' Build Commit Hash: 5b7390997fa5c279adc3b4fca7c62d888fb649dc
+' Build Commit Comment: Title and Legend Refactor v7
 ' ========================================================
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
@@ -2795,7 +2795,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !global $COLOR_EMPHASIS_DARK ?= "#C38AAF"
 !global $COLOR_DISABLED_DARK ?= "#4D4D4D"
 !global $COLOR_DISABLED ?= "#737373"
-!global $COLOR_DISABLED_LIGHT ?= "#CDCDCD"
+!global $COLOR_DISABLED_LIGHT ?= "#F0F0F0"
 !global $COLOR_FONT ?= $COLOR_TEXT
 !global $COLOR_SERIES1  ?= "#00B2E3"
 !global $COLOR_SERIES2  ?= "#326295"
@@ -2835,31 +2835,30 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !global $FONT_SIZE_TITLE ?= 18
 !global $FONT_SIZE_LEGEND ?= 11
 !global $FONT_SIZE_ARROW ?= 11
-!global $FONT_SIZE_H ?= $FONT_NAME
 !global $FONT_SIZE_H1 ?= 22
 !global $FONT_SIZE_H2 ?= 20
 !global $FONT_SIZE_H3 ?= 18
 !global $FONT_SIZE_H4 ?= 16
 !global $FONT_SIZE_H5 ?= 14
 !global $FONT_SIZE_H6 ?= 12
-!global $HEADING_FONT      ?= $NAME_FONT
+!global $HEADING_FONT      ?= $FONT_NAME
 !global $HEADING_FONTSTYLE ?= "bold"
-!global $HEADING_1_FONTSIZE  ?= 22
+!global $HEADING_1_FONTSIZE ?= $FONT_SIZE_H1
 !global $HEADING_1_FONT      ?= $HEADING_FONT
 !global $HEADING_1_FONTSTYLE ?= $HEADING_FONTSTYLE
-!global $HEADING_2_FONTSIZE  ?= 20
+!global $HEADING_2_FONTSIZE  ?= $FONT_SIZE_H2
 !global $HEADING_2_FONT      ?= $HEADING_FONT
 !global $HEADING_2_FONTSTYLE ?= $HEADING_FONTSTYLE
-!global $HEADING_3_FONTSIZE  ?= 18
+!global $HEADING_3_FONTSIZE  ?= $FONT_SIZE_H3
 !global $HEADING_3_FONT      ?= $HEADING_FONT
 !global $HEADING_3_FONTSTYLE ?= $HEADING_FONTSTYLE
-!global $HEADING_4_FONTSIZE  ?= 16
+!global $HEADING_4_FONTSIZE  ?= $FONT_SIZE_H4
 !global $HEADING_4_FONT      ?= $HEADING_FONT
 !global $HEADING_4_FONTSTYLE ?= $HEADING_FONTSTYLE
-!global $HEADING_5_FONTSIZE  ?= 14
+!global $HEADING_5_FONTSIZE  ?= $FONT_SIZE_H5
 !global $HEADING_5_FONT      ?= $HEADING_FONT
 !global $HEADING_5_FONTSTYLE ?= $HEADING_FONTSTYLE
-!global $HEADING_6_FONTSIZE  ?= 12
+!global $HEADING_6_FONTSIZE  ?= $FONT_SIZE_H6
 !global $HEADING_6_FONT      ?= $HEADING_FONT
 !global $HEADING_6_FONTSTYLE ?= $HEADING_FONTSTYLE
 !endprocedure

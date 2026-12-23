@@ -2822,7 +2822,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !global $FONT_SIZE_H4 ?= 16
 !global $FONT_SIZE_H5 ?= 14
 !global $FONT_SIZE_H6 ?= 12
-!global $HEADING_FONT      ?= $NAME_FONT
+!global $HEADING_FONT      ?= $FONT_NAME
 !global $HEADING_FONTSTYLE ?= "bold"
 !global $HEADING_1_FONTSIZE  ?= 22
 !global $HEADING_1_FONT      ?= $HEADING_FONT
