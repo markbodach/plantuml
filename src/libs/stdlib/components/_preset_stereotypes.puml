@@ -1,0 +1,11 @@
+
+
+'TITLE -- BEGIN
+!function preset_title_as_bar_stereotypes($params="")
+    !return "title-as-bar"
+!endfunction
+
+!function preset_title_as_transparent_stereotypes($params="")
+    !return "title-as-transparent"
+!endfunction
+'TITLE -- END

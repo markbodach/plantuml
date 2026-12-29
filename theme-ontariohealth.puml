@@ -1,9 +1,9 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Theme: ontariohealth
-' Generated on: 2026-12-23 16:07:57 EST
-' Build Commit Hash: a70e5dd9027e17e75729eef85253f772ede395d7
-' Build Commit Comment: Title and Legend Refactor v9
+' Generated on: 2026-12-29 07:28:31 EST
+' Build Commit Hash: def212905d90d75c4a61d66ce0294ec508f019ba
+' Build Commit Comment: Title and Legend Refactor v10
 ' ========================================================
 !global $OH_THEME_NAME = "OntarioHealth"
 !global $COLOR_OH_LABEL ?= "#4D4D4D"
@@ -111,6 +111,12 @@
 !global $COLOR_OH_SERIES7_DARK  ?= "#8B920C"
 !global $COLOR_OH_SERIES8_DARK  ?= "#8F8556"
 !global $COLOR_OH_SERIES10_DARK ?= $COLOR_OH_ACCENT_GREEN
+!global $HEADING_1_OH_COLOR ?= $COLOR_OH_SERIES1
+!global $HEADING_2_OH_COLOR ?= $COLOR_OH_SERIES2
+!global $HEADING_3_OH_COLOR ?= $COLOR_OH_SERIES3
+!global $HEADING_4_OH_COLOR ?= $COLOR_OH_SERIES4
+!global $HEADING_5_OH_COLOR ?= $COLOR_OH_SERIES5
+!global $HEADING_6_OH_COLOR ?= $COLOR_OH_SERIES6
 !global $MARGIN_OH_TITLE ?= 20
 !global $PADDING_OH_TITLE ?= 15
 !global $ROUND_OH_CORNER_TITLE ?= 0
@@ -183,6 +189,12 @@
     Apply_If("COLOR_SERIES8_DARK",   "COLOR_OH_SERIES8_DARK")
     Apply_If("COLOR_SERIES9_DARK",   "COLOR_OH_SERIES9_DARK")
     Apply_If("COLOR_SERIES10_DARK",  "COLOR_OH_SERIES10_DARK")
+    Apply_If("HEADING_1_COLOR",  "HEADING_1_OH_COLOR")
+    Apply_If("HEADING_2_COLOR",  "HEADING_2_OH_COLOR")
+    Apply_If("HEADING_3_COLOR",  "HEADING_3_OH_COLOR")
+    Apply_If("HEADING_4_COLOR",  "HEADING_4_OH_COLOR")
+    Apply_If("HEADING_5_COLOR",  "HEADING_5_OH_COLOR")
+    Apply_If("HEADING_6_COLOR",  "HEADING_6_OH_COLOR")
 !endprocedure
 !procedure Load_Theme_OntarioHealth_ArchimateColors()
     !if ($ARCHIMATE_LIB_ENABLED == %true() )

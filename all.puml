@@ -1,9 +1,9 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-23 16:07:57 EST
-' Build Commit Hash: a70e5dd9027e17e75729eef85253f772ede395d7
-' Build Commit Comment: Title and Legend Refactor v9
+' Generated on: 2026-12-29 07:28:31 EST
+' Build Commit Hash: def212905d90d75c4a61d66ce0294ec508f019ba
+' Build Commit Comment: Title and Legend Refactor v10
 ' ========================================================
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
@@ -493,6 +493,47 @@ top to bottom direction
     DocumentCreateRel( DOC_HEADER_BOTTOM, DOC_BODY_TOP ) 
     DocumentCreateRel( DOC_BODY_BOTTOM, DOC_FOOTER_TOP )
 !endprocedure
+!function $get_preset_function_name($component, $preset, $returns)
+    !$component = %lower($trim($component))
+    !$preset = %lower($trim($preset))
+    !$returns = %lower($trim($returns))
+    !$functionName = $PRESET_FUNCTION_NAME_PATTERN
+    !$functionName = $replace_once($functionName, "*COMPONENT*", $component)
+    !$functionName = $replace_once($functionName, "*VARIANT*", $preset)
+    !$functionName = $replace_once($functionName, "*RETURNS*", $returns)
+    !return $functionName
+!endfunction
+!function $get_preset($component, $preset, $returns, $params="")
+    !$component = %lower($trim($component))
+    !$preset = %lower($trim($preset))
+    !$returns = %lower($trim($returns))
+    !if ($preset == "")
+        !return ""
+    !endif
+    !if ($component == "")
+        Trigger_Assert("Component cannot be blank when resolving preset")
+        !return ""
+    !endif
+    !if ($returns == "")
+        Trigger_Assert("Returns cannot be blank when resolving preset")
+        !return ""
+    !endif
+    !$functionName = $get_preset_function_name($component, $preset, $returns)
+    !if (%function_exists($functionName) == %false())
+        Trigger_Assert("Unknown preset. Component=[" + $component + "] Preset=[" + $preset + "] Returns=[" + $returns + "] Function=[" + $functionName + "]")
+        !return ""
+    !endif
+    !return %call_user_func($functionName, $params)
+!endfunction
+!function $get_preset_stereotypes($component, $preset, $params="")
+    !return $get_preset($component, $preset, "stereotypes", $params)
+!endfunction
+!function $get_preset_title_stereotypes($preset, $params="")
+    !return $get_preset("title", $preset, "stereotypes", $params)
+!endfunction
+!function $get_preset_legend_stereotypes($preset, $params="")
+    !return $get_preset("legend", $preset, "stereotypes", $params)
+!endfunction
 !global $SKINPARAM_ENABLED ?= %false()
 !global $UNSET ?= "__UML_UNSET__"
 !global $POUND ?= "#"
@@ -543,6 +584,11 @@ top to bottom direction
 !global $DOC_FOOTER_FIRST = ""
 !global $DOC_FOOTER_LAST  = ""
 !global $DOC_NBSP = "<U+00A0>" 
+!global $PRESET_FUNCTION_NAME_PATTERN = "preset_*COMPONENT*_as_*VARIANT*_*RETURNS*"
+!global $PRESET_TITLE_VARIANT = "bar"
+!global $PRESET_TITLE_COMPOSITE_VARIANT = "bar"
+!global $PRESET_TITLE_STEREOTYPE = ""
+!global $PRESET_TITLE_COMPOSITE_STEREOTYPE = ""
 !global $ARCHIMATE_LIB_ENABLED ?= %false()
 !global $ARCHIMATE_DEFAULT_LAYER ?= ""
 !global $ARCHIMATE_RECTANGLE_ONLY ?= %false()
@@ -730,6 +776,18 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
         !return ""
     !endif
     !return $trim(%substr($text, $pos + 1))
+!endfunction
+!function $replace_once($text, $search, $replacement)
+    !if ($search == "")
+        !return $text
+    !endif
+    !$pos = %strpos($text, $search)
+    !if ($pos < 0)
+        !return $text
+    !endif
+    !$before = %substr($text, 0, $pos)
+    !$after = %substr($text, $pos + %strlen($search))
+    !return $before + $replacement + $after
 !endfunction
 !function $has_dollar($name)
     !return (%strlen($name) > 0) && (%substr($name, 0, 1) == %chr(36))
@@ -1686,23 +1744,6 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !endwhile
     !return $result
 !endfunction
-!function $predefined_stereotypes($component, $predefined, $params="")
-    !$component = %lower($trim($component))
-    !$predefined = %lower($trim($predefined))
-    !if ($predefined == "")
-        !return ""
-    !endif
-    !if ($component == "")
-        Trigger_Assert("Component cannot be blank when resolving predefined stereotypes")
-        !return ""
-    !endif
-    !$functionName = $component + "_stereotypes_for_" + $predefined
-    !if (%function_exists($functionName) == %false())
-        Trigger_Assert("Unknown predefined style. Component=[" + $component + "] Predefined=[" + $predefined + "] Function=[" + $functionName + "]")
-        !return ""
-    !endif
-    !return %call_user_func($functionName, $params)
-!endfunction
 !procedure Execute_Page_Resets()
     For_Each_Lib_Object( "Reset_Page_", $REGISTRY_PAGE_RESET )
 !endprocedure
@@ -1765,67 +1806,49 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !function $h6($label)
     !return $add_heading_index($label, 6)
 !endfunction
-!function theme_title_stereotypes($params="")
-    $return ""
-!endfunction
-!function theme_title_composite_stereotypes($params="")
-    $return ""
-!endfunction
-!function theme_title_predefined($params="")
-    $return "bar"
-!endfunction
-!function theme_title_composite_predefined($params="")
-    $return "bar"
-!endfunction
-!function title_stereotypes_for_bar($params="") 
-    $return "title-is-bar"
-!endfunction
-!function $title_stereotypes($predefined, $stylingStereotypes="", $params="")
+!function $get_title_stereotypes($preset, $stylingStereotypes="", $params="")
     !$region = %lower($DOC_CURRENT_REGION)
-    !$predefinedStyles = $predefined_stereotypes("title", $predefined, $params)
+    !$presetStyles = $get_preset_title_stereotypes($preset, $params)
     !$styles = "fullWidth title-in-" + $region
-    !if ($predefinedStyles != "")
-        !$styles = $styles + " " + $predefinedStyles
+    !if ($presetStyles != "")
+        !$styles = $styles + " " + $presetStyles
     !endif
     !if ($stylingStereotypes != "")
         !$styles = $styles + " " + $stylingStereotypes
     !endif
     !return $build_stereotypes("title", $styles)
 !endfunction
-!function $title_predefined_stereotypes($predefined, $params="")
-    !$predefined = %lower($trim($predefined))
-    !if ($predefined == "")
-        !return ""
-    !endif
-    !$functionName = "title_stereotypes_for_" + $predefined
-    !return %call_user_func($functionName, $params)
-!endfunction
 !procedure TitleRel()
     RegionFirst(DOC_TITLE) 
     RegionLast(DOC_TITLE) 
 !endprocedure
-!unquoted procedure Title($title, $predefined=$theme_title_predefined(), $stylingStereotypes=$theme_title_stereotypes())
-    !$stereotypes = $title_stereotypes($predefined, $stylingStereotypes)
+!unquoted procedure Title($title, $preset=$PRESET_TITLE_VARIANT, $stylingStereotypes=$PRESET_TITLE_STEREOTYPE)
+    !$stereotypes = $get_title_stereotypes($preset, $stylingStereotypes)
     rectangle "$title" as DOC_TITLE $stereotypes
     TitleRel()
 !endprocedure
-!unquoted procedure TitleComposite($title, $predefined=$theme_title_composite_predefined(), $stylingStereotypes=$theme_title_composite_stereotypes())
-    !$stereotypes = $title_stereotypes($predefined, $stylingStereotypes)
+!unquoted procedure TitleComposite($title, $preset=$PRESET_TITLE_COMPOSITE_VARIANT, $stylingStereotypes=$PRESET_TITLE_COMPOSITE_STEREOTYPE)
+    !$stereotypes = $get_title_stereotypes($preset, $stylingStereotypes)
     rectangle "$title" as DOC_TITLE $stereotypes {
 !endprocedure
 !procedure TitleCompositeEnd()
     }
     TitleRel()
 !endprocedure
-!procedure TitleCompositeEnd()
-    }
-    TitleRel()
+!unquoted procedure LegendCompositeH($title, $headingLevel="3", $headingColor="", $stylingStereotypes="")
+    !$regionStyle = "legend-in-" + %lower($DOC_CURRENT_REGION)
+    !$styles = $regionStyle + " " + $stylingStereotypes
+    !$stereotypes = $build_stereotypes("legend", $styles)
+    !if ($headingColor == "")
+        $headingColor = $resolve_style_color("HEADING_" + $headingLevel + "_COLOR")
+    !endif
+    $title = call_user_func("h" + $headingLevel+"", $headingColor, $title, $headingColor)
+    rectangle "$title" as DOC_LEGEND $stereotypes {
 !endprocedure
-!
 !unquoted procedure LegendComposite($title, $stylingStereotypes="")
     !$regionStyle = "legend-in-" + %lower($DOC_CURRENT_REGION)
     !$styles = $regionStyle + " " + $stylingStereotypes
-    !$stereotypes = $build_stereotypes("legend", $stylingStereotypes)
+    !$stereotypes = $build_stereotypes("legend", $styles)
     rectangle "$title" as DOC_LEGEND $stereotypes {
 !endprocedure
 !procedure LegendCompositeEnd()
@@ -1869,6 +1892,12 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !procedure Legend_End()
     endlegend
 !endprocedure
+!function preset_title_as_bar_stereotypes($params="")
+    !return "title-as-bar"
+!endfunction
+!function preset_title_as_transparent_stereotypes($params="")
+    !return "title-as-transparent"
+!endfunction
 !function $archimate_base_entity($entity)
     !$e = %lower($entity)
     !$pos = %strpos($e,"-")
@@ -2859,6 +2888,12 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !global $COLOR_DISABLED ?= "#737373"
 !global $COLOR_DISABLED_LIGHT ?= "#F0F0F0"
 !global $COLOR_FONT ?= $COLOR_TEXT
+!global $HEADING_1_COLOR ?= $COLOR_PRIMARY
+!global $HEADING_2_COLOR ?= $COLOR_PRIMARY
+!global $HEADING_3_COLOR ?= $COLOR_PRIMARY
+!global $HEADING_4_COLOR ?= $COLOR_PRIMARY
+!global $HEADING_5_COLOR ?= $COLOR_PRIMARY
+!global $HEADING_6_COLOR ?= $COLOR_PRIMARY
 !global $COLOR_SERIES1  ?= "#00B2E3"
 !global $COLOR_SERIES2  ?= "#326295"
 !global $COLOR_SERIES3  ?= "#7B2B83"

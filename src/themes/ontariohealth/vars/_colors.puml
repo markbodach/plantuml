@@ -159,3 +159,14 @@
 !global $COLOR_OH_SERIES7_DARK  ?= "#8B920C"
 !global $COLOR_OH_SERIES8_DARK  ?= "#8F8556"
 !global $COLOR_OH_SERIES10_DARK ?= $COLOR_OH_ACCENT_GREEN
+
+
+'---------------------------------------------------------
+' Heading Colours
+'---------------------------------------------------------
+!global $HEADING_1_OH_COLOR ?= $COLOR_OH_SERIES1
+!global $HEADING_2_OH_COLOR ?= $COLOR_OH_SERIES2
+!global $HEADING_3_OH_COLOR ?= $COLOR_OH_SERIES3
+!global $HEADING_4_OH_COLOR ?= $COLOR_OH_SERIES4
+!global $HEADING_5_OH_COLOR ?= $COLOR_OH_SERIES5
+!global $HEADING_6_OH_COLOR ?= $COLOR_OH_SERIES6

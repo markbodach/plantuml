@@ -1,7 +1,7 @@
 ========================================================
 Bundle Documentation
 Bundle Name: Core Framework
-Generated on: 2026-12-23 16:07:57 EST
+Generated on: 2026-12-29 07:28:31 EST
 ========================================================
 
 ========================================================
@@ -771,6 +771,16 @@ FILE: /c/dev/plantuml/src/libs/stdlib/framework/_document_layout_model.puml
 ==============================================================================
 Sets the current document region.
 ==============================================================================
+========================================================
+FILE: /c/dev/plantuml/src/libs/stdlib/framework/_preset_functions.puml
+========================================================
+
+    ' Empty preset intentionally disables preset resolution
+    ' Validate component
+    ' Validate return type
+    ' Resolve preset function name
+    ' Strict validation
+    ' Invoke preset provider
 STEP 1 :: VARS includes
 ========================================================
 FILE: /c/dev/plantuml/src/libs/stdlib/vars/index.puml
@@ -859,6 +869,12 @@ FILE: /c/dev/plantuml/src/libs/stdlib/vars/_document_layout_model.puml
 ========================================================
 
 "<U+2007>"
+========================================================
+FILE: /c/dev/plantuml/src/libs/stdlib/vars/_presets.puml
+========================================================
+
+TITLE -- BEGIN
+TITLE -- END
 ========================================================
 FILE: /c/dev/plantuml/src/libs/archimate/vars/index.puml
 ========================================================
@@ -1875,11 +1891,6 @@ Example:
 FILE: /c/dev/plantuml/src/libs/stdlib/components/_stereotypes.puml
 ========================================================
 
-    ' Empty predefined means no preset
-    ' Validate component
-    ' Construct predefined function name
-    ' Strict validation
-    ' Invoke predefined function
 ========================================================
 FILE: /c/dev/plantuml/src/libs/stdlib/components/_new_page.puml
 ========================================================
@@ -1892,8 +1903,6 @@ FILE: /c/dev/plantuml/src/libs/stdlib/components/_headings.puml
 FILE: /c/dev/plantuml/src/libs/stdlib/components/_title.puml
 ========================================================
 
-TITLE THEME OVERRIDES -- BEGIN
-TITLE THEME OVERRIDES -- END
 ========================================================
 FILE: /c/dev/plantuml/src/libs/stdlib/components/_legend.puml
 ========================================================
@@ -1901,6 +1910,12 @@ FILE: /c/dev/plantuml/src/libs/stdlib/components/_legend.puml
 ========================================================
 LEGEND
 ========================================================
+========================================================
+FILE: /c/dev/plantuml/src/libs/stdlib/components/_preset_stereotypes.puml
+========================================================
+
+TITLE -- BEGIN
+TITLE -- END
 ========================================================
 FILE: /c/dev/plantuml/src/libs/archimate/components/index.puml
 ========================================================
@@ -2013,6 +2028,9 @@ Color Constants
 NEED TO FIX NAMING
 COLOR_LIGHT
 COLOR_DARK
+---------------------------------------------------------
+Heading Colours
+---------------------------------------------------------
 ---------------------------------------------------------
 Core Chart Series Colours
 ---------------------------------------------------------

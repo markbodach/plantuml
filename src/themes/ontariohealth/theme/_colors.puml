@@ -74,6 +74,16 @@
     Apply_If("COLOR_SERIES9_DARK",   "COLOR_OH_SERIES9_DARK")
     Apply_If("COLOR_SERIES10_DARK",  "COLOR_OH_SERIES10_DARK")
 
+    '---------------------------------------------------------
+    ' OH Heading Colour Aliases
+    '---------------------------------------------------------
+    Apply_If("HEADING_1_COLOR",  "HEADING_1_OH_COLOR")
+    Apply_If("HEADING_2_COLOR",  "HEADING_2_OH_COLOR")
+    Apply_If("HEADING_3_COLOR",  "HEADING_3_OH_COLOR")
+    Apply_If("HEADING_4_COLOR",  "HEADING_4_OH_COLOR")
+    Apply_If("HEADING_5_COLOR",  "HEADING_5_OH_COLOR")
+    Apply_If("HEADING_6_COLOR",  "HEADING_6_OH_COLOR")
+
 
 !endprocedure
 

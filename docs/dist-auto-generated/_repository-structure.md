@@ -18,6 +18,7 @@ This tree maps out exactly how the source code files were evaluated and sequence
         └── _extension_hooks.puml
         └── _i18n.puml
         └── _document_layout_model.puml
+        └── _preset_functions.puml
       └── stdlib/vars/index.puml
         └── _root.puml
         └── _corruption_registry.puml
@@ -25,6 +26,7 @@ This tree maps out exactly how the source code files were evaluated and sequence
         └── _i18n.puml
         └── _colors.puml
         └── _document_layout_model.puml
+        └── _presets.puml
       └── archimate/vars/index.puml
         └── _root.puml
         └── _corruption_repair.puml
@@ -46,6 +48,7 @@ This tree maps out exactly how the source code files were evaluated and sequence
         └── _headings.puml
         └── _title.puml
         └── _legend.puml
+        └── _preset_stereotypes.puml
       └── archimate/components/index.puml
         └── _sprite_registry.puml
         └── _sprite.puml

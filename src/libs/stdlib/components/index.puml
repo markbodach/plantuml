@@ -152,3 +152,4 @@
 !include _title.puml
 !include _legend.puml
 
+!include _preset_stereotypes.puml

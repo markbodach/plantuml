@@ -26,9 +26,9 @@ theme-panelapp.puml
 
 ## Build Metadata
 
-* Generated on: **2026-12-23 16:07:57 EST**
-* Build Commit Hash: **a70e5dd9027e17e75729eef85253f772ede395d7**
-* Build Commit Comment: **Title and Legend Refactor v9**
+* Generated on: **2026-12-29 07:28:31 EST**
+* Build Commit Hash: **def212905d90d75c4a61d66ce0294ec508f019ba**
+* Build Commit Comment: **Title and Legend Refactor v10**
 
 ## Usage
 
@@ -299,6 +299,7 @@ This tree maps out exactly how the source code files were evaluated and sequence
         └── _extension_hooks.puml
         └── _i18n.puml
         └── _document_layout_model.puml
+        └── _preset_functions.puml
       └── stdlib/vars/index.puml
         └── _root.puml
         └── _corruption_registry.puml
@@ -306,6 +307,7 @@ This tree maps out exactly how the source code files were evaluated and sequence
         └── _i18n.puml
         └── _colors.puml
         └── _document_layout_model.puml
+        └── _presets.puml
       └── archimate/vars/index.puml
         └── _root.puml
         └── _corruption_repair.puml
@@ -327,6 +329,7 @@ This tree maps out exactly how the source code files were evaluated and sequence
         └── _headings.puml
         └── _title.puml
         └── _legend.puml
+        └── _preset_stereotypes.puml
       └── archimate/components/index.puml
         └── _sprite_registry.puml
         └── _sprite.puml

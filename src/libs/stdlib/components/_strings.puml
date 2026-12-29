@@ -109,3 +109,23 @@
     !endif
     !return $trim(%substr($text, $pos + 1))
 !endfunction
+
+
+!function $replace_once($text, $search, $replacement)
+
+    !if ($search == "")
+        !return $text
+    !endif
+
+    !$pos = %strpos($text, $search)
+
+    !if ($pos < 0)
+        !return $text
+    !endif
+
+    !$before = %substr($text, 0, $pos)
+    !$after = %substr($text, $pos + %strlen($search))
+
+    !return $before + $replacement + $after
+
+!endfunction

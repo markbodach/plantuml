@@ -2,11 +2,25 @@
 ' LEGEND
 ' ========================================================
 
+!unquoted procedure LegendCompositeH($title, $headingLevel="3", $headingColor="", $stylingStereotypes="")
+    !$regionStyle = "legend-in-" + %lower($DOC_CURRENT_REGION)
+    !$styles = $regionStyle + " " + $stylingStereotypes
+    !$stereotypes = $build_stereotypes("legend", $styles)
+
+    !if ($headingColor == "")
+        $headingColor = $resolve_style_color("HEADING_" + $headingLevel + "_COLOR")
+        
+    !endif
+    
+    $title = call_user_func("h" + $headingLevel+"", $headingColor, $title, $headingColor)
+    rectangle "$title" as DOC_LEGEND $stereotypes {
+!endprocedure
+
 !unquoted procedure LegendComposite($title, $stylingStereotypes="")
 
     !$regionStyle = "legend-in-" + %lower($DOC_CURRENT_REGION)
     !$styles = $regionStyle + " " + $stylingStereotypes
-    !$stereotypes = $build_stereotypes("legend", $stylingStereotypes)
+    !$stereotypes = $build_stereotypes("legend", $styles)
 
     rectangle "$title" as DOC_LEGEND $stereotypes {
 

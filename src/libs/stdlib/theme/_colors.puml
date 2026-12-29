@@ -52,6 +52,17 @@
 
 !global $COLOR_FONT ?= $COLOR_TEXT
 
+
+'---------------------------------------------------------
+' Heading Colours
+'---------------------------------------------------------
+!global $HEADING_1_COLOR ?= $COLOR_PRIMARY
+!global $HEADING_2_COLOR ?= $COLOR_PRIMARY
+!global $HEADING_3_COLOR ?= $COLOR_PRIMARY
+!global $HEADING_4_COLOR ?= $COLOR_PRIMARY
+!global $HEADING_5_COLOR ?= $COLOR_PRIMARY
+!global $HEADING_6_COLOR ?= $COLOR_PRIMARY
+
 '---------------------------------------------------------
 ' Core Chart Series Colours
 '---------------------------------------------------------
