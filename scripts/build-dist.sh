@@ -134,6 +134,8 @@ compile_bundle() {
     echo "' Build Commit Hash: $LAST_COMMIT" >> "$output_file"
     echo "' Build Commit Comment: $LAST_COMMIT_MESSAGE" >> "$output_file"
     echo "' ========================================================" >> "$output_file"
+    echo "!global \$MBpumlVersion = \"$BUILD_TIMESTAMP\"" >> "$output_file"
+    echo "!global \$MBpumlCommit = \"$LAST_COMMIT_MESSAGE\""  >> "$output_file"
     echo "" >> "$output_file"
 
     # -----------------------------------------------------
