@@ -1,0 +1,55 @@
+
+!procedure Write_Style_Series($index, $mode="")
+
+    !$mode = %lower($trim($mode))
+
+    ' Validate series index
+    !if (($index < 1) || ($index > $COLOR_SERIES_COUNT))
+        Trigger_Assert("Invalid colour series index: " + $index)
+    !else
+
+        ' Validate mode
+        !if (($mode != "") && ($mode != "light") && ($mode != "dark"))
+            Trigger_Assert("Invalid colour series mode: " + $mode)
+        !else
+
+            ' Construct base names
+            !$variableName = "$COLOR_SERIES" + $index
+            !$selectorName = "series" + $index
+
+            ' Append suffix when requested
+            !if ($mode != "")
+                !$variableName = $variableName + "_" + %upper($mode)
+                !$selectorName = $selectorName + "-" + $mode
+            !endif
+
+            ' Require the corresponding colour constant
+            !if (%variable_exists($variableName) == %false())
+                !if ($mode != "")
+                    !$variableName = "$COLOR_SERIES" + $index
+                    !if (%variable_exists($variableName) == %false())
+                        Trigger_Assert("Missing series colour variable: " + $variableName)
+                    !endif
+                !endif 
+            !endif
+            !$backgroundColor = %get_variable_value($variableName)
+            Write_Style_Background_AutoFont("." + $selectorName, $backgroundColor)
+            Write_Style_FontColor(".text-" + $selectorName, $backgroundColor)
+
+        !endif
+
+    !endif
+
+!endprocedure
+
+!procedure Write_Style_Series_All($mode="")
+
+    !$i = 1
+
+    !while ($i <= $COLOR_SERIES_COUNT)
+        Write_Style_Series($i, $mode)
+        !$i = $i + 1
+    !endwhile
+
+!endprocedure
+

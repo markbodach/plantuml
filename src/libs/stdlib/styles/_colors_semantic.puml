@@ -1,0 +1,5 @@
+!procedure Write_Lib_Style_Stdlib_Semantic_Colors()
+
+    Write_Style_Semantic_Colors()
+
+!endprocedure

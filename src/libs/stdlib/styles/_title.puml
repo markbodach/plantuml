@@ -5,34 +5,34 @@
 !$tFontColor = $resolve_style_color($COLOR_FONT_TITLE, $COLOR_BACKGROUND_TITLE, $COLOR_BACKGROUND, $COLOR_BODY )
 
 <style>
-title {
-    BackgroundColor $tBackgroundColor
-    HorizontalAlignment $ALIGNMENT_HORIZONTAL_TITLE
-    FontSize $FONT_SIZE_TITLE
-    FontColor $tFontColor
-    FontStyle $STYLE_FONT_TITLE
-    LineColor $tBackgroundColor
-
-
-    LineThickness $SIZE_LINE_TITLE
-    RoundCorner $ROUND_CORNER_TITLE
-    Margin $MARGIN_TITLE
-    Padding $PADDING_TITLE
-}
 
 .title {
-    BackgroundColor $tBackgroundColor
     HorizontalAlignment $ALIGNMENT_HORIZONTAL_TITLE
-    FontSize $FONT_SIZE_TITLE
-    FontColor $tFontColor
-    FontStyle $STYLE_FONT_TITLE
-    LineColor $tBackgroundColor
-
-
+    
     LineThickness $SIZE_LINE_TITLE
     RoundCorner $ROUND_CORNER_TITLE
     Margin $MARGIN_TITLE
     Padding $PADDING_TITLE
+
+    FontSize $HEADING_1_FONTSIZE
+    FontStyle $HEADING_1_FONTSTYLE
+
+    .title-as-bar {
+        BackgroundColor $tBackgroundColor
+        FontColor $tFontColor
+        LineColor $tBackgroundColor
+    }
+
+    .title-as-transparent {
+        BackgroundColor transparent
+        LineColor transparent
+        Margin 0
+        Padding 1
+        LineThickness 1
+        RoundCorner 0
+    }
+
+
 }
 </style>
 

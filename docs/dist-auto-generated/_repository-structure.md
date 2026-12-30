@@ -39,6 +39,7 @@ This tree maps out exactly how the source code files were evaluated and sequence
         └── _text.puml
         └── _hex.puml
         └── _colors.puml
+        └── _colors_series.puml
         └── _darken.puml
         └── _lighten.puml
         └── _resolver.puml
@@ -91,12 +92,13 @@ This tree maps out exactly how the source code files were evaluated and sequence
         └── _card.puml
         └── _panel.puml
         └── _containers.puml
+        └── _colors_semantic.puml
+        └── _colors_series.puml
         └── _typography.puml
         └── _title.puml
         └── _element.puml
         └── _component.puml
         └── _legend.puml
-        └── _series.puml
       └── archimate/styles/index.puml
         └── _element.puml
         └── _composite.puml

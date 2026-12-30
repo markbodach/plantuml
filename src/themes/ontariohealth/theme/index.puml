@@ -4,7 +4,7 @@
 !include _colors.puml
 !include _layout.puml
 !include _title.puml
-
+!include _presets.puml
 
 !procedure Load_Theme_OntarioHealth()
 
@@ -12,8 +12,10 @@
 
         Load_Theme_OntarioHealth_Colors()
         Load_Theme_OntarioHealth_ArchimateColors()
+        Load_Theme_OntarioHealth_Presets()
         Load_Theme_OntarioHealth_Layout()
         Load_Theme_OntarioHealth_Title()
+        
 
     !endif
 

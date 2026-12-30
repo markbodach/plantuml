@@ -10,16 +10,7 @@
 
 !global $FONT_NAME ?= "Calibri"
 !global $FONT_SIZE ?= 16
-!global $FONT_SIZE_TITLE ?= 24
-!global $FONT_SIZE_LEGEND ?= 11
-!global $FONT_SIZE_ARROW ?= 11
 
-!global $FONT_SIZE_H1 ?= $FONT_SIZE_TITLE
-!global $FONT_SIZE_H2 ?= 22
-!global $FONT_SIZE_H3 ?= 20
-!global $FONT_SIZE_H4 ?= 20
-!global $FONT_SIZE_H5 ?= 18
-!global $FONT_SIZE_H6 ?= 18
 
 
 ' ============================================================================
@@ -33,7 +24,7 @@
 ' Heading 1
 ' ============================================================================
 
-!global $HEADING_1_FONTSIZE ?= $FONT_SIZE_H1
+!global $HEADING_1_FONTSIZE ?= 24
 !global $HEADING_1_FONT      ?= $HEADING_FONT
 !global $HEADING_1_FONTSTYLE ?= $HEADING_FONTSTYLE
 
@@ -41,7 +32,7 @@
 ' Heading 2
 ' ============================================================================
 
-!global $HEADING_2_FONTSIZE  ?= $FONT_SIZE_H2
+!global $HEADING_2_FONTSIZE  ?= 22
 !global $HEADING_2_FONT      ?= $HEADING_FONT
 !global $HEADING_2_FONTSTYLE ?= $HEADING_FONTSTYLE
 
@@ -49,7 +40,7 @@
 ' Heading 3
 ' ============================================================================
 
-!global $HEADING_3_FONTSIZE  ?= $FONT_SIZE_H3
+!global $HEADING_3_FONTSIZE  ?= 20
 !global $HEADING_3_FONT      ?= $HEADING_FONT
 !global $HEADING_3_FONTSTYLE ?= $HEADING_FONTSTYLE
 
@@ -57,7 +48,7 @@
 ' Heading 4
 ' ============================================================================
 
-!global $HEADING_4_FONTSIZE  ?= $FONT_SIZE_H4
+!global $HEADING_4_FONTSIZE  ?= 20
 !global $HEADING_4_FONT      ?= $HEADING_FONT
 !global $HEADING_4_FONTSTYLE ?= $HEADING_FONTSTYLE
 
@@ -65,7 +56,7 @@
 ' Heading 5
 ' ============================================================================
 
-!global $HEADING_5_FONTSIZE  ?= $FONT_SIZE_H5
+!global $HEADING_5_FONTSIZE  ?= 18
 !global $HEADING_5_FONT      ?= $HEADING_FONT
 !global $HEADING_5_FONTSTYLE ?= $HEADING_FONTSTYLE
 
@@ -73,11 +64,18 @@
 ' Heading 6
 ' ============================================================================
 
-!global $HEADING_6_FONTSIZE  ?= $FONT_SIZE_H6
+!global $HEADING_6_FONTSIZE  ?= 18
 !global $HEADING_6_FONT      ?= $HEADING_FONT
 !global $HEADING_6_FONTSTYLE ?= $HEADING_FONTSTYLE
 
 
+' ============================================================================
+' Components
+' ============================================================================
+
+!global $FONT_SIZE_TITLE ?= $HEADING_1_FONTSIZE
+!global $FONT_SIZE_LEGEND ?= 11
+!global $FONT_SIZE_ARROW ?= 11
 
 
 !endprocedure

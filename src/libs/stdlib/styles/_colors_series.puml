@@ -1,0 +1,6 @@
+!procedure Write_Lib_Style_Stdlib_Series()
+    Write_Style_Series_All()
+    Write_Style_Series_All("light")
+    Write_Style_Series_All("dark")
+!endprocedure
+

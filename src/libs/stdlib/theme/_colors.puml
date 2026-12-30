@@ -56,6 +56,7 @@
 '---------------------------------------------------------
 ' Heading Colours
 '---------------------------------------------------------
+!global $HEADING_COUNT ?= 6
 !global $HEADING_1_COLOR ?= $COLOR_PRIMARY
 !global $HEADING_2_COLOR ?= $COLOR_PRIMARY
 !global $HEADING_3_COLOR ?= $COLOR_PRIMARY
@@ -66,7 +67,7 @@
 '---------------------------------------------------------
 ' Core Chart Series Colours
 '---------------------------------------------------------
-
+!global $COLOR_SERIES_COUNT ?= 11
 !global $COLOR_SERIES1  ?= "#00B2E3"
 !global $COLOR_SERIES2  ?= "#326295"
 !global $COLOR_SERIES3  ?= "#7B2B83"

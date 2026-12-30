@@ -47,8 +47,47 @@
 
 !endfunction
 
+
 !function $add_heading_index($label, $index)
-    !return $add_heading( $label, %get_variable_value("HEADING_" + $index +"_FONT"), %get_variable_value("HEADING_" + $index +"_FONTSIZE"), %get_variable_value("HEADING_" + $index +"_FONTSTYLE") )
+
+    ' Validate heading index
+    !if (($index < 1) || ($index > $HEADING_COUNT))
+        Trigger_Assert("Invalid heading index: " + $index)
+        !return $label
+    !endif
+
+    ' Resolve heading configuration
+    !$fontVar = "$HEADING_" + $index + "_FONT"
+    !$sizeVar = "$HEADING_" + $index + "_FONTSIZE"
+    !$styleVar = "$HEADING_" + $index + "_FONTSTYLE"
+    !$colorVar = "$HEADING_" + $index + "_COLOR"
+
+    ' Font name and style use heading defaults
+    !$font = $resolve_variable_safe($fontVar, $HEADING_FONT)
+    !$fontStyle = $resolve_variable_safe($styleVar, $HEADING_FONTSTYLE)
+
+    ' Font size and colour are mandatory
+    !if (%variable_exists($sizeVar) == %false())
+        Trigger_Assert("Missing heading font size variable: " + $sizeVar)
+        !return $label
+    !endif
+
+    !if (%variable_exists($colorVar) == %false())
+        Trigger_Assert("Missing heading colour variable: " + $colorVar)
+        !return $label
+    !endif
+
+    !$fontSize = %get_variable_value($sizeVar)
+    !$fontColor = %get_variable_value($colorVar)
+
+    ' Apply heading typography
+    !$label = $add_heading($label, $font, $fontSize, $fontStyle)
+
+    ' Apply configured heading colour
+    !$label = $add_color_tag($label, $fontColor)
+
+    !return $label
+
 !endfunction
 
 
@@ -75,3 +114,115 @@
 !function $h6($label)
     !return $add_heading_index($label, 6)
 !endfunction
+
+
+!unquoted procedure Write_Style_Heading($index)
+
+    ' Validate heading index
+    !if (($index < 1) || ($index > $HEADING_COUNT))
+        Trigger_Assert("Invalid heading index: " + $index)
+    !else
+
+        ' Construct heading configuration variable names
+        !$fontNameVar  = "$HEADING_" + $index + "_FONT"
+        !$fontSizeVar  = "$HEADING_" + $index + "_FONTSIZE"
+        !$fontStyleVar = "$HEADING_" + $index + "_FONTSTYLE"
+        !$fontColorVar = "$HEADING_" + $index + "_COLOR"
+
+        ' Initialize fallback values
+        !$fontName  = $HEADING_FONT
+        !$fontStyle = $HEADING_FONTSTYLE
+
+        ' Resolve heading-specific font name
+        !if (%variable_exists($fontNameVar))
+            !$value = %get_variable_value($fontNameVar)
+            !if ($trim($value) != "")
+                !$fontName = $value
+            !endif
+        !endif
+
+        ' Resolve heading-specific font style
+        !if (%variable_exists($fontStyleVar))
+            !$value = %get_variable_value($fontStyleVar)
+            !if ($trim($value) != "")
+                !$fontStyle = $value
+            !endif
+        !endif
+
+        ' Strict validation of mandatory font size
+        !if (%variable_exists($fontSizeVar) == %false())
+
+            Trigger_Assert("Missing heading font size variable: " + $fontSizeVar)
+
+        ' Strict validation of mandatory font colour
+        !elseif (%variable_exists($fontColorVar) == %false())
+
+            Trigger_Assert("Missing heading font colour variable: " + $fontColorVar)
+
+        !else
+
+            ' Resolve mandatory values
+            !$fontSize = %get_variable_value($fontSizeVar)
+            !$fontColor = %get_variable_value($fontColorVar)
+
+            ' Validate resolved configuration
+            !if ($trim($fontName) == "")
+
+                Trigger_Assert("Heading font name cannot be blank: " + $fontNameVar)
+
+            !elseif ($trim($fontStyle) == "")
+
+                Trigger_Assert("Heading font style cannot be blank: " + $fontStyleVar)
+
+            !elseif ($trim($fontSize) == "")
+
+                Trigger_Assert("Heading font size cannot be blank: " + $fontSizeVar)
+
+            !elseif ($fontSize <= 0)
+
+                Trigger_Assert("Heading font size must be positive: " + $fontSizeVar)
+
+            !elseif ($trim($fontColor) == "")
+
+                Trigger_Assert("Heading font colour cannot be blank: " + $fontColorVar)
+
+            !else
+
+                ' Resolve theme colour
+                !$fontColor = $resolve_style_color($fontColor)
+
+                ' Construct selectors
+                !$selector = ".h" + $index
+                !$bgSelector = ".bg-h" + $index
+
+                ' Generate complete heading typography
+                <style>
+                    $selector {
+                        FontName $fontName
+                        FontSize $fontSize
+                        FontStyle $fontStyle
+                        FontColor $fontColor
+                    }
+                </style>
+
+                ' Generate font-colour-only selector
+                Write_Style_Background_AutoFont($bgSelector, $fontColor)
+
+            !endif
+
+        !endif
+
+    !endif
+
+!endprocedure
+
+
+!procedure Write_Style_Heading_All()
+
+    !$i = 1
+    !while ($i <= $HEADING_COUNT)
+        Write_Style_Heading($i)
+        !$i = $i + 1
+    !endwhile
+
+!endprocedure

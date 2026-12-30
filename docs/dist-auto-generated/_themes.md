@@ -24,6 +24,7 @@ Generated theme distribution bundles.
     └── _colors.puml
     └── _layout.puml
     └── _title.puml
+    └── _presets.puml
   └── skinparams/index.puml
   └── styles/index.puml
     └── _title.puml

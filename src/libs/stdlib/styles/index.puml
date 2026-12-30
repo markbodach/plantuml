@@ -9,12 +9,15 @@
 !include _panel.puml
 !include _containers.puml
 
+!include _colors_semantic.puml
+!include _colors_series.puml
+
 !include _typography.puml
+
 !include _title.puml
 !include _element.puml
 !include _component.puml
 !include _legend.puml
-!include _series.puml
 
 
 !procedure Load_Lib_Styles_Stdlib()
@@ -37,6 +40,7 @@
     Write_Lib_Style_Stdlib_Component()
 
     Write_Lib_Style_Stdlib_Legend()
+    Write_Lib_Style_Stdlib_Semantic_Colors()
     Write_Lib_Style_Stdlib_Series()    
 
 !endprocedure

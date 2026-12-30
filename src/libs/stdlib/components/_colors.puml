@@ -89,16 +89,9 @@
 
 
 !function $get_semantic_color($semantic_suffix, $raise_error=%false(), $trace_error="")
-
-
   Breakpoint_If( "HASH_TOKEN_TRACE", (%strpos(%upper($semantic_suffix), $POUND ) == 0), "semantic_suffix=[" + $semantic_suffix + "] trace=[" + $trace_error + "]" )
-
   Assert_Hash_Token( $semantic_suffix, "Hash Token Detected=[" + $semantic_suffix + "] trace=[" + $trace_error + "] (f:get_semantic_color)" )
-
-
   Assert_Blank( $semantic_suffix, "Function received blank semantic suffix (f:get_semantic_color)" )
-
-
   Breakpoint_If( "SEMANTIC_COLOR_LITERAL", $is_literal_color($semantic_suffix), "(f:get_semantic_color." + $trace_error + ") received literal color=[" + $semantic_suffix + "]" )
   
   !if $is_special_style_token($semantic_suffix)
@@ -203,4 +196,164 @@
 
 !endfunction
 
+!unquoted procedure Write_Style_Background_AutoFont($selector, $backgroundColor)
+  !$cBackgroundColor = $resolve_style_color($backgroundColor)
+  !$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+  <style>
+    $selector {
+      BackgroundColor $cBackgroundColor
+      FontColor $cFontColor
+    }
+  </style>
+!endprocedure
 
+!unquoted procedure Write_Style_FontColor($selector, $fontColor)
+  !$cFontColor = $resolve_style_color($fontColor)
+  <style>
+    $selector {
+      FontColor $cFontColor
+    }
+  </style>
+!endprocedure
+
+
+!function $get_semantic_color_variant($semanticColor, $mode="")
+
+    !$semanticColor = %upper($trim($semanticColor))
+    !$mode = %upper($trim($mode))
+
+    ' Validate semantic colour name
+    !if ($semanticColor == "")
+        Trigger_Assert("Semantic colour name cannot be blank")
+        !return ""
+    !endif
+
+    ' Validate supported mode
+    !if (($mode != "") && ($mode != "LIGHT") && ($mode != "DARK"))
+        Trigger_Assert("Invalid semantic colour mode: " + $mode)
+        !return ""
+    !endif
+
+    ' Resolve base colour
+    !$baseVar = "$COLOR_" + $semanticColor
+
+    !if (%variable_exists($baseVar) == %false())
+        Trigger_Assert("Missing semantic base colour: " + $baseVar)
+        !return ""
+    !endif
+
+    !$baseValue = %get_variable_value($baseVar)
+    !if ($trim($baseValue) == "")
+        Trigger_Assert("Blank semantic base colour: " + $baseVar)
+        !return ""
+    !endif
+    !$baseColor = $resolve_style_color($baseValue)
+
+    ' No variant requested
+    !if ($mode == "")
+        !return $baseColor
+    !endif
+
+    ' Prefer explicitly defined variant
+    !$variantVar = $baseVar + "_" + $mode
+
+    !if (%variable_exists($variantVar))
+        !$variantColor = %get_variable_value($variantVar)
+
+        !if ($trim($variantColor) != "")
+            !return $resolve_style_color($variantColor)
+        !endif
+    !endif
+
+    ' Calculate missing variant
+    !if ($mode == "LIGHT")
+        !return $lighten_color($baseColor)
+    !endif
+
+    !return $darken_color($baseColor)
+
+!endfunction
+
+
+!unquoted procedure Write_Style_Semantic_Color($semanticColor)
+    !$semanticColor = %upper($trim($semanticColor))
+    ' Validate registered semantic colour
+    !if ($token_registered($semanticColor, $SEMANTIC_COLOR_ORDER) == %false())
+        Trigger_Assert("Unknown semantic colour: " + $semanticColor)
+    !else
+        ' Resolve base and variant colours
+        !$baseColor = $get_semantic_color_variant($semanticColor)
+        !$lightColor = $get_semantic_color_variant($semanticColor, "LIGHT")
+        !$darkColor = $get_semantic_color_variant($semanticColor, "DARK")
+
+        ' Calculate automatic foreground contrast
+        !$baseAutoFont = $resolve_style_color("AUTO", $baseColor)
+        !$lightAutoFont = $resolve_style_color("AUTO", $lightColor)
+        !$darkAutoFont = $resolve_style_color("AUTO", $darkColor)
+
+        ' Construct selector names
+        !$selectorName = %lower($semanticColor)
+
+        !$textSelector = "." + $selectorName
+        !$backgroundSelector = ".bg-" + $selectorName
+
+        !$textLightSelector = "." + $selectorName + "-light"
+        !$textDarkSelector = "." + $selectorName + "-dark"
+
+        !$backgroundLightSelector = ".bg-" + $selectorName + "-light"
+        !$backgroundDarkSelector = ".bg-" + $selectorName + "-dark"
+
+        ' Generate semantic colour styles
+        <style>
+        $textSelector {
+            FontColor $baseColor
+            .dark-text {
+                FontColor $darkColor
+            }
+            .light-text {
+                FontColor $lightColor
+            }
+        }
+
+        $textDarkSelector {
+            FontColor $darkColor
+        }
+
+        $textLightSelector {
+            FontColor $lightColor
+        }
+
+        $backgroundSelector {
+            BackgroundColor $baseColor
+            FontColor $baseAutoFont
+
+            .dark-bg {
+                BackgroundColor $darkColor
+                FontColor $darkAutoFont
+            }
+
+            .light-bg {
+                BackgroundColor $lightColor
+                FontColor $lightAutoFont
+            }
+        }
+
+        $backgroundDarkSelector {
+            BackgroundColor $darkColor
+            FontColor $darkAutoFont
+        }
+
+        $backgroundLightSelector {
+            BackgroundColor $lightColor
+            FontColor $lightAutoFont
+        }
+
+        </style>
+
+    !endif
+
+!endprocedure
+
+!procedure Write_Style_Semantic_Colors()
+    For_Each_Token_Value("Write_Style_Semantic_Color", $SEMANTIC_COLOR_ORDER)
+!endprocedure

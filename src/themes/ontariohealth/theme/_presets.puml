@@ -1,0 +1,7 @@
+
+!procedure  Load_Theme_OntarioHealth_Presets()
+
+    !global $PRESET_TITLE_VARIANT = "transparent"
+    !global $PRESET_TITLE_COMPOSITE_VARIANT ?= "bar"
+
+!endprocedure

@@ -1,9 +1,9 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Theme: ontariohealth
-' Generated on: 2026-12-29 07:28:31 EST
-' Build Commit Hash: def212905d90d75c4a61d66ce0294ec508f019ba
-' Build Commit Comment: Title and Legend Refactor v10
+' Generated on: 2026-12-30 13:53:33 EST
+' Build Commit Hash: d90f5c955e9f6285b3c95fa173322ce822aaa8ac
+' Build Commit Comment: presets v1
 ' ========================================================
 !global $OH_THEME_NAME = "OntarioHealth"
 !global $COLOR_OH_LABEL ?= "#4D4D4D"
@@ -237,10 +237,15 @@
     !global $COLOR_FONT_TITLE = $COLOR_OH_FONT_TITLE
     !global $COLOR_LINE_TITLE = $COLOR_OH_LINE_TITLE 
 !endprocedure
+!procedure  Load_Theme_OntarioHealth_Presets()
+    !global $PRESET_TITLE_VARIANT = "transparent"
+    !global $PRESET_TITLE_COMPOSITE_VARIANT ?= "bar"
+!endprocedure
 !procedure Load_Theme_OntarioHealth()
     !if ($Is_Theme_Registered($OH_THEME_NAME) == %true() )
         Load_Theme_OntarioHealth_Colors()
         Load_Theme_OntarioHealth_ArchimateColors()
+        Load_Theme_OntarioHealth_Presets()
         Load_Theme_OntarioHealth_Layout()
         Load_Theme_OntarioHealth_Title()
     !endif

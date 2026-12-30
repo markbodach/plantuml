@@ -1,7 +1,7 @@
 ========================================================
 Bundle Documentation
 Bundle Name: Core Framework
-Generated on: 2026-12-29 07:28:31 EST
+Generated on: 2026-12-30 13:53:33 EST
 ========================================================
 
 ========================================================
@@ -1406,6 +1406,26 @@ FontColor $get_variable_text_color(
 )
 
 =========================================================
+    ' Validate semantic colour name
+    ' Validate supported mode
+    ' Resolve base colour
+    ' No variant requested
+    ' Prefer explicitly defined variant
+    ' Calculate missing variant
+    ' Validate registered semantic colour
+        ' Resolve base and variant colours
+        ' Calculate automatic foreground contrast
+        ' Construct selector names
+        ' Generate semantic colour styles
+========================================================
+FILE: /c/dev/plantuml/src/libs/stdlib/components/_colors_series.puml
+========================================================
+
+    ' Validate series index
+        ' Validate mode
+            ' Construct base names
+            ' Append suffix when requested
+            ' Require the corresponding colour constant
 ---------------------------------------------------------
 Darken Utilities
 
@@ -1899,6 +1919,25 @@ FILE: /c/dev/plantuml/src/libs/stdlib/components/_new_page.puml
 FILE: /c/dev/plantuml/src/libs/stdlib/components/_headings.puml
 ========================================================
 
+    ' Validate heading index
+    ' Resolve heading configuration
+    ' Font name and style use heading defaults
+    ' Font size and colour are mandatory
+    ' Apply heading typography
+    ' Apply configured heading colour
+    ' Validate heading index
+        ' Construct heading configuration variable names
+        ' Initialize fallback values
+        ' Resolve heading-specific font name
+        ' Resolve heading-specific font style
+        ' Strict validation of mandatory font size
+        ' Strict validation of mandatory font colour
+            ' Resolve mandatory values
+            ' Validate resolved configuration
+                ' Resolve theme colour
+                ' Construct selectors
+                ' Generate complete heading typography
+                ' Generate font-colour-only selector
 ========================================================
 FILE: /c/dev/plantuml/src/libs/stdlib/components/_title.puml
 ========================================================
@@ -2069,6 +2108,9 @@ Heading 5
 ============================================================================
 ============================================================================
 Heading 6
+============================================================================
+============================================================================
+Components
 ============================================================================
 ========================================================
 FILE: /c/dev/plantuml/src/libs/stdlib/theme/_spacing.puml
@@ -2362,6 +2404,14 @@ FILE: /c/dev/plantuml/src/libs/stdlib/styles/_containers.puml
 ARCHITECTURE CONTAINERS
 =========================================================
 ========================================================
+FILE: /c/dev/plantuml/src/libs/stdlib/styles/_colors_semantic.puml
+========================================================
+
+========================================================
+FILE: /c/dev/plantuml/src/libs/stdlib/styles/_colors_series.puml
+========================================================
+
+========================================================
 FILE: /c/dev/plantuml/src/libs/stdlib/styles/_typography.puml
 ========================================================
 
@@ -2391,19 +2441,6 @@ Component Styles
 FILE: /c/dev/plantuml/src/libs/stdlib/styles/_legend.puml
 ========================================================
 
-========================================================
-FILE: /c/dev/plantuml/src/libs/stdlib/styles/_series.puml
-========================================================
-
----------------------------------------------------------
-Series Colours
----------------------------------------------------------
----------------------------------------------------------
-Series Light Colours
----------------------------------------------------------
----------------------------------------------------------
-Series Dark Colours
----------------------------------------------------------
 ========================================================
 FILE: /c/dev/plantuml/src/libs/archimate/styles/index.puml
 ========================================================

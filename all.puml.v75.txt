@@ -1,9 +1,9 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-22 17:47:23 EST
-' Build Commit Hash: 5a9cb52c8d1620038bdfc4b2b644b914d8a3ef00
-' Build Commit Comment: Font size refactoring v4
+' Generated on: 2026-12-30 13:48:53 EST
+' Build Commit Hash: d90f5c955e9f6285b3c95fa173322ce822aaa8ac
+' Build Commit Comment: presets v1
 ' ========================================================
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
@@ -343,7 +343,7 @@
         !$styles = $styles + " layoutAnchorDebug"
         !$label = $name
     !else
-        !$label = "<U+00A0>"
+        !$label = $DOC_NBSP
     !endif
     !$stereotypes = $build_stereotypes("layoutAnchor", $styles)
     card "$label" as $alias $stereotypes
@@ -401,22 +401,23 @@
         Trigger_Internal_Error( "Region contains RegionLast() but no matching RegionFirst() [" + $region + "]" )
     !endif
 !endprocedure
-!procedure DocumentHeader($widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
+!unquoted procedure DocumentHeader($widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
 top to bottom direction
     DocumentSetCurrentRegion("HEADER")
-    !$debug_header = " "
-    !$debug_anchor = " "
+    !$debug_header = $DOC_NBSP
+    !$debug_anchor = $DOC_NBSP
     !$debug_stereotype = "documentRegionDebugOff"
     !if ($debug_tf == %true() ) 
         !$debug_header = "Document_Header"
         !$debug_anchor = "Document_Header_Anchor_TOP"
         !$debug_stereotype = "documentRegionDebug"
     !endif
-    rectangle "$debug_header" as DOC_HEADER <<documentRegion>> <<documentRegionHeader>> <<$debug_stereotype>> {
+    !$stereotypes = $build_stereotypes("documentRegion", "documentRegionHeader " + $debug_stereotype)
+    rectangle "$debug_header" as DOC_HEADER $stereotypes {
     DocumentCreateAnchor($debug_anchor, DOC_HEADER_TOP, layoutAnchorHeader, $widthStereo, $debug_tf)
 !endprocedure
-!procedure DocumentHeaderEnd($widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
-    !$debug_anchor = " "
+!unquoted procedure DocumentHeaderEnd($widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
+    !$debug_anchor = $DOC_NBSP
     !if ($debug_tf == %true() )
         !$debug_anchor = "Document_Header_Anchor_Bottom"
     !endif
@@ -432,19 +433,20 @@ top to bottom direction
 !endprocedure
 !procedure DocumentBody($widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
     DocumentSetCurrentRegion("BODY")
-    !$debug_body = " "
-    !$debug_anchor = " "
+    !$debug_body = $DOC_NBSP
+    !$debug_anchor = $DOC_NBSP
     !$debug_stereotype = "documentRegionDebugOff"
     !if ($debug_tf == %true() ) 
         !$debug_body = "Document_Body"
         !$debug_anchor = "Document_Body_Anchor_Top"
         !$debug_stereotype = "documentRegionDebug"
     !endif
-    rectangle "$debug_body" as DOC_BODY <<documentRegion>> <<documentRegionBody>> <<$debug_stereotype>> {
+    !$stereotypes = $build_stereotypes("documentRegion", "documentRegionBody " + $debug_stereotype)
+    rectangle "$debug_body" as DOC_BODY $stereotypes {
     DocumentCreateAnchor($debug_anchor, DOC_BODY_TOP, layoutAnchorBody, $widthStereo,  $debug_tf) 
 !endprocedure
 !procedure DocumentBodyEnd($widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
-    !$debug_anchor = " "
+    !$debug_anchor = $DOC_NBSP
     !if ($debug_tf == %true() )
         !$debug_anchor = "Document_Body_Anchor_Bottom"
     !endif
@@ -458,21 +460,22 @@ top to bottom direction
         DocumentCreateRel( $DOC_BODY_LAST, DOC_BODY_BOTTOM ) 
     !endif
 !endprocedure
-!procedure DocumentFooter($widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
+!unquoted procedure DocumentFooter($widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
     DocumentSetCurrentRegion("FOOTER")
-    !$debug_footer = " "
-    !$debug_anchor = " "
+    !$debug_footer = $DOC_NBSP
+    !$debug_anchor = $DOC_NBSP
     !$debug_stereotype = "documentRegionDebugOff"
     !if ($debug_tf == %true() ) 
         !$debug_footer = "Document_Footer"
         !$debug_anchor = "Document_Footer_Anchor_TOP"
         !$debug_stereotype = "documentRegionDebug"
     !endif
-    rectangle "$debug_footer" as DOC_FOOTER <<documentRegion>> <<documentRegionFooter>> <<$debug_stereotype>> {
+    !$stereotypes = $build_stereotypes("documentRegion", "documentRegionFooter " + $debug_stereotype)
+    rectangle "$debug_footer" as DOC_FOOTER $stereotypes {
     DocumentCreateAnchor($debug_anchor, DOC_FOOTER_TOP, layoutAnchorFooter, $widthStereo, $debug_tf) 
 !endprocedure
 !procedure DocumentFooterEnd($widthStereo="fullWidth", $debug_tf=$DOC_DEBUG)
-    !$debug_anchor = " "
+    !$debug_anchor = $DOC_NBSP
     !if ($debug_tf == %true() )
         !$debug_anchor = "Document_Footer_Anchor_Bottom"
     !endif
@@ -490,6 +493,47 @@ top to bottom direction
     DocumentCreateRel( DOC_HEADER_BOTTOM, DOC_BODY_TOP ) 
     DocumentCreateRel( DOC_BODY_BOTTOM, DOC_FOOTER_TOP )
 !endprocedure
+!function $get_preset_function_name($component, $preset, $returns)
+    !$component = %lower($trim($component))
+    !$preset = %lower($trim($preset))
+    !$returns = %lower($trim($returns))
+    !$functionName = $PRESET_FUNCTION_NAME_PATTERN
+    !$functionName = $replace_once($functionName, "*COMPONENT*", $component)
+    !$functionName = $replace_once($functionName, "*VARIANT*", $preset)
+    !$functionName = $replace_once($functionName, "*RETURNS*", $returns)
+    !return $functionName
+!endfunction
+!function $get_preset($component, $preset, $returns, $params="")
+    !$component = %lower($trim($component))
+    !$preset = %lower($trim($preset))
+    !$returns = %lower($trim($returns))
+    !if ($preset == "")
+        !return ""
+    !endif
+    !if ($component == "")
+        Trigger_Assert("Component cannot be blank when resolving preset")
+        !return ""
+    !endif
+    !if ($returns == "")
+        Trigger_Assert("Returns cannot be blank when resolving preset")
+        !return ""
+    !endif
+    !$functionName = $get_preset_function_name($component, $preset, $returns)
+    !if (%function_exists($functionName) == %false())
+        Trigger_Assert("Unknown preset. Component=[" + $component + "] Preset=[" + $preset + "] Returns=[" + $returns + "] Function=[" + $functionName + "]")
+        !return ""
+    !endif
+    !return %call_user_func($functionName, $params)
+!endfunction
+!function $get_preset_stereotypes($component, $preset, $params="")
+    !return $get_preset($component, $preset, "stereotypes", $params)
+!endfunction
+!function $get_preset_title_stereotypes($preset, $params="")
+    !return $get_preset("title", $preset, "stereotypes", $params)
+!endfunction
+!function $get_preset_legend_stereotypes($preset, $params="")
+    !return $get_preset("legend", $preset, "stereotypes", $params)
+!endfunction
 !global $SKINPARAM_ENABLED ?= %false()
 !global $UNSET ?= "__UML_UNSET__"
 !global $POUND ?= "#"
@@ -520,6 +564,7 @@ top to bottom direction
 !global $DARKNESS_THRESHOLD = 32
 !global $LIGHTEN_DEFAULT_PERCENT = 5
 !global $LIGHTNESS_THRESHOLD = 223
+!global $SEMANTIC_COLOR_ORDER ?=  $REGISTRY_DEL + "PRIMARY" + $REGISTRY_DEL + "SUCCESS" + $REGISTRY_DEL + "WARNING" + $REGISTRY_DEL + "ERROR" + $REGISTRY_DEL + "DISABLED" + $REGISTRY_DEL + "EMPHASIS" + $REGISTRY_DEL
 !global $DOC_WIDTH ?= 1350
 !global $DOC_DEBUG ?= %false()
 !global $DOC_CURRENT_REGION = ""
@@ -540,6 +585,11 @@ top to bottom direction
 !global $DOC_FOOTER_FIRST = ""
 !global $DOC_FOOTER_LAST  = ""
 !global $DOC_NBSP = "<U+00A0>" 
+!global $PRESET_FUNCTION_NAME_PATTERN = "preset_*COMPONENT*_as_*VARIANT*_*RETURNS*"
+!global $PRESET_TITLE_VARIANT ?= "bar"
+!global $PRESET_TITLE_COMPOSITE_VARIANT ?= "bar"
+!global $PRESET_TITLE_STEREOTYPE ?= ""
+!global $PRESET_TITLE_COMPOSITE_STEREOTYPE ?= ""
 !global $ARCHIMATE_LIB_ENABLED ?= %false()
 !global $ARCHIMATE_DEFAULT_LAYER ?= ""
 !global $ARCHIMATE_RECTANGLE_ONLY ?= %false()
@@ -727,6 +777,18 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
         !return ""
     !endif
     !return $trim(%substr($text, $pos + 1))
+!endfunction
+!function $replace_once($text, $search, $replacement)
+    !if ($search == "")
+        !return $text
+    !endif
+    !$pos = %strpos($text, $search)
+    !if ($pos < 0)
+        !return $text
+    !endif
+    !$before = %substr($text, 0, $pos)
+    !$after = %substr($text, $pos + %strlen($search))
+    !return $before + $replacement + $after
 !endfunction
 !function $has_dollar($name)
     !return (%strlen($name) > 0) && (%substr($name, 0, 1) == %chr(36))
@@ -934,7 +996,9 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !function $add_tag_lines($label, $tagName, $tagParams="")
     !$tagParams = $trim($tagParams)
     !if ($tagParams != "")
-        !$tagParams = " " + $tagParams
+        !if (%substr($tagParams, 0, 1) != ":")
+            !$tagParams = " " + $tagParams
+        !endif
     !endif
     !$openTag  = "<" + $tagName + $tagParams + ">"
     !$closeTag = "</" + $tagName + ">"
@@ -947,6 +1011,26 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !endwhile
     !$result = $result + $openTag + $label + $closeTag
     !return $result
+!endfunction
+!function $add_font_tag($label, $font="", $size="")
+    !$params = ""
+    !if ($font != "")
+        !$params = "face=" + %chr(34) + $font + %chr(34)
+    !endif
+    !if ($size != "")
+        !if ($params != "")
+            !$params = $params + " "
+        !endif
+        !$params = $params + "size=" + $size
+    !endif
+    !if ($params == "")
+        !return $label
+    !endif
+    !$debugFont = ""
+    !if ($FONT_DEBUG == %true()) 
+        !$debugFont = " {" + $font + ":" + $size + "}"
+    !endif
+    !return $add_tag_lines($label, "font", $params) + $debugFont
 !endfunction
 !function $add_bold_tag($label)
     !return $add_tag_lines($label, "b")
@@ -1218,6 +1302,151 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
   !$light_val = $resolve_variable($light_text_var_name, %true(), "f:get_variable_text_color.light_val -> ")
   !return $get_contrast_text_color($bg_val, $dark_val,$light_val )
 !endfunction
+!unquoted procedure Write_Style_Background_AutoFont($selector, $backgroundColor)
+  !$cBackgroundColor = $resolve_style_color($backgroundColor)
+  !$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
+  <style>
+    $selector {
+      BackgroundColor $cBackgroundColor
+      FontColor $cFontColor
+    }
+  </style>
+!endprocedure
+!unquoted procedure Write_Style_FontColor($selector, $fontColor)
+  !$cFontColor = $resolve_style_color($fontColor)
+  <style>
+    $selector {
+      FontColor $cFontColor
+    }
+  </style>
+!endprocedure
+!function $get_semantic_color_variant($semanticColor, $mode="")
+    !$semanticColor = %upper($trim($semanticColor))
+    !$mode = %upper($trim($mode))
+    !if ($semanticColor == "")
+        Trigger_Assert("Semantic colour name cannot be blank")
+        !return ""
+    !endif
+    !if (($mode != "") && ($mode != "LIGHT") && ($mode != "DARK"))
+        Trigger_Assert("Invalid semantic colour mode: " + $mode)
+        !return ""
+    !endif
+    !$baseVar = "$COLOR_" + $semanticColor
+    !if (%variable_exists($baseVar) == %false())
+        Trigger_Assert("Missing semantic base colour: " + $baseVar)
+        !return ""
+    !endif
+    !$baseColor = $resolve_style_color(%get_variable_value($baseVar))
+    !if ($mode == "")
+        !return $baseColor
+    !endif
+    !$variantVar = $baseVar + "_" + $mode
+    !if (%variable_exists($variantVar))
+        !$variantColor = %get_variable_value($variantVar)
+        !if ($trim($variantColor) != "")
+            !return $resolve_style_color($variantColor)
+        !endif
+    !endif
+    !if ($mode == "LIGHT")
+        !return $lighten_color($baseColor)
+    !endif
+    !return $darken_color($baseColor)
+!endfunction
+!unquoted procedure Write_Style_Semantic_Color($semanticColor)
+    !$semanticColor = %upper($trim($semanticColor))
+    !if ($token_registered($semanticColor, $SEMANTIC_COLOR_ORDER) == %false())
+        Trigger_Assert("Unknown semantic colour: " + $semanticColor)
+    !else
+        !$baseColor = $get_semantic_color_variant($semanticColor)
+        !$lightColor = $get_semantic_color_variant($semanticColor, "LIGHT")
+        !$darkColor = $get_semantic_color_variant($semanticColor, "DARK")
+        !$baseAutoFont = $resolve_style_color("AUTO", $baseColor)
+        !$lightAutoFont = $resolve_style_color("AUTO", $lightColor)
+        !$darkAutoFont = $resolve_style_color("AUTO", $darkColor)
+        !$selectorName = %lower($semanticColor)
+        !$textSelector = "." + $selectorName
+        !$backgroundSelector = ".bg-" + $selectorName
+        !$textLightSelector = "." + $selectorName + "-light"
+        !$textDarkSelector = "." + $selectorName + "-dark"
+        !$backgroundLightSelector = ".bg-" + $selectorName + "-light"
+        !$backgroundDarkSelector = ".bg-" + $selectorName + "-dark"
+        <style>
+        $textSelector {
+            FontColor $baseColor
+            .dark-text {
+                FontColor $darkColor
+            }
+            .light-text {
+                FontColor $lightColor
+            }
+        }
+        $textDarkSelector {
+            FontColor $darkColor
+        }
+        $textLightSelector {
+            FontColor $lightColor
+        }
+        $backgroundSelector {
+            BackgroundColor $baseColor
+            FontColor $baseAutoFont
+            .dark-bg {
+                BackgroundColor $darkColor
+                FontColor $darkAutoFont
+            }
+            .light-bg {
+                BackgroundColor $lightColor
+                FontColor $lightAutoFont
+            }
+        }
+        $backgroundDarkSelector {
+            BackgroundColor $darkColor
+            FontColor $darkAutoFont
+        }
+        $backgroundLightSelector {
+            BackgroundColor $lightColor
+            FontColor $lightAutoFont
+        }
+        </style>
+    !endif
+!endprocedure
+!procedure Write_Style_Semantic_Colors()
+    For_Each_Token_Value("Write_Style_Semantic_Color", $SEMANTIC_COLOR_ORDER)
+!endprocedure
+!procedure Write_Style_Series($index, $mode="")
+    !$mode = %lower($trim($mode))
+    !if (($index < 1) || ($index > $COLOR_SERIES_COUNT))
+        Trigger_Assert("Invalid colour series index: " + $index)
+    !else
+        !if (($mode != "") && ($mode != "light") && ($mode != "dark"))
+            Trigger_Assert("Invalid colour series mode: " + $mode)
+        !else
+            !$variableName = "$COLOR_SERIES" + $index
+            !$selectorName = "series" + $index
+            !if ($mode != "")
+                !$variableName = $variableName + "_" + %upper($mode)
+                !$selectorName = $selectorName + "-" + $mode
+            !endif
+            !if (%variable_exists($variableName) == %false())
+                !if ($mode != "")
+                    !$variableName = "$COLOR_SERIES" + $index
+                    !if (%variable_exists($variableName) == %false())
+                        Trigger_Assert("Missing series colour variable: " + $variableName)
+                    !endif
+                !endif 
+            !endif
+            !$backgroundColor = %get_variable_value($variableName)
+            Write_Style_Background_AutoFont("." + $selectorName, $backgroundColor)
+            Write_Style_FontColor(".text-" + $selectorName, $backgroundColor)
+        !endif
+    !endif
+!endprocedure
+!procedure Write_Style_Series_All($mode="")
+    !$i = 1
+    !while ($i <= $COLOR_SERIES_COUNT)
+        Write_Style_Series($i, $mode)
+        !$i = $i + 1
+    !endwhile
+!endprocedure
 !function $get_darken_percent($token)
   !$token = %upper($token)
   !if $token == "DARKEN"
@@ -1693,19 +1922,39 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !$fontSize = $resolve_variable_safe("$HEADING_" + $level + "_FONTSIZE")
     !$font = $resolve_variable_safe( "$HEADING_" + $level + "_FONT", $HEADING_FONT )
     !$fontStyle = $resolve_variable_safe( "$HEADING_" + $level + "_FONTSTYLE", $HEADING_FONTSTYLE )
-    !$label = $add_font_tag($label, $font)
-    !$label = $add_font_size($label, $fontSize)
+    !$label = $add_font_tag($label,  $font, $fontSize)
     !$label = $add_font_style($label, $fontStyle)
     !return $label
 !endfunction
 !function $add_heading($label, $font, $fontSize, $fontStyle)
-    !$label = $add_font_tag($label, $font)
-    !$label = $add_font_size($label, $fontSize)
+    !$label = $add_font_tag($label,  $font, $fontSize)
     !$label = $add_font_style($label, $fontStyle)
     !return $label
 !endfunction
 !function $add_heading_index($label, $index)
-    !return $add_heading( $label, %get_variable_value("HEADING_" + $index +"_FONT"), %get_variable_value("HEADING_" + $index +"_FONTSIZE"), %get_variable_value("HEADING_" + $index +"_FONTSTYLE") )
+    !if (($index < 1) || ($index > $HEADING_COUNT))
+        Trigger_Assert("Invalid heading index: " + $index)
+        !return $label
+    !endif
+    !$fontVar = "$HEADING_" + $index + "_FONT"
+    !$sizeVar = "$HEADING_" + $index + "_FONTSIZE"
+    !$styleVar = "$HEADING_" + $index + "_FONTSTYLE"
+    !$colorVar = "$HEADING_" + $index + "_COLOR"
+    !$font = $resolve_variable_safe($fontVar, $HEADING_FONT)
+    !$fontStyle = $resolve_variable_safe($styleVar, $HEADING_FONTSTYLE)
+    !if (%variable_exists($sizeVar) == %false())
+        Trigger_Assert("Missing heading font size variable: " + $sizeVar)
+        !return $label
+    !endif
+    !if (%variable_exists($colorVar) == %false())
+        Trigger_Assert("Missing heading colour variable: " + $colorVar)
+        !return $label
+    !endif
+    !$fontSize = %get_variable_value($sizeVar)
+    !$fontColor = %get_variable_value($colorVar)
+    !$label = $add_heading($label, $font, $fontSize, $fontStyle)
+    !$label = $add_color_tag($label, $fontColor)
+    !return $label
 !endfunction
 !function $h1($label)
     !return $add_heading_index($label, 1)
@@ -1725,25 +1974,112 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !function $h6($label)
     !return $add_heading_index($label, 6)
 !endfunction
+!unquoted procedure Write_Style_Heading($index)
+    !if (($index < 1) || ($index > $HEADING_COUNT))
+        Trigger_Assert("Invalid heading index: " + $index)
+    !else
+        !$fontNameVar  = "$HEADING_" + $index + "_FONT"
+        !$fontSizeVar  = "$HEADING_" + $index + "_FONTSIZE"
+        !$fontStyleVar = "$HEADING_" + $index + "_FONTSTYLE"
+        !$fontColorVar = "$HEADING_" + $index + "_COLOR"
+        !$fontName  = $HEADING_FONT
+        !$fontStyle = $HEADING_FONTSTYLE
+        !if (%variable_exists($fontNameVar))
+            !$value = %get_variable_value($fontNameVar)
+            !if ($trim($value) != "")
+                !$fontName = $value
+            !endif
+        !endif
+        !if (%variable_exists($fontStyleVar))
+            !$value = %get_variable_value($fontStyleVar)
+            !if ($trim($value) != "")
+                !$fontStyle = $value
+            !endif
+        !endif
+        !if (%variable_exists($fontSizeVar) == %false())
+            Trigger_Assert("Missing heading font size variable: " + $fontSizeVar)
+        !elseif (%variable_exists($fontColorVar) == %false())
+            Trigger_Assert("Missing heading font colour variable: " + $fontColorVar)
+        !else
+            !$fontSize = %get_variable_value($fontSizeVar)
+            !$fontColor = %get_variable_value($fontColorVar)
+            !if ($trim($fontName) == "")
+                Trigger_Assert("Heading font name cannot be blank: " + $fontNameVar)
+            !elseif ($trim($fontStyle) == "")
+                Trigger_Assert("Heading font style cannot be blank: " + $fontStyleVar)
+            !elseif ($trim($fontSize) == "")
+                Trigger_Assert("Heading font size cannot be blank: " + $fontSizeVar)
+            !elseif ($fontSize <= 0)
+                Trigger_Assert("Heading font size must be positive: " + $fontSizeVar)
+            !elseif ($trim($fontColor) == "")
+                Trigger_Assert("Heading font colour cannot be blank: " + $fontColorVar)
+            !else
+                !$fontColor = $resolve_style_color($fontColor)
+                !$selector = ".h" + $index
+                !$bgSelector = ".bg-h" + $index
+                <style>
+                    $selector {
+                        FontName $fontName
+                        FontSize $fontSize
+                        FontStyle $fontStyle
+                        FontColor $fontColor
+                    }
+                </style>
+                Write_Style_Background_AutoFont($bgSelector, $fontColor)
+            !endif
+        !endif
+    !endif
+!endprocedure
+!procedure Write_Style_Heading_All()
+    !$i = 1
+    !while ($i <= $HEADING_COUNT)
+        Write_Style_Heading($i)
+        !$i = $i + 1
+    !endwhile
+!endprocedure
+!function $get_title_stereotypes($preset, $stylingStereotypes="", $params="")
+    !$region = %lower($DOC_CURRENT_REGION)
+    !$presetStyles = $get_preset_title_stereotypes($preset, $params)
+    !$styles = "fullWidth title-in-" + $region
+    !if ($presetStyles != "")
+        !$styles = $styles + " " + $presetStyles
+    !endif
+    !if ($stylingStereotypes != "")
+        !$styles = $styles + " " + $stylingStereotypes
+    !endif
+    !return $build_stereotypes("title", $styles)
+!endfunction
 !procedure TitleRel()
     RegionFirst(DOC_TITLE) 
     RegionLast(DOC_TITLE) 
 !endprocedure
-!unquoted procedure Title($title, $stylingStereotypes="")
-    !$stereotypes = $build_stereotypes("title", "fullWidth " + $stylingStereotypes)
+!unquoted procedure Title($title, $preset=$PRESET_TITLE_VARIANT, $stylingStereotypes=$PRESET_TITLE_STEREOTYPE)
+    !$stereotypes = $get_title_stereotypes($preset, $stylingStereotypes)
     rectangle "$title" as DOC_TITLE $stereotypes
     TitleRel()
 !endprocedure
-!unquoted procedure TitleComposite($title, $stylingStereotypes="")
-    !$stereotypes = $build_stereotypes("title fullWidth", $stylingStereotypes)
+!unquoted procedure TitleComposite($title, $preset=$PRESET_TITLE_COMPOSITE_VARIANT, $stylingStereotypes=$PRESET_TITLE_COMPOSITE_STEREOTYPE)
+    !$stereotypes = $get_title_stereotypes($preset, $stylingStereotypes)
     rectangle "$title" as DOC_TITLE $stereotypes {
 !endprocedure
 !procedure TitleCompositeEnd()
     }
     TitleRel()
 !endprocedure
-!procedure LegendComposite($title, $stylingStereotypes="")
-    !$stereotypes = $build_stereotypes("legend", $stylingStereotypes)
+!unquoted procedure LegendCompositeH($title, $headingLevel="3", $headingColor="", $stylingStereotypes="")
+    !$regionStyle = "legend-in-" + %lower($DOC_CURRENT_REGION)
+    !$styles = $regionStyle + " " + $stylingStereotypes
+    !$stereotypes = $build_stereotypes("legend", $styles)
+    !if ($headingColor == "")
+        $headingColor = $resolve_style_color("HEADING_" + $headingLevel + "_COLOR")
+    !endif
+    $title = call_user_func("h" + $headingLevel+"", $headingColor, $title, $headingColor)
+    rectangle "$title" as DOC_LEGEND $stereotypes {
+!endprocedure
+!unquoted procedure LegendComposite($title, $stylingStereotypes="")
+    !$regionStyle = "legend-in-" + %lower($DOC_CURRENT_REGION)
+    !$styles = $regionStyle + " " + $stylingStereotypes
+    !$stereotypes = $build_stereotypes("legend", $styles)
     rectangle "$title" as DOC_LEGEND $stereotypes {
 !endprocedure
 !procedure LegendCompositeEnd()
@@ -1787,6 +2123,12 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !procedure Legend_End()
     endlegend
 !endprocedure
+!function preset_title_as_bar_stereotypes($params="")
+    !return "title-as-bar"
+!endfunction
+!function preset_title_as_transparent_stereotypes($params="")
+    !return "title-as-transparent"
+!endfunction
 !function $archimate_base_entity($entity)
     !$e = %lower($entity)
     !$pos = %strpos($e,"-")
@@ -2775,8 +3117,16 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !global $COLOR_EMPHASIS_DARK ?= "#C38AAF"
 !global $COLOR_DISABLED_DARK ?= "#4D4D4D"
 !global $COLOR_DISABLED ?= "#737373"
-!global $COLOR_DISABLED_LIGHT ?= "#737373"
+!global $COLOR_DISABLED_LIGHT ?= "#F0F0F0"
 !global $COLOR_FONT ?= $COLOR_TEXT
+!global $HEADING_COUNT ?= 6
+!global $HEADING_1_COLOR ?= $COLOR_PRIMARY
+!global $HEADING_2_COLOR ?= $COLOR_PRIMARY
+!global $HEADING_3_COLOR ?= $COLOR_PRIMARY
+!global $HEADING_4_COLOR ?= $COLOR_PRIMARY
+!global $HEADING_5_COLOR ?= $COLOR_PRIMARY
+!global $HEADING_6_COLOR ?= $COLOR_PRIMARY
+!global $COLOR_SERIES_COUNT ?= 11
 !global $COLOR_SERIES1  ?= "#00B2E3"
 !global $COLOR_SERIES2  ?= "#326295"
 !global $COLOR_SERIES3  ?= "#7B2B83"
@@ -2812,36 +3162,29 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !global $FONT_DEBUG ?= %false()
 !global $FONT_NAME ?= "Calibri"
 !global $FONT_SIZE ?= 16
-!global $FONT_SIZE_TITLE ?= 18
-!global $FONT_SIZE_LEGEND ?= 11
-!global $FONT_SIZE_ARROW ?= 11
-!global $FONT_SIZE_H ?= $FONT_NAME
-!global $FONT_SIZE_H1 ?= 22
-!global $FONT_SIZE_H2 ?= 20
-!global $FONT_SIZE_H3 ?= 18
-!global $FONT_SIZE_H4 ?= 16
-!global $FONT_SIZE_H5 ?= 14
-!global $FONT_SIZE_H6 ?= 12
 !global $HEADING_FONT      ?= $FONT_NAME
 !global $HEADING_FONTSTYLE ?= "bold"
-!global $HEADING_1_FONTSIZE  ?= 22
+!global $HEADING_1_FONTSIZE ?= 24
 !global $HEADING_1_FONT      ?= $HEADING_FONT
 !global $HEADING_1_FONTSTYLE ?= $HEADING_FONTSTYLE
-!global $HEADING_2_FONTSIZE  ?= 20
+!global $HEADING_2_FONTSIZE  ?= 22
 !global $HEADING_2_FONT      ?= $HEADING_FONT
 !global $HEADING_2_FONTSTYLE ?= $HEADING_FONTSTYLE
-!global $HEADING_3_FONTSIZE  ?= 18
+!global $HEADING_3_FONTSIZE  ?= 20
 !global $HEADING_3_FONT      ?= $HEADING_FONT
 !global $HEADING_3_FONTSTYLE ?= $HEADING_FONTSTYLE
-!global $HEADING_4_FONTSIZE  ?= 16
+!global $HEADING_4_FONTSIZE  ?= 20
 !global $HEADING_4_FONT      ?= $HEADING_FONT
 !global $HEADING_4_FONTSTYLE ?= $HEADING_FONTSTYLE
-!global $HEADING_5_FONTSIZE  ?= 14
+!global $HEADING_5_FONTSIZE  ?= 18
 !global $HEADING_5_FONT      ?= $HEADING_FONT
 !global $HEADING_5_FONTSTYLE ?= $HEADING_FONTSTYLE
-!global $HEADING_6_FONTSIZE  ?= 12
+!global $HEADING_6_FONTSIZE  ?= 18
 !global $HEADING_6_FONT      ?= $HEADING_FONT
 !global $HEADING_6_FONTSTYLE ?= $HEADING_FONTSTYLE
+!global $FONT_SIZE_TITLE ?= $HEADING_1_FONTSIZE
+!global $FONT_SIZE_LEGEND ?= 11
+!global $FONT_SIZE_ARROW ?= 11
 !endprocedure
 !procedure Load_Lib_Theme_StdLib_Spacing()
 !global $SPACING_UNIT_ENABLED ?= %true()
@@ -2976,16 +3319,12 @@ Inherit_If("SIZE_LINE_TITLE", "SIZE_LINE")
     Inherit_If("SIZE_LINE_COMPONENT","SIZE_LINE")
 !endprocedure
 !procedure Load_Lib_Theme_StdLib_Legend()
-    !global $LEGEND_BACKGROUND_COLOR ?= "DISABLED"
-    !global $LEGEND_BORDER_COLOR ?= "DISABLED_DARK"
-    !global $LEGEND_BORDER_THICKNESS ?= 1
-    !global $LEGEND_PADDING ?= 8
-    !global $LEGEND_MARGIN ?= 4
-    !global $LEGEND_ROUND_CORNER ?= 6
-    !global $LEGEND_ITEM_PADDING ?= 6
-    !global $LEGEND_ITEM_MARGIN ?= 4
-    !global $LEGEND_ITEM_BORDER_THICKNESS ?= 1.5
-    !global $LEGEND_ITEM_ROUND_CORNER ?= 4
+    !global $LEGEND_BACKGROUND_COLOR ?= "DISABLED_LIGHT"
+    !global $LEGEND_BORDER_COLOR ?= "DISABLED_LIGHT"
+    !global $LEGEND_BORDER_THICKNESS ?= $BORDER_1
+    !global $LEGEND_PADDING ?= $SPACING_2
+    !global $LEGEND_MARGIN ?= $SPACING_1
+    !global $LEGEND_ROUND_CORNER ?= $ROUND_1
 !endprocedure
 !procedure Load_Lib_Theme_Stdlib()
     Load_Lib_Theme_StdLib_Colors()
@@ -3290,7 +3629,7 @@ Inherit_If("SIZE_LINE_TITLE", "SIZE_LINE")
 }
 .documentRegion {
     RoundCorner 0
-    Padding 0
+    Padding 1
     Margin 0
     FontSize 1
     LineThickness 0
@@ -3307,7 +3646,7 @@ Inherit_If("SIZE_LINE_TITLE", "SIZE_LINE")
 .layoutAnchor {
     MinimumHeight 1
     MaximumHeight 1
-    Padding 0
+    Padding 2
     Margin 0
     LineThickness 0
     BackgroundColor transparent
@@ -3461,67 +3800,42 @@ Inherit_If("SIZE_LINE_TITLE", "SIZE_LINE")
 }
 </style>
 !endprocedure
+!procedure Write_Lib_Style_Stdlib_Semantic_Colors()
+    Write_Style_Semantic_Colors()
+!endprocedure
+!procedure Write_Lib_Style_Stdlib_Series()
+    Write_Style_Series_All()
+    Write_Style_Series_All("light")
+    Write_Style_Series_All("dark")
+!endprocedure
 !procedure Write_Lib_Style_Stdlib_Typography()
-<style>
-.h1 {
-    FontName $HEADING_1_FONT
-    FontSize $HEADING_1_FONTSIZE
-    FontStyle $HEADING_1_FONTSTYLE
-}
-.h2 {
-    FontName $HEADING_2_FONT
-    FontSize $HEADING_2_FONTSIZE
-    FontStyle $HEADING_2_FONTSTYLE
-}
-.h3 {
-    FontName $HEADING_3_FONT
-    FontSize $HEADING_3_FONTSIZE
-    FontStyle $HEADING_3_FONTSTYLE
-}
-.h4 {
-    FontName $HEADING_4_FONT
-    FontSize $HEADING_4_FONTSIZE
-    FontStyle $HEADING_4_FONTSTYLE
-}
-.h5 {
-    FontName $HEADING_5_FONT
-    FontSize $HEADING_5_FONTSIZE
-    FontStyle $HEADING_5_FONTSTYLE
-}
-.h6 {
-    FontName $HEADING_6_FONT
-    FontSize $HEADING_6_FONTSIZE
-    FontStyle $HEADING_6_FONTSTYLE
-}
-</style>
+    Write_Style_Heading_All()
 !endprocedure
 !procedure Write_Lib_Style_Stdlib_Title()
 !$tBackgroundColor = $resolve_style_color($COLOR_BACKGROUND_TITLE)
 !$tFontColor = $resolve_style_color($COLOR_FONT_TITLE, $COLOR_BACKGROUND_TITLE, $COLOR_BACKGROUND, $COLOR_BODY )
 <style>
-title {
-    BackgroundColor $tBackgroundColor
-    HorizontalAlignment $ALIGNMENT_HORIZONTAL_TITLE
-    FontSize $FONT_SIZE_TITLE
-    FontColor $tFontColor
-    FontStyle $STYLE_FONT_TITLE
-    LineColor $tBackgroundColor
-    LineThickness $SIZE_LINE_TITLE
-    RoundCorner $ROUND_CORNER_TITLE
-    Margin $MARGIN_TITLE
-    Padding $PADDING_TITLE
-}
 .title {
-    BackgroundColor $tBackgroundColor
     HorizontalAlignment $ALIGNMENT_HORIZONTAL_TITLE
-    FontSize $FONT_SIZE_TITLE
-    FontColor $tFontColor
-    FontStyle $STYLE_FONT_TITLE
-    LineColor $tBackgroundColor
     LineThickness $SIZE_LINE_TITLE
     RoundCorner $ROUND_CORNER_TITLE
     Margin $MARGIN_TITLE
     Padding $PADDING_TITLE
+    FontSize $HEADING_1_FONTSIZE
+    FontStyle $HEADING_1_FONTSTYLE
+    .title-as-bar {
+        BackgroundColor $tBackgroundColor
+        FontColor $tFontColor
+        LineColor $tBackgroundColor
+    }
+    .title-as-transparent {
+        BackgroundColor transparent
+        LineColor transparent
+        Margin 0
+        Padding 1
+        LineThickness 1
+        RoundCorner 0
+    }
 }
 </style>
 !endprocedure
@@ -3555,248 +3869,6 @@ component {
 <style>
 </style>
 !endprocedure
-!procedure Write_Lib_Style_Stdlib_Series()
-!$cBackgroundColor = $resolve_style_color($COLOR_SERIES1)
-!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
-<style>
-    .series1 {
-        BackgroundColor $cBackgroundColor
-        FontColor $cFontColor
-    }
-</style>
-!$cBackgroundColor = $resolve_style_color($COLOR_SERIES2)
-!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
-<style>
-    .series2 {
-        BackgroundColor $cBackgroundColor
-        FontColor $cFontColor
-    }
-</style>
-!$cBackgroundColor = $resolve_style_color($COLOR_SERIES3)
-!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
-<style>
-    .series3 {
-        BackgroundColor $cBackgroundColor
-        FontColor $cFontColor
-    }
-</style>
-!$cBackgroundColor = $resolve_style_color($COLOR_SERIES4)
-!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
-<style>
-    .series4 {
-        BackgroundColor $cBackgroundColor
-        FontColor $cFontColor
-    }
-</style>
-!$cBackgroundColor = $resolve_style_color($COLOR_SERIES5)
-!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
-<style>
-    .series5 {
-        BackgroundColor $cBackgroundColor
-        FontColor $cFontColor
-    }
-</style>
-!$cBackgroundColor = $resolve_style_color($COLOR_SERIES6)
-!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
-<style>
-    .series6 {
-        BackgroundColor $cBackgroundColor
-        FontColor $cFontColor
-    }
-</style>
-!$cBackgroundColor = $resolve_style_color($COLOR_SERIES7)
-!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
-<style>
-    .series7 {
-        BackgroundColor $cBackgroundColor
-        FontColor $cFontColor
-    }
-</style>
-!$cBackgroundColor = $resolve_style_color($COLOR_SERIES8)
-!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
-<style>
-    .series8 {
-        BackgroundColor $cBackgroundColor
-        FontColor $cFontColor
-    }
-</style>
-!$cBackgroundColor = $resolve_style_color($COLOR_SERIES9)
-!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
-<style>
-    .series9 {
-        BackgroundColor $cBackgroundColor
-        FontColor $cFontColor
-    }
-</style>
-!$cBackgroundColor = $resolve_style_color($COLOR_SERIES10)
-!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
-<style>
-    .series10 {
-        BackgroundColor $cBackgroundColor
-        FontColor $cFontColor
-    }
-</style>
-!$cBackgroundColor = $resolve_style_color($COLOR_SERIES11)
-!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
-<style>
-    .series11 {
-        BackgroundColor $cBackgroundColor
-        FontColor $cFontColor
-    }
-</style>
-!$cBackgroundColor = $resolve_style_color($COLOR_SERIES1_LIGHT)
-!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
-<style>
-    .series1-light {
-        BackgroundColor $cBackgroundColor
-        FontColor $cFontColor
-    }
-</style>
-!$cBackgroundColor = $resolve_style_color($COLOR_SERIES2_LIGHT)
-!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
-<style>
-    .series2-light {
-        BackgroundColor $cBackgroundColor
-        FontColor $cFontColor
-    }
-</style>
-!$cBackgroundColor = $resolve_style_color($COLOR_SERIES3_LIGHT)
-!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
-<style>
-    .series3-light {
-        BackgroundColor $cBackgroundColor
-        FontColor $cFontColor
-    }
-</style>
-!$cBackgroundColor = $resolve_style_color($COLOR_SERIES4_LIGHT)
-!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
-<style>
-    .series4-light {
-        BackgroundColor $cBackgroundColor
-        FontColor $cFontColor
-    }
-</style>
-!$cBackgroundColor = $resolve_style_color($COLOR_SERIES5_LIGHT)
-!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
-<style>
-    .series5-light {
-        BackgroundColor $cBackgroundColor
-        FontColor $cFontColor
-    }
-</style>
-!$cBackgroundColor = $resolve_style_color($COLOR_SERIES6_LIGHT)
-!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
-<style>
-    .series6-light {
-        BackgroundColor $cBackgroundColor
-        FontColor $cFontColor
-    }
-</style>
-!$cBackgroundColor = $resolve_style_color($COLOR_SERIES7_LIGHT)
-!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
-<style>
-    .series7-light {
-        BackgroundColor $cBackgroundColor
-        FontColor $cFontColor
-    }
-</style>
-!$cBackgroundColor = $resolve_style_color($COLOR_SERIES8_LIGHT)
-!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
-<style>
-    .series8-light {
-        BackgroundColor $cBackgroundColor
-        FontColor $cFontColor
-    }
-</style>
-!$cBackgroundColor = $resolve_style_color($COLOR_SERIES9_LIGHT)
-!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
-<style>
-    .series9-light {
-        BackgroundColor $cBackgroundColor
-        FontColor $cFontColor
-    }
-</style>
-!$cBackgroundColor = $resolve_style_color($COLOR_SERIES10_LIGHT)
-!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
-<style>
-    .series10-light {
-        BackgroundColor $cBackgroundColor
-        FontColor $cFontColor
-    }
-</style>
-!$cBackgroundColor = $resolve_style_color($COLOR_SERIES11_LIGHT)
-!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
-<style>
-    .series11-light {
-        BackgroundColor $cBackgroundColor
-        FontColor $cFontColor
-    }
-</style>
-!$cBackgroundColor = $resolve_style_color($COLOR_SERIES1_DARK)
-!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
-<style>
-    .series1-dark {
-        BackgroundColor $cBackgroundColor
-        FontColor $cFontColor
-    }
-</style>
-!$cBackgroundColor = $resolve_style_color($COLOR_SERIES3_DARK)
-!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
-<style>
-    .series3-dark {
-        BackgroundColor $cBackgroundColor
-        FontColor $cFontColor
-    }
-</style>
-!$cBackgroundColor = $resolve_style_color($COLOR_SERIES4_DARK)
-!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
-<style>
-    .series4-dark {
-        BackgroundColor $cBackgroundColor
-        FontColor $cFontColor
-    }
-</style>
-!$cBackgroundColor = $resolve_style_color($COLOR_SERIES7_DARK)
-!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
-<style>
-    .series7-dark {
-        BackgroundColor $cBackgroundColor
-        FontColor $cFontColor
-    }
-</style>
-!$cBackgroundColor = $resolve_style_color($COLOR_SERIES8_DARK)
-!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
-<style>
-    .series8-dark {
-        BackgroundColor $cBackgroundColor
-        FontColor $cFontColor
-    }
-</style>
-!$cBackgroundColor = $resolve_style_color($COLOR_SERIES9_DARK)
-!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
-<style>
-    .series9-dark {
-        BackgroundColor $cBackgroundColor
-        FontColor $cFontColor
-    }
-</style>
-!$cBackgroundColor = $resolve_style_color($COLOR_SERIES10_DARK)
-!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
-<style>
-    .series10-dark {
-        BackgroundColor $cBackgroundColor
-        FontColor $cFontColor
-    }
-</style>
-!$cBackgroundColor = $resolve_style_color($COLOR_SERIES11_DARK)
-!$cFontColor = $resolve_style_color("AUTO", $cBackgroundColor)
-<style>
-    .series11-dark {
-        BackgroundColor $cBackgroundColor
-        FontColor $cFontColor
-    }
-</style>
-!endprocedure
 !procedure Load_Lib_Styles_Stdlib()
     Write_Lib_Style_Stdlib_Utilities()
     Write_Lib_Style_Stdlib_Transparent()
@@ -3811,6 +3883,7 @@ component {
     Write_Lib_Style_Stdlib_Element()
     Write_Lib_Style_Stdlib_Component()
     Write_Lib_Style_Stdlib_Legend()
+    Write_Lib_Style_Stdlib_Semantic_Colors()
     Write_Lib_Style_Stdlib_Series()    
 !endprocedure
 !procedure Write_Style_Archimate_Element_By_Layer($layerName)
