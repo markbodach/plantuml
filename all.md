@@ -1,7 +1,7 @@
 ========================================================
 Bundle Documentation
 Bundle Name: Core Framework
-Generated on: 2026-12-30 16:55:56 EST
+Generated on: 2026-12-31 02:09:24 EST
 ========================================================
 
 ========================================================
@@ -1925,6 +1925,7 @@ FILE: /c/dev/plantuml/src/libs/stdlib/components/_headings.puml
     ' Font size and colour are mandatory
     ' Apply heading typography
     ' Apply configured heading colour
+Themes may overload these functions
     ' Validate heading index
         ' Construct heading configuration variable names
         ' Initialize fallback values

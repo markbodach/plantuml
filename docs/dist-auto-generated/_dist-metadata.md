@@ -23,9 +23,9 @@ theme-panelapp.puml
 
 ## Build Metadata
 
-* Generated on: **2026-12-30 16:55:56 EST**
-* Build Commit Hash: **4078ad83995b2eb80db9fe1ef42ecb33ad08868b**
-* Build Commit Comment: **presets v4**
+* Generated on: **2026-12-31 02:09:24 EST**
+* Build Commit Hash: **a40f831a0f61035ea65baf461166fd2d36f30c63**
+* Build Commit Comment: **presets v5**
 
 ## Usage
 

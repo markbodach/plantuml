@@ -90,7 +90,7 @@
 
 !endfunction
 
-
+'Themes may overload these functions
 !function $h1($label)
     !return $add_heading_index($label, 1)
 !endfunction
