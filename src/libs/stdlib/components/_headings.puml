@@ -24,6 +24,15 @@
 
 !endfunction
 
+!function $format_heading($label, $font, $fontSize, $fontStyle)
+
+    !$label = $add_font_tag($label, $font, $fontSize)
+    !$label = $add_font_style($label, $fontStyle)
+
+    !return $label
+
+!endfunction
+
 
 !function $add_heading($label, $level)
     !return $add_heading_index($label, $level)
@@ -63,7 +72,7 @@
     !$fontColor = %get_variable_value($colorVar)
 
     ' Apply heading typography
-    !$label = $add_heading($label, $font, $fontSize, $fontStyle)
+    !$label = $format_heading($label, $font, $fontSize, $fontStyle)
 
     ' Apply configured heading colour
     !$label = $add_color_tag($label, $fontColor)
