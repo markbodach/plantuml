@@ -1,58 +1,63 @@
-
 !procedure Write_Style_Series($index, $mode="")
 
     !$mode = %lower($trim($mode))
-
     ' Validate series index
     !if (($index < 1) || ($index > $COLOR_SERIES_COUNT))
         Trigger_Assert("Invalid colour series index: " + $index)
     !else
-
         ' Validate mode
         !if (($mode != "") && ($mode != "light") && ($mode != "dark"))
             Trigger_Assert("Invalid colour series mode: " + $mode)
         !else
 
-            ' Construct base names
+            ' Construct variable and selector names
             !$variableName = "$COLOR_SERIES" + $index
             !$selectorName = "series" + $index
 
-            ' Append suffix when requested
             !if ($mode != "")
                 !$variableName = $variableName + "_" + %upper($mode)
                 !$selectorName = $selectorName + "-" + $mode
             !endif
 
-            ' Require the corresponding colour constant
+            ' Fall back to base colour when variant is missing
             !if (%variable_exists($variableName) == %false())
                 !if ($mode != "")
                     !$variableName = "$COLOR_SERIES" + $index
-                    !if (%variable_exists($variableName) == %false())
-                        Trigger_Assert("Missing series colour variable: " + $variableName)
-                    !endif
-                !endif 
+                !endif
             !endif
-            !$backgroundColor = %get_variable_value($variableName)
-            
-            !$selectorNameB = "." + $selectorName, $backgroundColor
-            !$selectorNameF = ".text-" + $selectorName, $backgroundColor
-            Write_Style_Background_AutoFont($selectorNameB)
-            Write_Style_FontColor($selectorNameF)
 
+            ' Validate resolved colour variable
+            !if (%variable_exists($variableName) == %false())
+                Trigger_Assert("Missing series colour variable: " + $variableName)
+            !else
+
+                !$backgroundColor = %get_variable_value($variableName)
+                !if ($trim($backgroundColor) == "")
+                    Trigger_Assert("Blank series colour variable: " + $variableName)
+                !else
+
+                    ' Build selector names
+                    !$selectorNameB = "." + $selectorName
+                    !$selectorNameF = ".text-" + $selectorName
+
+                    ' Background and automatic foreground contrast
+                    Write_Style_Background_AutoFont($selectorNameB, $backgroundColor)
+
+                    ' Font colour only
+                    Write_Style_FontColor($selectorNameF, $backgroundColor)
+
+                !endif
+            !endif
         !endif
-
     !endif
-
 !endprocedure
 
+
 !procedure Write_Style_Series_All($mode="")
-
     !$i = 1
-
     !while ($i <= $COLOR_SERIES_COUNT)
         Write_Style_Series($i, $mode)
         !$i = $i + 1
     !endwhile
-
 !endprocedure
 

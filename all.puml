@@ -1,12 +1,12 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-31 02:17:14 EST
-' Build Commit Hash: b3ac0940ee4f73dce9720720036726df16420ddc
-' Build Commit Comment: presets v6
+' Generated on: 2026-12-31 02:28:54 EST
+' Build Commit Hash: 9743e755552c2cb07a9197d758aac91357448e0e
+' Build Commit Comment: presets v7
 ' ========================================================
-!global $MBpumlVersion = "2026-12-31 02:17:14 EST"
-!global $MBpumlCommit = "presets v6"
+!global $MBpumlVersion = "2026-12-31 02:28:54 EST"
+!global $MBpumlCommit = "presets v7"
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
 !endprocedure
@@ -1436,16 +1436,21 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
             !if (%variable_exists($variableName) == %false())
                 !if ($mode != "")
                     !$variableName = "$COLOR_SERIES" + $index
-                    !if (%variable_exists($variableName) == %false())
-                        Trigger_Assert("Missing series colour variable: " + $variableName)
-                    !endif
-                !endif 
+                !endif
             !endif
-            !$backgroundColor = %get_variable_value($variableName)
-            !$selectorNameB = "." + $selectorName, $backgroundColor
-            !$selectorNameF = ".text-" + $selectorName, $backgroundColor
-            Write_Style_Background_AutoFont($selectorNameB)
-            Write_Style_FontColor($selectorNameF)
+            !if (%variable_exists($variableName) == %false())
+                Trigger_Assert("Missing series colour variable: " + $variableName)
+            !else
+                !$backgroundColor = %get_variable_value($variableName)
+                !if ($trim($backgroundColor) == "")
+                    Trigger_Assert("Blank series colour variable: " + $variableName)
+                !else
+                    !$selectorNameB = "." + $selectorName
+                    !$selectorNameF = ".text-" + $selectorName
+                    Write_Style_Background_AutoFont($selectorNameB, $backgroundColor)
+                    Write_Style_FontColor($selectorNameF, $backgroundColor)
+                !endif
+            !endif
         !endif
     !endif
 !endprocedure
