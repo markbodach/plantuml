@@ -1,12 +1,12 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-31 02:09:24 EST
-' Build Commit Hash: a40f831a0f61035ea65baf461166fd2d36f30c63
-' Build Commit Comment: presets v5
+' Generated on: 2026-12-31 02:17:14 EST
+' Build Commit Hash: b3ac0940ee4f73dce9720720036726df16420ddc
+' Build Commit Comment: presets v6
 ' ========================================================
-!global $MBpumlVersion = "2026-12-31 02:09:24 EST"
-!global $MBpumlCommit = "presets v5"
+!global $MBpumlVersion = "2026-12-31 02:17:14 EST"
+!global $MBpumlCommit = "presets v6"
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
 !endprocedure
@@ -1442,8 +1442,10 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
                 !endif 
             !endif
             !$backgroundColor = %get_variable_value($variableName)
-            Write_Style_Background_AutoFont("." + $selectorName, $backgroundColor)
-            Write_Style_FontColor(".text-" + $selectorName, $backgroundColor)
+            !$selectorNameB = "." + $selectorName, $backgroundColor
+            !$selectorNameF = ".text-" + $selectorName, $backgroundColor
+            Write_Style_Background_AutoFont($selectorNameB)
+            Write_Style_FontColor($selectorNameF)
         !endif
     !endif
 !endprocedure

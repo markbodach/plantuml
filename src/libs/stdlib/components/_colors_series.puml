@@ -33,8 +33,11 @@
                 !endif 
             !endif
             !$backgroundColor = %get_variable_value($variableName)
-            Write_Style_Background_AutoFont("." + $selectorName, $backgroundColor)
-            Write_Style_FontColor(".text-" + $selectorName, $backgroundColor)
+            
+            !$selectorNameB = "." + $selectorName, $backgroundColor
+            !$selectorNameF = ".text-" + $selectorName, $backgroundColor
+            Write_Style_Background_AutoFont($selectorNameB)
+            Write_Style_FontColor($selectorNameF)
 
         !endif
 
