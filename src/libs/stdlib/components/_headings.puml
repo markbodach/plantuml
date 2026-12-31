@@ -26,25 +26,7 @@
 
 
 !function $add_heading($label, $level)
-
-    !$fontSize = $resolve_variable_safe("$HEADING_" + $level + "_FONTSIZE")
-    !$font = $resolve_variable_safe( "$HEADING_" + $level + "_FONT", $HEADING_FONT )
-    !$fontStyle = $resolve_variable_safe( "$HEADING_" + $level + "_FONTSTYLE", $HEADING_FONTSTYLE )
-
-    !$label = $add_font_tag($label,  $font, $fontSize)
-    !$label = $add_font_style($label, $fontStyle)
-    
-    !return $label
-
-!endfunction
-
-!function $add_heading($label, $font, $fontSize, $fontStyle)
-
-    !$label = $add_font_tag($label,  $font, $fontSize)
-    !$label = $add_font_style($label, $fontStyle)
-
-    !return $label
-
+    !return $add_heading_index($label, $level)
 !endfunction
 
 
@@ -63,8 +45,8 @@
     !$colorVar = "$HEADING_" + $index + "_COLOR"
 
     ' Font name and style use heading defaults
-    !$font = $resolve_variable_safe($fontVar, $HEADING_FONT)
-    !$fontStyle = $resolve_variable_safe($styleVar, $HEADING_FONTSTYLE)
+    !$font = $resolve_variable_with_fallback($fontVar, $HEADING_FONT)
+    !$fontStyle = $resolve_variable_with_fallback($styleVar, $HEADING_FONTSTYLE)
 
     ' Font size and colour are mandatory
     !if (%variable_exists($sizeVar) == %false())
