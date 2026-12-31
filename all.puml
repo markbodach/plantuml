@@ -1,12 +1,12 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-31 02:28:54 EST
-' Build Commit Hash: 9743e755552c2cb07a9197d758aac91357448e0e
-' Build Commit Comment: presets v7
+' Generated on: 2026-12-31 02:37:39 EST
+' Build Commit Hash: cd1e4189bc740824cb4417f2efc306b418c8c7d4
+' Build Commit Comment: presets v9
 ' ========================================================
-!global $MBpumlVersion = "2026-12-31 02:28:54 EST"
-!global $MBpumlCommit = "presets v7"
+!global $MBpumlVersion = "2026-12-31 02:37:39 EST"
+!global $MBpumlCommit = "presets v9"
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
 !endprocedure
@@ -847,6 +847,16 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
         !return ""
     !endif
     !$value = %get_variable_value($variable_name)
+    !return $value
+!endfunction
+!function $resolve_variable_with_fallback($variableName, $fallback="")
+    !if (%variable_exists($variableName) == %false())
+        !return $fallback
+    !endif
+    !$value = %get_variable_value($variableName)
+    !if ($trim($value) == "")
+        !return $fallback
+    !endif
     !return $value
 !endfunction
 !function $first_defined( $value0=$UNSET, $value1=$UNSET, $value2=$UNSET, $value3=$UNSET, $value4=$UNSET, $value5=$UNSET, $value6=$UNSET, $value7=$UNSET )

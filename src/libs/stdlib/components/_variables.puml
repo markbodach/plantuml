@@ -109,6 +109,23 @@
 !endfunction
 
 
+!function $resolve_variable_with_fallback($variableName, $fallback="")
+
+    ' Return fallback when variable is undefined
+    !if (%variable_exists($variableName) == %false())
+        !return $fallback
+    !endif
+
+    !$value = %get_variable_value($variableName)
+
+    ' Return fallback when variable is blank
+    !if ($trim($value) == "")
+        !return $fallback
+    !endif
+
+    !return $value
+
+!endfunction
 
 
 '=========================================================

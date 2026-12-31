@@ -1,7 +1,7 @@
 ' ========================================================
 ' Bundle Documentation
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-31 02:28:54 EST
+' Generated on: 2026-12-31 02:37:39 EST
 ' ========================================================
 
 ' ========================================================
@@ -978,6 +978,8 @@
 '   COLOR_PRIMARY
 '   $COLOR_PRIMARY
 '
+    ' Return fallback when variable is undefined
+    ' Return fallback when variable is blank
 '=========================================================
 ' First Defined Value
 '
