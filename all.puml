@@ -1,12 +1,12 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2027-01-02 08:18:48 EST
-' Build Commit Hash: 6abec1b2b7f737402a97f990764265d1d01af609
-' Build Commit Comment: presets v14
+' Generated on: 2027-01-02 08:35:42 EST
+' Build Commit Hash: b9535196c402c4f57e232e8915d5a50b91100d49
+' Build Commit Comment: presets v15
 ' ========================================================
-!global $MBpumlVersion = "2027-01-02 08:18:48 EST"
-!global $MBpumlCommit = "presets v14"
+!global $MBpumlVersion = "2027-01-02 08:35:42 EST"
+!global $MBpumlCommit = "presets v15"
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
 !endprocedure
@@ -1720,10 +1720,17 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
         Trigger_Assert( "Variable reference could not be resolved. token=[" + $tokenOrColor + "] context=[" + $contextColor + "] (f:resolve_style_color)")
     !endif
   !endif
-  !if ($is_literal_color($tokenOrColor))
-    Trigger_Breakpoint( "STYLE_COLOR_LITERAL", "token=[" + $tokenOrColor + "]" )
-    !return %upper($tokenOrColor)
-  !endif
+    !if ($variable_exists_safe($tokenOrColor))
+        !$resolvedColor = $resolve_variable($tokenOrColor, %true(), "f:resolve_style_color.explicit_variable")
+        !if (%upper($resolvedColor) == %upper($tokenOrColor))
+            Trigger_Assert("Recursive colour variable reference: " + $tokenOrColor)
+            !return ""
+        !endif
+        !if ($is_literal_color($resolvedColor))
+            !return %upper($resolvedColor)
+        !endif
+        !return $resolve_style_color($resolvedColor)
+    !endif
   !if ($token == "AUTO")
     Assert_Blank( $contextColor, "AUTO requires a context color (f:resolve_style_color)" )
     !return $get_auto_text_color($contextColor)

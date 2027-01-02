@@ -1,7 +1,7 @@
 ' ========================================================
 ' Bundle Documentation
 ' Bundle Name: Core Framework
-' Generated on: 2027-01-02 08:18:48 EST
+' Generated on: 2027-01-02 08:35:42 EST
 ' ========================================================
 
 ' ========================================================
@@ -1772,9 +1772,12 @@
         ' Prevent infinite recursion
         '------------------------------------------
         'PRESERVE THE CONTEXT !return $resolve_style_color($resolved)
-  '
-  ' Literal color
-  '
+  ' ------------------------------------------------------------
+    ' Resolve existing named colour variables before semantic suffixes
+    ' ------------------------------------------------------------
+        ' Detect immediate circular references
+        ' A resolved hexadecimal colour is already a final value
+        ' Resolve symbolic values through the existing resolver
   '
   ' AUTO
   '

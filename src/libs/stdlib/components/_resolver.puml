@@ -83,14 +83,30 @@
 
   !endif
 
-  
-  '
-  ' Literal color
-  '
-  !if ($is_literal_color($tokenOrColor))
-    Trigger_Breakpoint( "STYLE_COLOR_LITERAL", "token=[" + $tokenOrColor + "]" )
-    !return %upper($tokenOrColor)
-  !endif
+  ' ------------------------------------------------------------
+    ' Resolve existing named colour variables before semantic suffixes
+    ' ------------------------------------------------------------
+
+    !if ($variable_exists_safe($tokenOrColor))
+
+        !$resolvedColor = $resolve_variable($tokenOrColor, %true(), "f:resolve_style_color.explicit_variable")
+
+        ' Detect immediate circular references
+        !if (%upper($resolvedColor) == %upper($tokenOrColor))
+            Trigger_Assert("Recursive colour variable reference: " + $tokenOrColor)
+            !return ""
+        !endif
+
+        ' A resolved hexadecimal colour is already a final value
+        !if ($is_literal_color($resolvedColor))
+            !return %upper($resolvedColor)
+        !endif
+
+        ' Resolve symbolic values through the existing resolver
+        !return $resolve_style_color($resolvedColor)
+
+    !endif
+
 
 
 
