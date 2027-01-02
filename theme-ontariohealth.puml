@@ -1,12 +1,12 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Theme: ontariohealth
-' Generated on: 2027-01-02 06:40:34 EST
-' Build Commit Hash: 9dd1fa8e4ed70ca22f658b43ae17400ca3d3b13b
-' Build Commit Comment: presets v12
+' Generated on: 2027-01-02 08:01:29 EST
+' Build Commit Hash: 0b585082cdfc3fd2f144beabd61f58bddf5d0725
+' Build Commit Comment: presets v13
 ' ========================================================
-!global $MBpumlVersion = "2027-01-02 06:40:34 EST"
-!global $MBpumlCommit = "presets v12"
+!global $MBpumlVersion = "2027-01-02 08:01:29 EST"
+!global $MBpumlCommit = "presets v13"
 !global $OH_THEME_NAME = "OntarioHealth"
 !global $COLOR_OH_LABEL ?= "#4D4D4D"
 !global $COLOR_OH_PLACEHOLDER ?= "#737373"
@@ -125,20 +125,20 @@
 !global $COLOR_OH_BACKGROUND_TITLE ?= "PRIMARY_DARK"
 !global $COLOR_OH_FONT_TITLE ?= "AUTO"
 !global $COLOR_OH_LINE_TITLE ?= "CURRENT" 
-!function $h1($label, $underlineColor = "COLOR_OH_ACCENT_YELLOW")
-    !return $add_heading_index($label, 1) + $heading_underline($underlineColor)
+!function $h1($label, $underlineColor = "COLOR_OH_ACCENT_YELLOW", $fontColor="COLOR_OH_TEXT")
+    !return $add_heading_index($label, 1, $fontColor) + $heading_underline($underlineColor)
 !endfunction
-!function $h2($label, $underlineColor = "COLOR_OH_ACCENT_TEAL")
-    !return $add_heading_index($label, 2) + $heading_underline($underlineColor)
+!function $h2($label, $underlineColor = "COLOR_OH_ACCENT_TEAL", $fontColor="COLOR_OH_TEXT")
+    !return $add_heading_index($label, 2, $fontColor) + $heading_underline($underlineColor)
 !endfunction
-!function $h3($label, $underlineColor = "COLOR_OH_ACCENT_TEAL")
-    !return $add_heading_index($label, 3) + $heading_underline($underlineColor)
+!function $h3($label, $underlineColor = "COLOR_OH_ACCENT_TEAL", $fontColor="COLOR_OH_TEXT")
+    !return $add_heading_index($label, 3, $fontColor) + $heading_underline($underlineColor)
 !endfunction
-!function $h4($label, $underlineColor = "COLOR_OH_ACCENT_GREEN")
-    !return $add_heading_index($label, 4) + $heading_underline($underlineColor)
+!function $h4($label, $underlineColor = "COLOR_OH_ACCENT_GREEN", $fontColor="COLOR_OH_TEXT")
+    !return $add_heading_index($label, 4, $fontColor) + $heading_underline($underlineColor)
 !endfunction
-!function $h5($label, $underlineColor = "COLOR_OH_ACCENT_BLUE_DARK")
-    !return $add_heading_index($label, 5) + $heading_underline($underlineColor)
+!function $h5($label, $underlineColor = "COLOR_OH_ACCENT_BLUE_DARK", $fontColor="COLOR_OH_TEXT")
+    !return $add_heading_index($label, 5, $fontColor) + $heading_underline($underlineColor)
 !endfunction
 !function $h6($label, $underlineColor = "COLOR_OH_ACCENT_BLUE_DARK")
     !return $add_heading_index($label, 6) + $heading_underline($underlineColor)

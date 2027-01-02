@@ -17,7 +17,7 @@ Generated theme distribution bundles.
     └── _legend.puml
     └── _title.puml
   └── components/index.puml
-    └── _title.puml
+    └── _heading.puml
     └── _patterns.puml
     └── _sbbs.puml
   └── theme/index.puml

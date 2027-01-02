@@ -1,7 +1,7 @@
 ========================================================
 Bundle Documentation
 Bundle Name: Core Framework
-Generated on: 2027-01-02 06:40:34 EST
+Generated on: 2027-01-02 08:01:29 EST
 ========================================================
 
 ========================================================
@@ -1924,12 +1924,40 @@ FILE: /c/dev/plantuml/src/libs/stdlib/components/_new_page.puml
 FILE: /c/dev/plantuml/src/libs/stdlib/components/_headings.puml
 ========================================================
 
-    ' Validate heading index
-    ' Resolve heading configuration
-    ' Font name and style use heading defaults
-    ' Font size and colour are mandatory
-    ' Apply heading typography
-    ' Apply configured heading colour
+    ' ------------------------------------------------------------
+    ' VALIDATE HEADING INDEX
+    ' ------------------------------------------------------------
+    ' ------------------------------------------------------------
+    ' CONSTRUCT HEADING CONFIGURATION VARIABLE NAMES
+    ' ------------------------------------------------------------
+    ' ------------------------------------------------------------
+    ' RESOLVE FONT
+    ' Priority: custom > heading-specific > global fallback
+    ' ------------------------------------------------------------
+    ' ------------------------------------------------------------
+    ' RESOLVE FONT STYLE
+    ' Priority: custom > heading-specific > global fallback
+    ' ------------------------------------------------------------
+    ' ------------------------------------------------------------
+    ' RESOLVE FONT SIZE
+    ' Priority: custom > heading-specific
+    ' No global fallback
+    ' ------------------------------------------------------------
+        ' ------------------------------------------------------------
+    ' RESOLVE FONT COLOR
+    ' Priority: custom > heading-specific
+    ' No global fallback
+    ' ------------------------------------------------------------
+        ' Explicit override bypasses heading configuration
+        ' Heading-specific colour is mandatory
+    ' Validate selected colour
+    ' ------------------------------------------------------------
+    ' VALIDATE RESOLVED SETTINGS
+    ' ------------------------------------------------------------
+    ' ------------------------------------------------------------
+    ' APPLY RESOLVED TYPOGRAPHY
+    ' ------------------------------------------------------------
+    ' Apply resolved heading colour
 Themes may overload these functions
     ' Validate heading index
         ' Construct heading configuration variable names

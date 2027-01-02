@@ -1,12 +1,12 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2027-01-02 06:40:34 EST
-' Build Commit Hash: 9dd1fa8e4ed70ca22f658b43ae17400ca3d3b13b
-' Build Commit Comment: presets v12
+' Generated on: 2027-01-02 08:01:29 EST
+' Build Commit Hash: 0b585082cdfc3fd2f144beabd61f58bddf5d0725
+' Build Commit Comment: presets v13
 ' ========================================================
-!global $MBpumlVersion = "2027-01-02 06:40:34 EST"
-!global $MBpumlCommit = "presets v12"
+!global $MBpumlVersion = "2027-01-02 08:01:29 EST"
+!global $MBpumlCommit = "presets v13"
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
 !endprocedure
@@ -1950,27 +1950,67 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !function $add_heading($label, $level)
     !return $add_heading_index($label, $level)
 !endfunction
-!function $add_heading_index($label, $index)
+!function $add_heading_index($label, $index, $customColor=$UNSET, $customSize=$UNSET, $customStyle=$UNSET, $customFont=$UNSET)
     !if (($index < 1) || ($index > $HEADING_COUNT))
         Trigger_Assert("Invalid heading index: " + $index)
         !return $label
     !endif
-    !$fontVar = "$HEADING_" + $index + "_FONT"
-    !$sizeVar = "$HEADING_" + $index + "_FONTSIZE"
+    !$fontVar  = "$HEADING_" + $index + "_FONT"
+    !$sizeVar  = "$HEADING_" + $index + "_FONTSIZE"
     !$styleVar = "$HEADING_" + $index + "_FONTSTYLE"
     !$colorVar = "$HEADING_" + $index + "_COLOR"
-    !$font = $resolve_variable_with_fallback($fontVar, $HEADING_FONT)
-    !$fontStyle = $resolve_variable_with_fallback($styleVar, $HEADING_FONTSTYLE)
-    !if (%variable_exists($sizeVar) == %false())
-        Trigger_Assert("Missing heading font size variable: " + $sizeVar)
+    !if ($customFont != $UNSET)
+        !$font = $customFont
+    !else
+        !$font = $resolve_variable_with_fallback($fontVar, $HEADING_FONT)
+    !endif
+    !if ($customStyle != $UNSET)
+        !$fontStyle = $customStyle
+    !else
+        !$fontStyle = $resolve_variable_with_fallback($styleVar, $HEADING_FONTSTYLE)
+    !endif
+    !if ($customSize != $UNSET)
+        !$fontSize = $customSize
+    !else
+        !if (%variable_exists($sizeVar) == %false())
+            Trigger_Assert("Missing heading font size variable: " + $sizeVar)
+            !return $label
+        !endif
+        !$fontSize = %get_variable_value($sizeVar)
+    !endif
+    !if ($customColor != $UNSET)
+        !$fontColor = $customColor
+    !else
+        !if (%variable_exists($colorVar) == %false())
+            Trigger_Assert("Missing heading colour variable: " + $colorVar)
+            !return $label
+        !endif
+        !$fontColor = %get_variable_value($colorVar)
+    !endif
+    !if ($trim($fontColor) == "")
+        Trigger_Assert("Heading colour cannot be blank. Index=[" + $index + "]")
         !return $label
     !endif
-    !if (%variable_exists($colorVar) == %false())
-        Trigger_Assert("Missing heading colour variable: " + $colorVar)
+    !if ($trim($font) == "")
+        Trigger_Assert("Heading font cannot be blank. Index=[" + $index + "]")
         !return $label
     !endif
-    !$fontSize = %get_variable_value($sizeVar)
-    !$fontColor = %get_variable_value($colorVar)
+    !if ($trim($fontStyle) == "")
+        Trigger_Assert("Heading font style cannot be blank. Index=[" + $index + "]")
+        !return $label
+    !endif
+    !if ($trim($fontSize) == "")
+        Trigger_Assert("Heading font size cannot be blank. Index=[" + $index + "]")
+        !return $label
+    !endif
+    !if ($fontSize <= 0)
+        Trigger_Assert("Heading font size must be positive. Index=[" + $index + "]")
+        !return $label
+    !endif
+    !if ($trim($fontColor) == "")
+        Trigger_Assert("Heading font colour cannot be blank. Index=[" + $index + "]")
+        !return $label
+    !endif
     !$label = $format_heading($label, $font, $fontSize, $fontStyle)
     !$label = $add_color_tag($label, $fontColor)
     !return $label

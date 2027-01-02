@@ -38,48 +38,133 @@
     !return $add_heading_index($label, $level)
 !endfunction
 
+!function $add_heading_index($label, $index, $customColor=$UNSET, $customSize=$UNSET, $customStyle=$UNSET, $customFont=$UNSET)
 
-!function $add_heading_index($label, $index)
-
-    ' Validate heading index
+    ' ------------------------------------------------------------
+    ' VALIDATE HEADING INDEX
+    ' ------------------------------------------------------------
     !if (($index < 1) || ($index > $HEADING_COUNT))
         Trigger_Assert("Invalid heading index: " + $index)
         !return $label
     !endif
 
-    ' Resolve heading configuration
-    !$fontVar = "$HEADING_" + $index + "_FONT"
-    !$sizeVar = "$HEADING_" + $index + "_FONTSIZE"
+    ' ------------------------------------------------------------
+    ' CONSTRUCT HEADING CONFIGURATION VARIABLE NAMES
+    ' ------------------------------------------------------------
+
+    !$fontVar  = "$HEADING_" + $index + "_FONT"
+    !$sizeVar  = "$HEADING_" + $index + "_FONTSIZE"
     !$styleVar = "$HEADING_" + $index + "_FONTSTYLE"
     !$colorVar = "$HEADING_" + $index + "_COLOR"
 
-    ' Font name and style use heading defaults
-    !$font = $resolve_variable_with_fallback($fontVar, $HEADING_FONT)
-    !$fontStyle = $resolve_variable_with_fallback($styleVar, $HEADING_FONTSTYLE)
 
-    ' Font size and colour are mandatory
-    !if (%variable_exists($sizeVar) == %false())
-        Trigger_Assert("Missing heading font size variable: " + $sizeVar)
+    ' ------------------------------------------------------------
+    ' RESOLVE FONT
+    ' Priority: custom > heading-specific > global fallback
+    ' ------------------------------------------------------------
+    !if ($customFont != $UNSET)
+        !$font = $customFont
+    !else
+        !$font = $resolve_variable_with_fallback($fontVar, $HEADING_FONT)
+    !endif
+
+
+    ' ------------------------------------------------------------
+    ' RESOLVE FONT STYLE
+    ' Priority: custom > heading-specific > global fallback
+    ' ------------------------------------------------------------
+
+    !if ($customStyle != $UNSET)
+        !$fontStyle = $customStyle
+    !else
+        !$fontStyle = $resolve_variable_with_fallback($styleVar, $HEADING_FONTSTYLE)
+    !endif
+
+
+    ' ------------------------------------------------------------
+    ' RESOLVE FONT SIZE
+    ' Priority: custom > heading-specific
+    ' No global fallback
+    ' ------------------------------------------------------------
+    !if ($customSize != $UNSET)
+        !$fontSize = $customSize
+    !else
+        !if (%variable_exists($sizeVar) == %false())
+            Trigger_Assert("Missing heading font size variable: " + $sizeVar)
+            !return $label
+        !endif
+        !$fontSize = %get_variable_value($sizeVar)
+    !endif
+
+
+        ' ------------------------------------------------------------
+    ' RESOLVE FONT COLOR
+    ' Priority: custom > heading-specific
+    ' No global fallback
+    ' ------------------------------------------------------------
+
+    !if ($customColor != $UNSET)
+        ' Explicit override bypasses heading configuration
+        !$fontColor = $customColor
+    !else
+
+        ' Heading-specific colour is mandatory
+        !if (%variable_exists($colorVar) == %false())
+            Trigger_Assert("Missing heading colour variable: " + $colorVar)
+            !return $label
+        !endif
+        !$fontColor = %get_variable_value($colorVar)
+    !endif
+
+    ' Validate selected colour
+    !if ($trim($fontColor) == "")
+        Trigger_Assert("Heading colour cannot be blank. Index=[" + $index + "]")
         !return $label
     !endif
 
-    !if (%variable_exists($colorVar) == %false())
-        Trigger_Assert("Missing heading colour variable: " + $colorVar)
+    ' ------------------------------------------------------------
+    ' VALIDATE RESOLVED SETTINGS
+    ' ------------------------------------------------------------
+    !if ($trim($font) == "")
+
+        Trigger_Assert("Heading font cannot be blank. Index=[" + $index + "]")
+        !return $label
+
+    !endif
+
+    !if ($trim($fontStyle) == "")
+        Trigger_Assert("Heading font style cannot be blank. Index=[" + $index + "]")
         !return $label
     !endif
 
-    !$fontSize = %get_variable_value($sizeVar)
-    !$fontColor = %get_variable_value($colorVar)
+    !if ($trim($fontSize) == "")
+        Trigger_Assert("Heading font size cannot be blank. Index=[" + $index + "]")
+        !return $label
+    !endif
 
-    ' Apply heading typography
+    !if ($fontSize <= 0)
+        Trigger_Assert("Heading font size must be positive. Index=[" + $index + "]")
+        !return $label
+    !endif
+
+    !if ($trim($fontColor) == "")
+        Trigger_Assert("Heading font colour cannot be blank. Index=[" + $index + "]")
+        !return $label
+
+    !endif
+
+    ' ------------------------------------------------------------
+    ' APPLY RESOLVED TYPOGRAPHY
+    ' ------------------------------------------------------------
     !$label = $format_heading($label, $font, $fontSize, $fontStyle)
 
-    ' Apply configured heading colour
+    ' Apply resolved heading colour
     !$label = $add_color_tag($label, $fontColor)
 
     !return $label
 
 !endfunction
+
 
 'Themes may overload these functions
 !function $h1($label)
