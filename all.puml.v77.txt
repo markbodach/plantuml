@@ -1925,7 +1925,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !endprocedure
 !function $heading_underline($color, $length = 6, $size = 10, $character = "▄", $gapSize = 3, $preNL = %true(), $postNL = %true() )
     !if ($length == 0)
-        !return = ""
+        !return ""
     !endif
     !$underline = $repeat($character, $length)
     !$underline = $add_color_tag($underline, $color)

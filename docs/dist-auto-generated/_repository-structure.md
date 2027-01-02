@@ -1,6 +1,6 @@
 ## 📦 Bundled Repository Tree
 
-This tree maps out exactly how the source code files were evaluated and sequenced into the final `all.puml` production asset.
+This tree maps out how source files were evaluated and sequenced into `all.puml`.
 
 ```text
 /c/dev/plantuml/src/all.puml (Root Master)

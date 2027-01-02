@@ -1,12 +1,16 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2027-01-02 09:25:31 EST
-' Build Commit Hash: e7a1f758a2df145bea0d74547e794090e090afd5
-' Build Commit Comment: presets v17
+' Bundle Identifier: ALL
+' Generated on: 2027-01-02 12:52:33 EST
+' Build Commit Hash: ef6ed733da8abd5f2290b86be1b0f35d2b465c25
 ' ========================================================
-!global $MBpumlVersion = "2027-01-02 09:25:31 EST"
-!global $MBpumlCommit = "presets v17"
+!global $MB_ALL_VERSION = "2027-01-02 12:52:33 EST"
+!global $MB_ALL_COMMIT = "ef6ed733da8abd5f2290b86be1b0f35d2b465c25"
+!global $MB_ALL_COMMIT_MESSAGE = "presets v18"
+!global $MB_ALL_BUILD_ID = "20270102T175233Z"
+!global $MBpumlVersion = "2027-01-02 12:52:33 EST"
+!global $MBpumlCommit = "presets v18"
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
 !endprocedure
@@ -1936,7 +1940,7 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
 !endprocedure
 !function $heading_underline($color, $length = 6, $size = 10, $character = "▄", $gapSize = 3, $preNL = %true(), $postNL = %true() )
     !if ($length == 0)
-        !return = ""
+        !return ""
     !endif
     !$underline = $repeat($character, $length)
     !$underline = $add_color_tag($underline, $color)

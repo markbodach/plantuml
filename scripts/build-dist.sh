@@ -1,108 +1,68 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# =========================================================
-# Below is a complete refactor of your build script that:
-# 
-# Builds the core framework bundle (all.puml)
-# Builds a separate bundle for every theme found under themes/*
-# Produces:
-# all.puml
-# theme-{theme}.puml
-# Generates repository trees for the core build and each theme build
-# Reuses the same compilation logic for all bundles
-# Keeps your variable and skinparam extraction logic for the core framework bundle only (you could later extend this to themes if desired)
-# =========================================================
+# Build all.puml and theme-*.puml, plus generated documentation.
+# All bundles in one run share a build ID; each has unique metadata globals.
 
 # =========================================================
 # Configuration
 # =========================================================
-
-
-
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
-
-
 CORE_ENTRY="${REPO_ROOT}/src/all.puml"
 THEMES_DIR="${REPO_ROOT}/src/themes"
 
-
-DIST_DIR=""
-OUTPUT_FILE="${DIST_DIR}all.puml"
+# Preserve the existing default: write bundles to the invocation directory.
+# Override DIST_DIR to specify a deployment directory explicitly.
+DIST_DIR="${DIST_DIR:-.}"
+mkdir -p "$DIST_DIR"
+DIST_DIR="$(cd "$DIST_DIR" && pwd)"
+OUTPUT_FILE="${DIST_DIR}/all.puml"
 
 DOC_DIR="${REPO_ROOT}/docs/dist-auto-generated"
-
 DIST_README="${DOC_DIR}/_dist-metadata.md"
 DIST_TREE="${DOC_DIR}/_repository-structure.md"
 DIST_DEFAULTVARS="${DOC_DIR}/_default-variables.md"
 DIST_SKINPARAMS="${DOC_DIR}/_skin-params.md"
-
-# =========================================================
-# Setup
-# =========================================================
-
-if [[ -n "${DIST_DIR:-}" ]]; then
-    mkdir -p "$DIST_DIR"
-fi
-
+THEME_TREE_DOC="${DOC_DIR}/_themes.md"
 mkdir -p "$DOC_DIR"
 
-LAST_COMMIT=$(git rev-parse HEAD)
-LAST_COMMIT_MESSAGE=$(git log -1 --pretty=%B)
-
-BUILD_TIMESTAMP=$(date '+%Y-%m-%d %H:%M:%S %Z')
-
+LAST_COMMIT="$(git -C "$REPO_ROOT" rev-parse HEAD)"
+LAST_COMMIT_MESSAGE="$(git -C "$REPO_ROOT" log -1 --pretty=%B)"
+BUILD_TIMESTAMP="$(date '+%Y-%m-%d %H:%M:%S %Z')"
+BUILD_ID="$(date -u '+%Y%m%dT%H%M%SZ')"
 
 # =========================================================
 # Utilities
 # =========================================================
+bundle_identifier() {
+    local bundle_type="$1" bundle_name="$2" normalized
+    if [[ "$bundle_type" == "core" ]]; then
+        printf 'ALL'
+        return
+    fi
+    [[ "$bundle_type" == "theme" ]] || { echo "Unknown bundle type: $bundle_type" >&2; return 1; }
+    normalized="$(printf '%s' "$bundle_name" | tr '[:lower:]' '[:upper:]' | sed -E 's/[^A-Z0-9]+/_/g; s/^_+//; s/_+$//')"
+    [[ -n "$normalized" ]] || { echo "Invalid theme identifier: $bundle_name" >&2; return 1; }
+    printf 'THEME_%s' "$normalized"
+}
+
+# PlantUML assignments must remain on one source line.
+# Remove literal newlines and normalize quotes for compatibility with PlantUML.
+escape_plantuml_string() {
+    local value="$1"
+    value="${value//$'\r'/ }"
+    value="${value//$'\n'/ }"
+    value="${value//\\/\\\\}"
+    value="${value//\"/\\\"}"
+    printf '%s' "$value"
+}
 
 collapse_blank_lines() {
-
     local file="$1"
-
-    awk '
-    NF {
-        blank=0
-        print
-        next
-    }
-
-    !blank {
-        print
-        blank=1
-    }
-    ' "$file" > "${file}.tmp"
-
+    awk 'NF { blank=0; print; next } !blank { print; blank=1 }' "$file" > "${file}.tmp"
     mv "${file}.tmp" "$file"
 }
-
-remove_blank_lines() {
-
-    local file="$1"
-
-    grep -v '^[[:space:]]*$' "$file" > "${file}.tmp"
-
-    mv "${file}.tmp" "$file"
-}
-
-convert_readme_to_md() {
-
-    local input_file="$1"
-    local output_file="$2"
-
-    sed \
-    -e "s/^'[ ]\{0,\}//" \
-    -e "s/^'//" \
-    "$input_file" \
-    > "$output_file"
-
-}
-
-# =========================================================
-# Generic Bundle Compiler
-# =========================================================
 
 compact_bundle() {
     local file="$1"
@@ -110,155 +70,104 @@ compact_bundle() {
     mv "${file}.tmp" "$file"
 }
 
-compile_bundle() {
-
-    local entry_file="$1"
-    local output_file="$2"
-    local tree_file="$3"
-    local bundle_name="$4"
-
-    local readme_file
-    local markdown_file
-
-    readme_file="${output_file%.puml}.readme.puml"
-    markdown_file="${output_file%.puml}.md"
-
-    # -----------------------------------------------------
-    # Code Bundle
-    # -----------------------------------------------------
-
-    echo "' ========================================================" > "$output_file"
-    echo "' Combined PlantUML Library Bundle" >> "$output_file"
-    echo "' Bundle Name: $bundle_name" >> "$output_file"
-    echo "' Generated on: $BUILD_TIMESTAMP" >> "$output_file"
-    echo "' Build Commit Hash: $LAST_COMMIT" >> "$output_file"
-    echo "' Build Commit Comment: $LAST_COMMIT_MESSAGE" >> "$output_file"
-    echo "' ========================================================" >> "$output_file"
-    echo "!global \$MBpumlVersion = \"$BUILD_TIMESTAMP\"" >> "$output_file"
-    echo "!global \$MBpumlCommit = \"$LAST_COMMIT_MESSAGE\""  >> "$output_file"
-    echo "" >> "$output_file"
-
-    # -----------------------------------------------------
-    # Documentation Bundle
-    # -----------------------------------------------------
-
-    echo "' ========================================================" > "$readme_file"
-    echo "' Bundle Documentation" >> "$readme_file"
-    echo "' Bundle Name: $bundle_name" >> "$readme_file"
-    echo "' Generated on: $BUILD_TIMESTAMP" >> "$readme_file"
-    echo "' ========================================================" >> "$readme_file"
-    echo "" >> "$readme_file"
-
-    echo "$entry_file (Root Master)" > "$tree_file"
-
-    compile_file \
-        "$entry_file" \
-        1 \
-        "$output_file" \
-        "$readme_file" \
-        "$tree_file"
-
-
-    compact_bundle "$output_file"
-    collapse_blank_lines "$readme_file"
-
-    convert_readme_to_md \
-        "$readme_file" \
-        "$markdown_file"
-
-
-    echo "└── Successfully compiled '$bundle_name'"
+convert_readme_to_md() {
+    local input_file="$1" output_file="$2"
+    sed -e "s/^'[ ]\{0,\}//" -e "s/^'//" "$input_file" > "$output_file"
 }
 
-
 # =========================================================
-# Recursive Compiler
+# Recursive compiler
 # =========================================================
 compile_file() {
+    local target_file="$1" depth="$2" output_file="$3" readme_file="$4" tree_file="$5"
+    local current_dir line relative_include full_path indent i
 
-    local target_file="$1"
-    local depth="$2"
-    local output_file="$3"
-    local readme_file="$4"
-    local tree_file="$5"
-
-    local current_dir
-    current_dir=$(dirname "$target_file")
-
+    [[ -f "$target_file" ]] || { echo "Missing include: $target_file" >&2; return 1; }
+    current_dir="$(dirname "$target_file")"
     echo "└──[ + $target_file"
-
-    if [[ ! -f "$target_file" ]]; then
-        echo "└──| X Warning: File not found -> $target_file" >&2
-        return
-    fi
-
-    # -----------------------------------------------------
-    # File Header In Documentation
-    # -----------------------------------------------------
-
-    echo "' ========================================================" >> "$readme_file"
-    echo "' FILE: $target_file" >> "$readme_file"
-    echo "' ========================================================" >> "$readme_file"
-    echo "" >> "$readme_file"
+    {
+        printf "' ========================================================\n"
+        printf "' FILE: %s\n" "$target_file"
+        printf "' ========================================================\n\n"
+    } >> "$readme_file"
 
     while IFS= read -r line || [[ -n "$line" ]]; do
-
         if [[ "$line" =~ ^[[:space:]]*\!include[[:space:]]+([^[:space:]]+) ]]; then
-
-            local relative_include="${BASH_REMATCH[1]}"
-            local full_path="$current_dir/$relative_include"
-
-            local indent=""
-            for ((i=0; i<depth; i++)); do
-                indent+="  "
-            done
-
-            echo "${indent}└── $relative_include" >> "$tree_file"
-
-            compile_file \
-                "$full_path" \
-                $((depth + 1)) \
-                "$output_file" \
-                "$readme_file" \
-                "$tree_file"
-
+            relative_include="${BASH_REMATCH[1]}"
+            full_path="${current_dir}/${relative_include}"
+            indent=""
+            for ((i=0; i<depth; i++)); do indent+="  "; done
+            printf '%s└── %s\n' "$indent" "$relative_include" >> "$tree_file"
+            compile_file "$full_path" "$((depth + 1))" "$output_file" "$readme_file" "$tree_file"
         elif [[ "$line" =~ ^[[:space:]]*\' ]]; then
-
-            # Documentation only
-            echo "$line" >> "$readme_file"
-
-        elif [[ ! "$line" =~ ^@startuml ]] && \
-             [[ ! "$line" =~ ^@enduml ]]; then
-
-            # Executable code only
-            echo "$line" >> "$output_file"
-
+            printf '%s\n' "$line" >> "$readme_file"
+        elif [[ ! "$line" =~ ^[[:space:]]*@startuml ]] && [[ ! "$line" =~ ^[[:space:]]*@enduml ]]; then
+            printf '%s\n' "$line" >> "$output_file"
         fi
-
     done < "$target_file"
 }
 
 # =========================================================
-# Build Core Framework Bundle
+# Generic bundle compiler
 # =========================================================
+compile_bundle() {
+    local entry_file="$1" output_file="$2" tree_file="$3" bundle_name="$4" bundle_type="$5"
+    local bundle_id readme_file markdown_file timestamp commit message build_id
 
-CORE_TREE=$(mktemp)
+    bundle_id="$(bundle_identifier "$bundle_type" "$bundle_name")"
+    readme_file="${output_file%.puml}.readme.puml"
+    markdown_file="${output_file%.puml}.md"
+    timestamp="$(escape_plantuml_string "$BUILD_TIMESTAMP")"
+    commit="$(escape_plantuml_string "$LAST_COMMIT")"
+    message="$(escape_plantuml_string "$LAST_COMMIT_MESSAGE")"
+    build_id="$(escape_plantuml_string "$BUILD_ID")"
 
-compile_bundle \
-    "$CORE_ENTRY" \
-    "$OUTPUT_FILE" \
-    "$CORE_TREE" \
-    "Core Framework"
+    {
+        printf "' ========================================================\n"
+        printf "' Combined PlantUML Library Bundle\n"
+        printf "' Bundle Name: %s\n" "$bundle_name"
+        printf "' Bundle Identifier: %s\n" "$bundle_id"
+        printf "' Generated on: %s\n" "$BUILD_TIMESTAMP"
+        printf "' Build Commit Hash: %s\n" "$LAST_COMMIT"
+        printf "' ========================================================\n"
+        printf '!global $MB_%s_VERSION = "%s"\n' "$bundle_id" "$timestamp"
+        printf '!global $MB_%s_COMMIT = "%s"\n' "$bundle_id" "$commit"
+        printf '!global $MB_%s_COMMIT_MESSAGE = "%s"\n' "$bundle_id" "$message"
+        printf '!global $MB_%s_BUILD_ID = "%s"\n' "$bundle_id" "$build_id"
+        if [[ "$bundle_type" == "core" ]]; then
+            # Legacy globals belong ONLY to core; themes never overwrite them.
+            printf '!global $MBpumlVersion = "%s"\n' "$timestamp"
+            printf '!global $MBpumlCommit = "%s"\n' "$message"
+        fi
+        printf '\n'
+    } > "$output_file"
+
+    {
+        printf "' ========================================================\n"
+        printf "' Bundle Documentation\n"
+        printf "' Bundle Name: %s\n" "$bundle_name"
+        printf "' Generated on: %s\n" "$BUILD_TIMESTAMP"
+        printf "' ========================================================\n\n"
+    } > "$readme_file"
+    printf '%s (Root Master)\n' "$entry_file" > "$tree_file"
+    compile_file "$entry_file" 1 "$output_file" "$readme_file" "$tree_file"
+
+    compact_bundle "$output_file"
+    collapse_blank_lines "$readme_file"
+    convert_readme_to_md "$readme_file" "$markdown_file"
+    echo "└── Successfully compiled '$bundle_name' ($bundle_id)"
+}
 
 # =========================================================
-# Extract Core Variables
+# Core framework
 # =========================================================
+CORE_TREE="$(mktemp)"
+trap 'rm -f "${CORE_TREE:-}" "${theme_tree:-}"' EXIT
+compile_bundle "$CORE_ENTRY" "$OUTPUT_FILE" "$CORE_TREE" "Core Framework" "core"
 
-defaultvars=$(
-    "$SCRIPT_DIR/extract-default-variables.sh" "$OUTPUT_FILE"
-)
-
-cat << EOF > "$DIST_DEFAULTVARS"
+# Keep extraction specific to core framework only.
+defaultvars="$("${SCRIPT_DIR}/extract-default-variables.sh" "$OUTPUT_FILE")"
+cat > "$DIST_DEFAULTVARS" <<EOF
 # All Override PlantUML Variables
 
 This list is generated from the repository's puml source code.
@@ -273,18 +182,10 @@ $defaultvars
 @enduml
 \`\`\`
 EOF
-
 echo "└── Successfully parsed PlantUML default variables to '$DIST_DEFAULTVARS'"
 
-# =========================================================
-# Extract Core SkinParams
-# =========================================================
-
-skinparams=$(
-    "$SCRIPT_DIR/extract-skinparams.sh" "$OUTPUT_FILE"
-)
-
-cat << EOF > "$DIST_SKINPARAMS"
+skinparams="$("${SCRIPT_DIR}/extract-skinparams.sh" "$OUTPUT_FILE")"
+cat > "$DIST_SKINPARAMS" <<EOF
 # All Defined PlantUML skinparam Variables
 
 This list is generated from the repository's puml source code.
@@ -299,54 +200,34 @@ $skinparams
 @enduml
 \`\`\`
 EOF
-
 echo "└── Successfully parsed PlantUML skinparam variables to '$DIST_SKINPARAMS'"
 
 # =========================================================
-# Build Theme Bundles
+# Theme bundles
 # =========================================================
-
-THEME_TREE_DOC="${DOC_DIR}/_themes.md"
-
-cat << EOF > "$THEME_TREE_DOC"
+cat > "$THEME_TREE_DOC" <<EOF
 # Theme Bundles
 
 Generated theme distribution bundles.
-
 EOF
 
 if [[ -d "$THEMES_DIR" ]]; then
-
     echo ""
     echo "Building Theme Bundles"
     echo "======================"
-
     for theme_dir in "$THEMES_DIR"/*; do
-
         [[ -d "$theme_dir" ]] || continue
-
-        theme_name=$(basename "$theme_dir")
-
+        theme_name="$(basename "$theme_dir")"
         theme_entry="${theme_dir}/index.puml"
-
         if [[ ! -f "$theme_entry" ]]; then
             echo "└── Skipping '$theme_name' (no index.puml)"
             continue
         fi
-
-        theme_output="${DIST_DIR}theme-${theme_name}.puml"
-
-        theme_tree=$(mktemp)
-
-        compile_bundle \
-            "$theme_entry" \
-            "$theme_output" \
-            "$theme_tree" \
-            "Theme: ${theme_name}"
-
-        tree_content=$(cat "$theme_tree")
-
-        cat << EOF >> "$THEME_TREE_DOC"
+        theme_output="${DIST_DIR}/theme-${theme_name}.puml"
+        theme_tree="$(mktemp)"
+        compile_bundle "$theme_entry" "$theme_output" "$theme_tree" "$theme_name" "theme"
+        tree_content="$(cat "$theme_tree")"
+        cat >> "$THEME_TREE_DOC" <<EOF
 
 ---
 
@@ -355,90 +236,69 @@ if [[ -d "$THEMES_DIR" ]]; then
 \`\`\`text
 $tree_content
 \`\`\`
-
 EOF
-
         rm -f "$theme_tree"
-
+        theme_tree=""
     done
-
 fi
 
 # =========================================================
-# Core Tree Documentation
+# Repository tree and distribution metadata
 # =========================================================
-
-TREE_CONTENT=$(cat "$CORE_TREE")
-
-cat << EOF > "$DIST_TREE"
+TREE_CONTENT="$(cat "$CORE_TREE")"
+cat > "$DIST_TREE" <<EOF
 ## 📦 Bundled Repository Tree
 
-This tree maps out exactly how the source code files were evaluated and sequenced into the final \`all.puml\` production asset.
+This tree maps out how source files were evaluated and sequenced into \`all.puml\`.
 
 \`\`\`text
 $TREE_CONTENT
 \`\`\`
 EOF
 
-# =========================================================
-# Metadata
-# =========================================================
-
-cat << EOF > "$DIST_README"
+cat > "$DIST_README" <<EOF
 # Production Distribution Bundle
 
-This directory contains the production-ready distribution assets compiled via SASS-style dependency architecture.
+Generated PlantUML distribution assets from the source include tree.
 
 ## Core Bundle
 
-* Compiled Bundle: **\`all.puml\`**
+* Compiled bundle: **\`all.puml\`**
 
 ## Theme Bundles
 
-Any discovered theme repositories are compiled as:
-
-\`\`\`text
-theme-<theme-name>.puml
-\`\`\`
-
-Example:
-
-\`\`\`text
-theme-corporate.puml
-theme-panelapp.puml
-\`\`\`
+Themes are compiled to \`theme-<theme-name>.puml\`.
 
 ## Build Metadata
 
 * Generated on: **$BUILD_TIMESTAMP**
-* Build Commit Hash: **$LAST_COMMIT**
-* Build Commit Comment: **$LAST_COMMIT_MESSAGE**
+* Build ID (UTC): **$BUILD_ID**
+* Build commit hash: **$LAST_COMMIT**
+* Build commit message: **$(printf '%s' "$LAST_COMMIT_MESSAGE" | tr '\n' ' ')**
+
+Each generated bundle publishes independent PlantUML globals:
+
+* Core: \`\$MB_ALL_VERSION\`, \`\$MB_ALL_COMMIT\`, \`\$MB_ALL_COMMIT_MESSAGE\`, \`\$MB_ALL_BUILD_ID\`.
+* Theme (e.g. OntarioHealth): \`\$MB_THEME_ONTARIOHEALTH_VERSION\`, \`\$MB_THEME_ONTARIOHEALTH_COMMIT\`, \`\$MB_THEME_ONTARIOHEALTH_COMMIT_MESSAGE\`, \`\$MB_THEME_ONTARIOHEALTH_BUILD_ID\`.
+* Legacy global names \`\$MBpumlVersion\` and \`\$MBpumlCommit\` are emitted in core only.
 
 ## Usage
 
 \`\`\`plantuml
 @startuml
-
 !define MBpuml https://markbodach.github.io/plantuml
-
 !includeurl MBpuml/all.puml
-
-!includeurl MBpuml/theme-corporate.puml
-
-Register_Lib_All("Corporate")
-
+!includeurl MBpuml/theme-ontariohealth.puml
+Register_Lib_All("OntarioHealth")
 Load_Lib_All()
-
+!log CORE_BUILD=[\$MB_ALL_BUILD_ID]
+!log THEME_BUILD=[\$MB_THEME_ONTARIOHEALTH_BUILD_ID]
 @enduml
 \`\`\`
-
 EOF
 
 echo "└── Successfully generated production metadata"
 echo "└── Successfully generated repository tree"
 echo "└── Successfully generated theme bundle documentation"
-
-rm -f "$CORE_TREE"
-
 echo ""
 echo "Build Completed Successfully"

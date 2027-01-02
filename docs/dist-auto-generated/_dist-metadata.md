@@ -1,47 +1,38 @@
 # Production Distribution Bundle
 
-This directory contains the production-ready distribution assets compiled via SASS-style dependency architecture.
+Generated PlantUML distribution assets from the source include tree.
 
 ## Core Bundle
 
-* Compiled Bundle: **`all.puml`**
+* Compiled bundle: **`all.puml`**
 
 ## Theme Bundles
 
-Any discovered theme repositories are compiled as:
-
-```text
-theme-<theme-name>.puml
-```
-
-Example:
-
-```text
-theme-corporate.puml
-theme-panelapp.puml
-```
+Themes are compiled to `theme-<theme-name>.puml`.
 
 ## Build Metadata
 
-* Generated on: **2027-01-02 09:25:31 EST**
-* Build Commit Hash: **e7a1f758a2df145bea0d74547e794090e090afd5**
-* Build Commit Comment: **presets v17**
+* Generated on: **2027-01-02 12:52:33 EST**
+* Build ID (UTC): **20270102T175233Z**
+* Build commit hash: **ef6ed733da8abd5f2290b86be1b0f35d2b465c25**
+* Build commit message: **presets v18**
+
+Each generated bundle publishes independent PlantUML globals:
+
+* Core: `$MB_ALL_VERSION`, `$MB_ALL_COMMIT`, `$MB_ALL_COMMIT_MESSAGE`, `$MB_ALL_BUILD_ID`.
+* Theme (e.g. OntarioHealth): `$MB_THEME_ONTARIOHEALTH_VERSION`, `$MB_THEME_ONTARIOHEALTH_COMMIT`, `$MB_THEME_ONTARIOHEALTH_COMMIT_MESSAGE`, `$MB_THEME_ONTARIOHEALTH_BUILD_ID`.
+* Legacy global names `$MBpumlVersion` and `$MBpumlCommit` are emitted in core only.
 
 ## Usage
 
 ```plantuml
 @startuml
-
 !define MBpuml https://markbodach.github.io/plantuml
-
 !includeurl MBpuml/all.puml
-
-!includeurl MBpuml/theme-corporate.puml
-
-Register_Lib_All("Corporate")
-
+!includeurl MBpuml/theme-ontariohealth.puml
+Register_Lib_All("OntarioHealth")
 Load_Lib_All()
-
+!log CORE_BUILD=[$MB_ALL_BUILD_ID]
+!log THEME_BUILD=[$MB_THEME_ONTARIOHEALTH_BUILD_ID]
 @enduml
 ```
-

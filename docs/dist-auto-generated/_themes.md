@@ -2,7 +2,6 @@
 
 Generated theme distribution bundles.
 
-
 ---
 
 ## theme-ontariohealth.puml
@@ -17,7 +16,7 @@ Generated theme distribution bundles.
     └── _legend.puml
     └── _title.puml
   └── components/index.puml
-    └── _heading.puml
+    └── _headings.puml
     └── _patterns.puml
     └── _sbbs.puml
   └── theme/index.puml
@@ -34,4 +33,3 @@ Generated theme distribution bundles.
     └── _en.puml
     └── _fr.puml
 ```
-
