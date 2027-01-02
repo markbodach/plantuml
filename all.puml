@@ -1,12 +1,12 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2026-12-31 02:59:56 EST
-' Build Commit Hash: bdb74e8dd0118484d684faf9d795419d8098661e
-' Build Commit Comment: presets v11
+' Generated on: 2027-01-02 06:40:34 EST
+' Build Commit Hash: 9dd1fa8e4ed70ca22f658b43ae17400ca3d3b13b
+' Build Commit Comment: presets v12
 ' ========================================================
-!global $MBpumlVersion = "2026-12-31 02:59:56 EST"
-!global $MBpumlCommit = "presets v11"
+!global $MBpumlVersion = "2027-01-02 06:40:34 EST"
+!global $MBpumlCommit = "presets v12"
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
 !endprocedure
@@ -2072,12 +2072,24 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     RegionFirst(DOC_TITLE) 
     RegionLast(DOC_TITLE) 
 !endprocedure
-!unquoted procedure Title($title, $preset=$PRESET_TITLE_VARIANT, $stylingStereotypes=$PRESET_TITLE_STEREOTYPE)
+!unquoted procedure Title($title, $preset=$UNSET, $stylingStereotypes=$UNSET)
+    !if ($preset == $UNSET)
+        !$preset = $PRESET_TITLE_VARIANT
+    !endif
+    !if ($stylingStereotypes == $UNSET)
+        !$stylingStereotypes = $PRESET_TITLE_STEREOTYPE
+    !endif
     !$stereotypes = $get_title_stereotypes($preset, $stylingStereotypes)
     rectangle "$title" as DOC_TITLE $stereotypes
     TitleRel()
 !endprocedure
-!unquoted procedure TitleComposite($title, $preset=$PRESET_TITLE_COMPOSITE_VARIANT, $stylingStereotypes=$PRESET_TITLE_COMPOSITE_STEREOTYPE)
+!unquoted procedure TitleComposite($title, $preset=$UNSET, $stylingStereotypes=$UNSET)
+    !if ($preset == $UNSET)
+        !$preset = $PRESET_TITLE_COMPOSITE_VARIANT
+    !endif
+    !if ($stylingStereotypes == $UNSET)
+        !$stylingStereotypes = $PRESET_TITLE_COMPOSITE_STEREOTYPE
+    !endif
     !$stereotypes = $get_title_stereotypes($preset, $stylingStereotypes)
     rectangle "$title" as DOC_TITLE $stereotypes {
 !endprocedure
@@ -3854,6 +3866,12 @@ Inherit_If("SIZE_LINE_TITLE", "SIZE_LINE")
         Padding 1
         LineThickness 1
         RoundCorner 0
+    }
+    .title-left {
+        HorizontalAlignment left
+    }
+    .title-right {
+        HorizontalAlignment right
     }
 }
 </style>

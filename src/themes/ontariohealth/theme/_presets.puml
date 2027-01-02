@@ -4,4 +4,5 @@
     !global $PRESET_TITLE_VARIANT = "transparent"
     !global $PRESET_TITLE_COMPOSITE_VARIANT ?= "bar"
 
+    !global $PRESET_TITLE_STEREOTYPE = "title-underlined-bar title-left"
 !endprocedure

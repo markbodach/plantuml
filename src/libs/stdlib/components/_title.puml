@@ -26,17 +26,35 @@
 !endprocedure
 
 
+!unquoted procedure Title($title, $preset=$UNSET, $stylingStereotypes=$UNSET)
 
-!unquoted procedure Title($title, $preset=$PRESET_TITLE_VARIANT, $stylingStereotypes=$PRESET_TITLE_STEREOTYPE)
+    ' Resolve active theme defaults at invocation time
+    !if ($preset == $UNSET)
+        !$preset = $PRESET_TITLE_VARIANT
+    !endif
+
+    !if ($stylingStereotypes == $UNSET)
+        !$stylingStereotypes = $PRESET_TITLE_STEREOTYPE
+    !endif
     !$stereotypes = $get_title_stereotypes($preset, $stylingStereotypes)
+
     rectangle "$title" as DOC_TITLE $stereotypes
     TitleRel()
 !endprocedure
 
-!unquoted procedure TitleComposite($title, $preset=$PRESET_TITLE_COMPOSITE_VARIANT, $stylingStereotypes=$PRESET_TITLE_COMPOSITE_STEREOTYPE)
+!unquoted procedure TitleComposite($title, $preset=$UNSET, $stylingStereotypes=$UNSET)
+    ' Resolve active theme defaults at invocation time
+    !if ($preset == $UNSET)
+        !$preset = $PRESET_TITLE_COMPOSITE_VARIANT
+    !endif
+
+    !if ($stylingStereotypes == $UNSET)
+        !$stylingStereotypes = $PRESET_TITLE_COMPOSITE_STEREOTYPE
+    !endif
     !$stereotypes = $get_title_stereotypes($preset, $stylingStereotypes)
     rectangle "$title" as DOC_TITLE $stereotypes {
 !endprocedure
+
 
 
 

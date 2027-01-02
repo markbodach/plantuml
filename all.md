@@ -1,7 +1,7 @@
 ========================================================
 Bundle Documentation
 Bundle Name: Core Framework
-Generated on: 2026-12-31 02:59:56 EST
+Generated on: 2027-01-02 06:40:34 EST
 ========================================================
 
 ========================================================
@@ -1948,6 +1948,8 @@ Themes may overload these functions
 FILE: /c/dev/plantuml/src/libs/stdlib/components/_title.puml
 ========================================================
 
+    ' Resolve active theme defaults at invocation time
+    ' Resolve active theme defaults at invocation time
 ========================================================
 FILE: /c/dev/plantuml/src/libs/stdlib/components/_legend.puml
 ========================================================

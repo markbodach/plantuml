@@ -32,6 +32,12 @@
         RoundCorner 0
     }
 
+    .title-left {
+        HorizontalAlignment left
+    }
+    .title-right {
+        HorizontalAlignment right
+    }
 
 }
 </style>
