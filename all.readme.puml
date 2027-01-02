@@ -1,7 +1,7 @@
 ' ========================================================
 ' Bundle Documentation
 ' Bundle Name: Core Framework
-' Generated on: 2027-01-02 08:35:42 EST
+' Generated on: 2027-01-02 08:57:13 EST
 ' ========================================================
 
 ' ========================================================
@@ -1764,37 +1764,28 @@
 ' FILE: /c/dev/plantuml/src/libs/stdlib/components/_resolver.puml
 ' ========================================================
 
-  '!$tokenOrColorIsSpecial = $is_special_style_token($tokenOrColor)
-  '
-  ' Validation
-  '
-        '------------------------------------------
-        ' Prevent infinite recursion
-        '------------------------------------------
-        'PRESERVE THE CONTEXT !return $resolve_style_color($resolved)
-  ' ------------------------------------------------------------
-    ' Resolve existing named colour variables before semantic suffixes
+    ' Resolve context colour
+    ' Existing diagnostics
     ' ------------------------------------------------------------
-        ' Detect immediate circular references
-        ' A resolved hexadecimal colour is already a final value
-        ' Resolve symbolic values through the existing resolver
-  '
-  ' AUTO
-  '
-  '
-  ' CURRENT
-  '
-  '
-  ' DARKEN
-  '
-  '
-  ' LIGHTEN
-  '
-  '
-  ' Semantic color token
-  '
-    'Trigger_Breakpoint( "STYLE_COLOR_SEMANTIC", "token=[" + $tokenOrColor + "]" )
-    'Breakpoint_If( "STYLE_COLOR_SEMANTIC_HASH", (%strpos(%upper($tokenOrColor), "#") == 0), "token=[" + $tokenOrColor + "] context=[" + $contextColor + "]" )
+    ' 1. VALID LITERAL HEXADECIMAL COLOUR
+    ' ------------------------------------------------------------
+    ' ------------------------------------------------------------
+    ' 2. EXPLICIT VARIABLE REFERENCE
+    ' ------------------------------------------------------------
+    ' ------------------------------------------------------------
+    ' 3. EXISTING NAMED COLOUR VARIABLE
+    ' Resolve full variable names before semantic suffixes.
+    ' ------------------------------------------------------------
+    ' ------------------------------------------------------------
+    ' 4. SPECIAL COLOUR OPERATIONS
+    ' ------------------------------------------------------------
+    ' ------------------------------------------------------------
+    ' 5. SEMANTIC TEXT COLOUR
+    ' Only applies when no complete variable exists.
+    ' ------------------------------------------------------------
+    ' ------------------------------------------------------------
+    ' 6. SEMANTIC COLOUR
+    ' ------------------------------------------------------------
 '--------------------------------------------------------- 
 ' CORRUPTION DETECTION LIBRARY 
 '========================================================= 

@@ -1,12 +1,12 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2027-01-02 08:35:42 EST
-' Build Commit Hash: b9535196c402c4f57e232e8915d5a50b91100d49
-' Build Commit Comment: presets v15
+' Generated on: 2027-01-02 08:57:13 EST
+' Build Commit Hash: 9e06b06a1f5f44e845844ab91ec6c154cd47f330
+' Build Commit Comment: presets v16
 ' ========================================================
-!global $MBpumlVersion = "2027-01-02 08:35:42 EST"
-!global $MBpumlCommit = "presets v15"
+!global $MBpumlVersion = "2027-01-02 08:57:13 EST"
+!global $MBpumlCommit = "presets v16"
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
 !endprocedure
@@ -1701,57 +1701,63 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
   !endif
   !return ""
 !endfunction
-!function $resolve_style_color($tokenOrColor, $context0="", $context1="", $context2="", $context3="", $context4="", $context5="", $context6="", $context7="" )
-  !$contextColor = $first_context_color($context0, $context1, $context2, $context3, $context4, $context5, $context6, $context7)
-  Breakpoint_If( "STYLE_COLOR_HASH_TOKEN", (%strpos(%upper($tokenOrColor), "#") == 0) && ($is_literal_color($tokenOrColor) == %false()), "token=[" + $tokenOrColor + "] context=[" + $contextColor + "]" )
-  !$contextAsToken = %upper($contextColor)
-  !$token = %upper($tokenOrColor)
-  Breakpoint_If("STYLE_COLOR_MOTIVATION.48", %strpos(%upper($tokenOrColor),"#MOTIVATION") >= 0, "token=[" + $tokenOrColor + "]")
-  Breakpoint_If( "STYLE_COLOR_MOTIVATION.50", %upper($tokenOrColor) == "#CCCCFF", "resolve_style_color token=[" + $tokenOrColor + "] context=[" + $contextColor + "]" )
-  Assert_If( ($tokenOrColor == "") && ($contextColor == ""), "BLANK.BLANK[" + $tokenOrColor + "] requires token or context (f:resolve_style_color)" )
-  !if ($has_dollar($tokenOrColor))
-    !$resolved = $resolve_variable( $tokenOrColor, %false() )
-    !if ($resolved != "")
-        !if (%upper("" + $resolved + "") == %upper("" + $tokenOrColor + ""))
-            Trigger_Assert( "Recursive variable resolution detected. " + "variable=[" + $tokenOrColor + "] " + "value=[" + $resolved + "] " + "(f:resolve_style_color)" )
-        !endif
-        !return $resolve_style_color($resolved, $context0, $context1, $context2, $context3, $context4, $context5, $context6, $context7 )
-    !else
-        Trigger_Assert( "Variable reference could not be resolved. token=[" + $tokenOrColor + "] context=[" + $contextColor + "] (f:resolve_style_color)")
+!function $resolve_style_color($tokenOrColor, $context0="", $context1="", $context2="", $context3="", $context4="", $context5="", $context6="", $context7="")
+    !$contextColor = $first_context_color($context0, $context1, $context2, $context3, $context4, $context5, $context6, $context7)
+    !$contextAsToken = %upper($contextColor)
+    !$token = %upper($tokenOrColor)
+    Breakpoint_If("STYLE_COLOR_HASH_TOKEN", (%strpos($token, "#") == 0) && ($is_literal_color($tokenOrColor) == %false()), "token=[" + $tokenOrColor + "] context=[" + $contextColor + "]")
+    Breakpoint_If("STYLE_COLOR_MOTIVATION.48", %strpos($token, "#MOTIVATION") >= 0, "token=[" + $tokenOrColor + "]")
+    Breakpoint_If("STYLE_COLOR_MOTIVATION.50", $token == "#CCCCFF", "resolve_style_color token=[" + $tokenOrColor + "] context=[" + $contextColor + "]")
+    Assert_If(($tokenOrColor == "") && ($contextColor == ""), "BLANK.BLANK [" + $tokenOrColor + "] requires token or context (f:resolve_style_color)")
+    !if ($is_literal_color($tokenOrColor))
+        Trigger_Breakpoint("STYLE_COLOR_LITERAL", "token=[" + $tokenOrColor + "]")
+        !return %upper($tokenOrColor)
     !endif
-  !endif
-    !if ($variable_exists_safe($tokenOrColor))
-        !$resolvedColor = $resolve_variable($tokenOrColor, %true(), "f:resolve_style_color.explicit_variable")
-        !if (%upper($resolvedColor) == %upper($tokenOrColor))
-            Trigger_Assert("Recursive colour variable reference: " + $tokenOrColor)
+    !if ($has_dollar($tokenOrColor))
+        !$resolved = $resolve_variable($tokenOrColor, %false())
+        !if ($resolved == "")
+            Trigger_Assert("Variable reference could not be resolved. token=[" + $tokenOrColor + "] context=[" + $contextColor + "] (f:resolve_style_color)")
             !return ""
         !endif
-        !if ($is_literal_color($resolvedColor))
-            !return %upper($resolvedColor)
+        !if (%upper($resolved) == $token)
+            Trigger_Assert("Recursive variable resolution detected. variable=[" + $tokenOrColor + "] value=[" + $resolved + "] (f:resolve_style_color)")
+            !return ""
         !endif
-        !return $resolve_style_color($resolvedColor)
+        !return $resolve_style_color($resolved, $context0, $context1, $context2, $context3, $context4, $context5, $context6, $context7)
     !endif
-  !if ($token == "AUTO")
-    Assert_Blank( $contextColor, "AUTO requires a context color (f:resolve_style_color)" )
-    !return $get_auto_text_color($contextColor)
-  !elseif ($token == "CURRENT")
-      Assert_Blank($contextAsToken, "CURRENT requires a context color to determine CURRENT (f:resolve_style_color)" )
-      Assert_If( ($contextAsToken == "CURRENT"), "CURRENT recursively calls CURRENT (f:resolve_style_color)" )
-      !return $resolve_style_color($contextColor, $context0, $context1, $context2, $context3, $context4, $context5, $context6, $context7)
-  !elseif (%strpos($token, "DARKEN") == 0)
-      Assert_Blank( $contextColor, $tokenOrColor + " requires a context color (f:resolve_style_color)" )
-      !return $darken_color( $contextColor, $tokenOrColor )
-  !elseif (%strpos($token, "LIGHTEN") == 0)
-      Assert_Blank($contextColor, $tokenOrColor + " requires a context color (f:resolve_style_color)" )
-      !return $lighten_color($contextColor, $tokenOrColor )
-  !elseif ($ends_with_text($tokenOrColor) == %true())
-      !$base = %substr($tokenOrColor, 0,%strlen($tokenOrColor) - 5 )
-      !return $get_semantic_text_color($base)
-  !else
-    Breakpoint_If( "STYLE_COLOR_SEMANTIC_HASH", (%strpos(%upper($tokenOrColor), "#") == 0), "HASH TOKEN=[" + $tokenOrColor + "]" )
-    Assert_Hash_Token( $tokenOrColor, "resolve_style_color received hash token=[" + $tokenOrColor + "]" )
-    !return $get_semantic_color($tokenOrColor)
-  !endif
+    !if ($variable_exists_safe($tokenOrColor))
+        !$resolved = $resolve_variable($tokenOrColor, %true(), "f:resolve_style_color.named_variable")
+        !if ($trim($resolved) == "")
+            Trigger_Assert("Blank colour variable. variable=[" + $tokenOrColor + "] (f:resolve_style_color)")
+            !return ""
+        !endif
+        !if (%upper($resolved) == $token)
+            Trigger_Assert("Recursive colour variable reference. variable=[" + $tokenOrColor + "] value=[" + $resolved + "] (f:resolve_style_color)")
+            !return ""
+        !endif
+        !return $resolve_style_color($resolved, $context0, $context1, $context2, $context3, $context4, $context5, $context6, $context7)
+    !endif
+    !if ($token == "AUTO")
+        Assert_Blank($contextColor, "AUTO requires a context color (f:resolve_style_color)")
+        !return $get_auto_text_color($contextColor)
+    !elseif ($token == "CURRENT")
+        Assert_Blank($contextAsToken, "CURRENT requires a context color to determine CURRENT (f:resolve_style_color)")
+        Assert_If(($contextAsToken == "CURRENT"), "CURRENT recursively calls CURRENT (f:resolve_style_color)")
+        !return $resolve_style_color($contextColor, $context0, $context1, $context2, $context3, $context4, $context5, $context6, $context7)
+    !elseif (%strpos($token, "DARKEN") == 0)
+        Assert_Blank($contextColor, $tokenOrColor + " requires a context color (f:resolve_style_color)")
+        !return $darken_color($contextColor, $tokenOrColor)
+    !elseif (%strpos($token, "LIGHTEN") == 0)
+        Assert_Blank($contextColor, $tokenOrColor + " requires a context color (f:resolve_style_color)")
+        !return $lighten_color($contextColor, $tokenOrColor)
+    !elseif ($ends_with_text($tokenOrColor) == %true())
+        !$base = %substr($tokenOrColor, 0, %strlen($tokenOrColor) - 5)
+        !return $get_semantic_text_color($base)
+    !else
+        Breakpoint_If("STYLE_COLOR_SEMANTIC_HASH", (%strpos($token, "#") == 0), "HASH TOKEN=[" + $tokenOrColor + "]")
+        Assert_Hash_Token($tokenOrColor, "Invalid hexadecimal colour token=[" + $tokenOrColor + "]")
+        !return $get_semantic_color($tokenOrColor)
+    !endif
 !endfunction
 !function $resolve_literal_color($tokenOrColor)
   !$color = $resolve_style_color($tokenOrColor)
