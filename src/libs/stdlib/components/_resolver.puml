@@ -47,10 +47,6 @@
     ' Existing diagnostics
     Breakpoint_If("STYLE_COLOR_HASH_TOKEN", (%strpos($token, "#") == 0) && ($is_literal_color($tokenOrColor) == %false()), "token=[" + $tokenOrColor + "] context=[" + $contextColor + "]")
 
-    Breakpoint_If("STYLE_COLOR_MOTIVATION.48", %strpos($token, "#MOTIVATION") >= 0, "token=[" + $tokenOrColor + "]")
-
-    Breakpoint_If("STYLE_COLOR_MOTIVATION.50", $token == "#CCCCFF", "resolve_style_color token=[" + $tokenOrColor + "] context=[" + $contextColor + "]")
-
     Assert_If(($tokenOrColor == "") && ($contextColor == ""), "BLANK.BLANK [" + $tokenOrColor + "] requires token or context (f:resolve_style_color)")
 
     ' ------------------------------------------------------------

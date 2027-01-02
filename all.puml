@@ -1,12 +1,12 @@
 ' ========================================================
 ' Combined PlantUML Library Bundle
 ' Bundle Name: Core Framework
-' Generated on: 2027-01-02 08:57:13 EST
-' Build Commit Hash: 9e06b06a1f5f44e845844ab91ec6c154cd47f330
-' Build Commit Comment: presets v16
+' Generated on: 2027-01-02 09:25:31 EST
+' Build Commit Hash: e7a1f758a2df145bea0d74547e794090e090afd5
+' Build Commit Comment: presets v17
 ' ========================================================
-!global $MBpumlVersion = "2027-01-02 08:57:13 EST"
-!global $MBpumlCommit = "presets v16"
+!global $MBpumlVersion = "2027-01-02 09:25:31 EST"
+!global $MBpumlCommit = "presets v17"
 !procedure Trigger_Assert($message = "")
     !assert 0 == 1 : "MB_PUML :: <<ASSERT>> " + $message
 !endprocedure
@@ -1706,8 +1706,6 @@ sprite $sprite_arch_other_location                jar:archimate/other-location
     !$contextAsToken = %upper($contextColor)
     !$token = %upper($tokenOrColor)
     Breakpoint_If("STYLE_COLOR_HASH_TOKEN", (%strpos($token, "#") == 0) && ($is_literal_color($tokenOrColor) == %false()), "token=[" + $tokenOrColor + "] context=[" + $contextColor + "]")
-    Breakpoint_If("STYLE_COLOR_MOTIVATION.48", %strpos($token, "#MOTIVATION") >= 0, "token=[" + $tokenOrColor + "]")
-    Breakpoint_If("STYLE_COLOR_MOTIVATION.50", $token == "#CCCCFF", "resolve_style_color token=[" + $tokenOrColor + "] context=[" + $contextColor + "]")
     Assert_If(($tokenOrColor == "") && ($contextColor == ""), "BLANK.BLANK [" + $tokenOrColor + "] requires token or context (f:resolve_style_color)")
     !if ($is_literal_color($tokenOrColor))
         Trigger_Breakpoint("STYLE_COLOR_LITERAL", "token=[" + $tokenOrColor + "]")
